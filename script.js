@@ -4133,6 +4133,20 @@ function livePodios(r){
     return `<div class="event-block"><div class="event-block-head"><h3>🏆 ${sx === 'F' ? t('Podio femenino') : t('Podio masculino')}</h3></div>
       ${list.map(p => (list.length > 1 ? `<div class="sb-event"><span>${esc(td(eventTitle(p.event)))}</span></div>` : '') + resultTable(p.rows.slice(0, 3), false)).join('')}</div>`;
   };
+  // varias carreras (p. ej. 10K Open e Internacional): un bloque por carrera, cada uno con hombres y luego mujeres
+  const carrera = (n) => (n || '').replace(/\([^)]*\)/g, ' ').replace(new RegExp(SEX_F_RE.source, 'giu'), ' ')
+    .replace(new RegExp(SEX_M_RE.source, 'giu'), ' ').replace(/\s+/g, ' ').trim();
+  const carreras = [...new Set(pods.map(p => carrera(p.event)))];
+  if(carreras.length > 1 && carreras.every(c => c)){
+    const bloques = carreras.map(c => {
+      const sub = pods.filter(p => carrera(p.event) === c);
+      const porSexo = ['M', 'F'].map(sx => sub.filter(p => eventSex({name: p.event}) === sx)).flat()
+        .concat(sub.filter(p => !['M', 'F'].includes(eventSex({name: p.event}))));
+      return `<div class="event-block"><div class="event-block-head"><h3>🏆 ${esc(td(c))}</h3></div>
+        ${porSexo.map(p => `<div class="sb-event"><span>${esc(td(p.event))}</span></div>` + resultTable(p.rows.slice(0, 3), false)).join('')}</div>`;
+    }).join('');
+    return `<div class="roster-grid live-podios">${bloques}</div>`;
+  }
   const html = col('M') + col('F');  // primero masculino, luego femenino (Kerman)
   return html ? `<div class="roster-grid live-podios">${html}</div>` : '';
 }
