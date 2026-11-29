@@ -12,8 +12,9 @@
     "info": "https://atletismorfea.es/calendario/campeonato/3-dias-trail-ibiza-ultra-ibiza-2",
     "web": "https://www.3diastrail.com"
    },
-   "status": "sin datos en directo",
-   "data": null
+   "status": "finalizado",
+   "data": null,
+   "results_id": "rfea-2026-11-28-3-dias-trail-ibiza-ultra-ibiza-2"
   },
   "rfea-2026-11-29-103-allianz-jean-bouin": {
    "id": "rfea-2026-11-29-103-allianz-jean-bouin",
@@ -170,8 +171,125 @@
    "links": {
     "info": "https://atletismorfea.es/calendario/campeonato/xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista"
    },
-   "status": "sin datos en directo",
-   "data": null
+   "status": "finalizado",
+   "data": {
+    "events": [
+     {
+      "name": "10 km Masculino",
+      "round": "Clasificación oficial",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Nicolás Collazo Santamaría",
+        "sex": "M",
+        "club": "Ames Atletismo Savante",
+        "mark": "42:09"
+       },
+       {
+        "pos": "2",
+        "name": "Daniel Jimeno Rivera",
+        "sex": "M",
+        "club": "Alcampo Scorpio 71",
+        "mark": "42:29"
+       },
+       {
+        "pos": "3",
+        "name": "Adrián Molina Rabasco",
+        "sex": "M",
+        "club": "CA Elche Decatlón",
+        "mark": "42:45"
+       }
+      ],
+      "a_mano": true
+     },
+     {
+      "name": "10 km Femenino",
+      "round": "Clasificación oficial",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Paula Elvira Moreno",
+        "sex": "F",
+        "club": "Polideportivo Getafe",
+        "mark": "50:27"
+       },
+       {
+        "pos": "2",
+        "name": "Claudia Mier Mardomingo",
+        "sex": "F",
+        "club": "AD Marathon",
+        "mark": "51:40"
+       },
+       {
+        "pos": "3",
+        "name": "Noelia Rodríguez Caballero",
+        "sex": "F",
+        "club": "Oviedo At.",
+        "mark": "53:49"
+       }
+      ],
+      "a_mano": true
+     },
+     {
+      "name": "5 km Masculino",
+      "round": "Clasificación oficial",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Gabriel González Pérez",
+        "sex": "M",
+        "club": "Alcampo Scorpio 71",
+        "mark": "20:39"
+       },
+       {
+        "pos": "2",
+        "name": "Gabriel Moreno Ramírez",
+        "sex": "M",
+        "club": "AA Móstoles",
+        "mark": "23:32"
+       },
+       {
+        "pos": "3",
+        "name": "Oliver López Sánchez",
+        "sex": "M",
+        "club": "AA Móstoles",
+        "mark": "24:22"
+       }
+      ],
+      "a_mano": true
+     },
+     {
+      "name": "5 km Femenino",
+      "round": "Clasificación oficial",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Irene Casas Lázaro",
+        "sex": "F",
+        "club": "AD Marathon",
+        "mark": "23:37"
+       },
+       {
+        "pos": "2",
+        "name": "Diana López Guadilla",
+        "sex": "F",
+        "club": "Univ. León Sprint Atletismo",
+        "mark": "23:39"
+       },
+       {
+        "pos": "3",
+        "name": "Sara Fernández Moreno",
+        "sex": "F",
+        "club": "Polideportivo Getafe",
+        "mark": "23:58"
+       }
+      ],
+      "a_mano": true
+     }
+    ]
+   },
+   "checked": "2026-11-29T18:47:44+01:00",
+   "results_id": "rfea-2026-11-29-xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista"
   },
   "avaibook-xiv-ruta-del-escalofrio-guardo": {
    "id": "avaibook-xiv-ruta-del-escalofrio-guardo",
@@ -331,6 +449,6 @@
    "results_id": "rfea-2026-11-29-carrera-internacional-desde-santurce-bilbao"
   }
  },
- "generated": "2026-11-29T12:54:56+01:00",
+ "generated": "2026-11-29T18:47:44+01:00",
  "any_active": true
 }
