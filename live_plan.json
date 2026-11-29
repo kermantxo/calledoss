@@ -1,49 +1,15 @@
 {
- "date": "2026-11-28",
- "generated": "2026-11-28T19:26:15+01:00",
- "active_day": true,
+ "date": "2026-11-29",
+ "generated": "2026-11-29T01:49:42+01:00",
+ "active_day": false,
  "windows": [
-  {
-   "id": "rfea-2026-11-28-campeonato-de-espana-master-por-clubes-mixto",
-   "name": "Campeonato de España Master por clubes mixto",
-   "place": "Santa Cruz de Tenerife",
-   "source": "RFEA",
-   "start": "2026-11-28T07:00:00+01:00",
-   "end": "2026-11-28T23:00:00+01:00",
-   "first": null,
-   "last": null,
-   "schedule_known": false,
-   "poll": true,
-   "intl": false,
-   "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-master-por-clubes-mixto",
-    "directo": "https://smarttrackrfea.es/sch/202665596"
-   }
-  },
-  {
-   "id": "rfea-2026-11-28-campeonato-de-espana-de-short-track-sub-16-por-clubes",
-   "name": "Campeonato de España de Short Track sub-16 por Clubes",
-   "place": "Antequera",
-   "source": "RFEA",
-   "start": "2026-11-28T07:00:00+01:00",
-   "end": "2026-11-28T23:00:00+01:00",
-   "first": null,
-   "last": null,
-   "schedule_known": false,
-   "poll": true,
-   "intl": false,
-   "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-short-track-sub-16-por-clubes",
-    "directo": "https://smarttrackrfea.es/sch/2026AND65598"
-   }
-  },
   {
    "id": "rfea-2026-11-28-3-dias-trail-ibiza-ultra-ibiza-2",
    "name": "3 días Trail Ibiza - Ultra Ibiza",
    "place": "Ibiza",
    "source": "RFEA",
-   "start": "2026-11-28T07:00:00+01:00",
-   "end": "2026-11-29T02:00:00+01:00",
+   "start": "2026-11-29T07:00:00+01:00",
+   "end": "2026-11-30T02:00:00+01:00",
    "first": null,
    "last": null,
    "schedule_known": false,
@@ -55,20 +21,88 @@
    }
   },
   {
-   "id": "avaibook-xxxiv-cross-ciudad-de-duenas",
-   "name": "XXXIV Cross Ciudad de Dueñas",
+   "id": "rfea-2026-11-29-103-allianz-jean-bouin",
+   "name": "103 Allianz Jean Bouin",
+   "place": "Barcelona",
+   "source": "RFEA",
+   "start": "2026-11-29T07:00:00+01:00",
+   "end": "2026-11-29T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/103-allianz-jean-bouin",
+    "web": "https://jeanbouin.cat"
+   }
+  },
+  {
+   "id": "adoc-2026-11-29-xliv-c-i-c-alcobendas-ciudad-europea-del",
+   "name": "XLIV C.I.C. Alcobendas (Ciudad Europea del Deporte) - Comunidad de Madrid",
+   "place": "Alcobendas",
+   "source": "ADOC",
+   "start": "2026-11-29T07:00:00+01:00",
+   "end": "2026-11-29T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://www.adocasociacion.es/calendario",
+    "adoc": "https://www.adocasociacion.es/calendario"
+   }
+  },
+  {
+   "id": "rfea-2026-11-29-xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista",
+   "name": "XXVIII Trofeo de Marcha Asoc. Deportiva Cerro Buenavista",
+   "place": "Getafe",
+   "source": "RFEA",
+   "start": "2026-11-29T07:00:00+01:00",
+   "end": "2026-11-29T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista"
+   }
+  },
+  {
+   "id": "avaibook-xiv-ruta-del-escalofrio-guardo",
+   "name": "XIV Ruta del Escalofrio Guardo",
    "place": "",
    "source": "AvaiBook (Runvasport)",
-   "start": "2026-11-28T09:45:00+01:00",
-   "end": "2026-11-28T16:45:00+01:00",
-   "first": "10:45",
+   "start": "2026-11-29T08:30:00+01:00",
+   "end": "2026-11-29T15:30:00+01:00",
+   "first": "9:30",
    "last": null,
    "schedule_known": true,
    "poll": false,
    "intl": false,
    "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xxxiv-cross-ciudad-de-duenas/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/xxxiv-cross-ciudad-de-duenas/clasificaciones/"
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xiv-ruta-del-escalofrio-guardo/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/xiv-ruta-del-escalofrio-guardo/clasificaciones/"
+   }
+  },
+  {
+   "id": "rfea-2026-11-29-carrera-internacional-desde-santurce-bilbao",
+   "name": "Carrera Internacional desde Santurce a Bilbao",
+   "place": "Santurce",
+   "source": "RFEA",
+   "start": "2026-11-29T10:00:00+01:00",
+   "end": "2026-11-29T17:00:00+01:00",
+   "first": "11:00",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/carrera-internacional-desde-santurce-bilbao",
+    "web": "https://www.atletismosanturtzi.com",
+    "adoc": "https://www.adocasociacion.es/Organizacion/17/Desde-Santurce-a-Bilbao"
    }
   }
  ]

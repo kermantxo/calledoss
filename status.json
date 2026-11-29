@@ -52,11 +52,11 @@
   },
   "rfealive": {
    "label": "RFEA Live · horarios",
-   "last_run": "2026-11-28T19:25:20+01:00",
+   "last_run": "2026-11-29T01:47:59+01:00",
    "ok": true,
-   "last_ok": "2026-11-28T19:26:15+01:00",
+   "last_ok": "2026-11-29T01:49:42+01:00",
    "fails_in_a_row": 0,
-   "last_count": 83
+   "last_count": 84
   },
   "destacados": {
    "label": "Atletas destacados (listas de salida)",
@@ -104,11 +104,11 @@
   },
   "previas": {
    "label": "Previas (listas de inscritos)",
-   "last_run": "2026-11-28T19:26:15+01:00",
+   "last_run": "2026-11-29T01:49:42+01:00",
    "ok": true,
-   "last_ok": "2026-11-28T19:48:02+01:00",
+   "last_ok": "2026-11-29T02:10:43+01:00",
    "fails_in_a_row": 0,
-   "last_count": 17
+   "last_count": 14
   },
   "ranking": {
    "label": "Ranking RFEA (aire libre y pista cubierta)",
@@ -640,5 +640,5 @@
    "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/lvi-circuito-noche-vieja-memorial-ramon-gil: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/lvi-circuito-noche-vieja-memorial-ramon-gil"
   }
  ],
- "updated": "2026-11-29T00:29:59+01:00"
+ "updated": "2026-11-29T02:10:43+01:00"
 }
