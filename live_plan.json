@@ -1,6 +1,6 @@
 {
  "date": "2026-11-29",
- "generated": "2026-11-29T15:00:28+01:00",
+ "generated": "2026-11-29T19:52:21+01:00",
  "active_day": false,
  "windows": [
   {
@@ -51,7 +51,8 @@
    "poll": false,
    "intl": false,
    "links": {
-    "info": "https://www.adocasociacion.es/calendario"
+    "info": "https://www.adocasociacion.es/calendario",
+    "adoc": "https://www.adocasociacion.es/calendario"
    }
   },
   {
@@ -67,7 +68,8 @@
    "poll": false,
    "intl": false,
    "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista"
+    "info": "https://atletismorfea.es/calendario/campeonato/xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista",
+    "resultados": "https://atletismomadrid.com/images/stories/ficheros/eventos/resultados_2026.11.29_marcha_getafe_v4.pdf"
    }
   },
   {
