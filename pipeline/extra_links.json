@@ -3018,66 +3018,60 @@
   "directo": "https://smarttrackrfea.es/sch/2026AND65598"
  },
  "rfea-2026-11-29-103-allianz-jean-bouin": {
-  "resultados": "https://xipgroc.cat/ca/curses/JeanBouinFedEsc2026/senm/resultats",
-  "_fuente_a_mano": "Clasificación de Xip Groc (cronometraje oficial), carreras de federados, 29/11/2026. Pedido por Kerman.",
+  "resultados": "https://xipgroc.cat/ca/curses/JeanBouin2026/10k/resultats",
+  "_fuente_a_mano": "Clasificación de Xip Groc (cronometraje oficial), 10K Open, 29/11/2026. Podios dados por Kerman.",
   "a_mano": [
    {
-    "name": "Élite Hombres (9,9 km)",
+    "name": "10K Open Masculino",
     "round": "Provisional",
     "rows": [
      {
       "pos": "1",
-      "name": "Eduardo Menacho",
+      "name": "Marc Fernández",
       "sex": "M",
-      "club": "Asics Running",
-      "mark": "29:28",
-      "nat": "ESP"
+      "club": "CA Fent Camí Mislata",
+      "mark": "29:23"
      },
      {
       "pos": "2",
-      "name": "Aarón de las Heras",
+      "name": "Genís Ferràndez",
       "sex": "M",
-      "club": "New Balance Team",
-      "mark": "30:11",
-      "nat": "ESP"
+      "club": "Ironwill.pro",
+      "mark": "29:25"
      },
      {
       "pos": "3",
-      "name": "Adam Maijó",
+      "name": "Miquel Corbera",
       "sex": "M",
-      "club": "CA Adidas",
-      "mark": "30:15",
-      "nat": "ESP"
+      "club": "Brooks Trail Runners",
+      "mark": "29:28"
      }
     ]
    },
    {
-    "name": "Élite Mujeres (6,6 km)",
+    "name": "10K Open Femenino",
     "round": "Provisional",
     "rows": [
      {
       "pos": "1",
-      "name": "Laura Rodríguez",
+      "name": "Marta Galimany",
       "sex": "F",
-      "club": "Tenerife CajaCanarias",
-      "mark": "22:45",
-      "nat": "ESP"
+      "club": "CA Adidas",
+      "mark": "32:33"
      },
      {
       "pos": "2",
-      "name": "Beatriz Álvarez",
+      "name": "Argentina Oria",
       "sex": "F",
       "club": "",
-      "mark": "23:09",
-      "nat": "ESP"
+      "mark": "34:13"
      },
      {
       "pos": "3",
-      "name": "Natalia Ruiz Lara",
+      "name": "Laia González",
       "sex": "F",
-      "club": "CA Cárnicas Serrano",
-      "mark": "23:22",
-      "nat": "ESP"
+      "club": "Trotasierra",
+      "mark": "34:30"
      }
     ]
    }
