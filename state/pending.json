@@ -59,19 +59,14 @@
   "tries": 16,
   "last": "2026-11-29"
  },
- "rfea-2026-11-28-3-dias-trail-ibiza-ultra-ibiza-2": {
-  "since": "2026-11-29",
-  "tries": 2,
-  "last": "2026-11-29"
- },
  "rfea-2026-11-29-103-allianz-jean-bouin": {
   "since": "2026-11-29",
-  "tries": 2,
+  "tries": 3,
   "last": "2026-11-29"
  },
  "rfea-2026-11-29-carrera-internacional-desde-santurce-bilbao": {
   "since": "2026-11-29",
-  "tries": 2,
+  "tries": 3,
   "last": "2026-11-29"
  },
  "avaibook-xiv-ruta-del-escalofrio-guardo": {
@@ -81,12 +76,12 @@
  },
  "adoc-2026-11-29-xliv-c-i-c-alcobendas-ciudad-europea-del": {
   "since": "2026-11-29",
-  "tries": 2,
+  "tries": 3,
   "last": "2026-11-29"
  },
  "rfea-2026-11-29-xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista": {
   "since": "2026-11-29",
-  "tries": 2,
+  "tries": 3,
   "last": "2026-11-29"
  }
 }
