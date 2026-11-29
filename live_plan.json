@@ -1,6 +1,6 @@
 {
  "date": "2026-11-29",
- "generated": "2026-11-29T01:49:42+01:00",
+ "generated": "2026-11-29T15:00:28+01:00",
  "active_day": false,
  "windows": [
   {
@@ -34,7 +34,8 @@
    "intl": false,
    "links": {
     "info": "https://atletismorfea.es/calendario/campeonato/103-allianz-jean-bouin",
-    "web": "https://jeanbouin.cat"
+    "web": "https://jeanbouin.cat",
+    "resultados": "https://allianzjeanbouin.mundodeportivo.com/es/resultados/"
    }
   },
   {
@@ -50,8 +51,7 @@
    "poll": false,
    "intl": false,
    "links": {
-    "info": "https://www.adocasociacion.es/calendario",
-    "adoc": "https://www.adocasociacion.es/calendario"
+    "info": "https://www.adocasociacion.es/calendario"
    }
   },
   {
@@ -68,23 +68,6 @@
    "intl": false,
    "links": {
     "info": "https://atletismorfea.es/calendario/campeonato/xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista"
-   }
-  },
-  {
-   "id": "avaibook-xiv-ruta-del-escalofrio-guardo",
-   "name": "XIV Ruta del Escalofrio Guardo",
-   "place": "",
-   "source": "AvaiBook (Runvasport)",
-   "start": "2026-11-29T08:30:00+01:00",
-   "end": "2026-11-29T15:30:00+01:00",
-   "first": "9:30",
-   "last": null,
-   "schedule_known": true,
-   "poll": false,
-   "intl": false,
-   "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xiv-ruta-del-escalofrio-guardo/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/xiv-ruta-del-escalofrio-guardo/clasificaciones/"
    }
   },
   {
