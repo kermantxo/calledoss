@@ -3016,5 +3016,41 @@
  },
  "rfea-2026-11-28-campeonato-de-espana-de-short-track-sub-16-por-clubes": {
   "directo": "https://smarttrackrfea.es/sch/2026AND65598"
+ },
+ "rfea-2026-11-29-103-allianz-jean-bouin": {
+  "resultados": "https://xipgroc.cat/ca/curses/JeanBouinFedEsc2026/senf/resultats",
+  "_fuente_a_mano": "Clasificación de Xip Groc (cronometraje oficial), carreras de federados, 29/11/2026. Pedido por Kerman.",
+  "a_mano": [
+   {
+    "name": "Élite Mujeres (6,6 km)",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Laura Rodríguez",
+      "sex": "F",
+      "club": "Tenerife CajaCanarias",
+      "mark": "22:45",
+      "nat": "ESP"
+     },
+     {
+      "pos": "2",
+      "name": "Beatriz Álvarez",
+      "sex": "F",
+      "club": "",
+      "mark": "23:09",
+      "nat": "ESP"
+     },
+     {
+      "pos": "3",
+      "name": "Natalia Ruiz Lara",
+      "sex": "F",
+      "club": "CA Cárnicas Serrano",
+      "mark": "23:22",
+      "nat": "ESP"
+     }
+    ]
+   }
+  ]
  }
 }
