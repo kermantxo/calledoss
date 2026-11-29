@@ -26,9 +26,40 @@
     "info": "https://atletismorfea.es/calendario/campeonato/103-allianz-jean-bouin",
     "web": "https://jeanbouin.cat"
    },
-   "status": "en directo",
+   "status": "finalizado",
    "data": {
     "events": [
+     {
+      "name": "Élite Hombres (9,9 km)",
+      "round": "Provisional",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Eduardo Menacho",
+        "sex": "M",
+        "club": "Asics Running",
+        "mark": "29:28",
+        "nat": "ESP"
+       },
+       {
+        "pos": "2",
+        "name": "Aarón de las Heras",
+        "sex": "M",
+        "club": "New Balance Team",
+        "mark": "30:11",
+        "nat": "ESP"
+       },
+       {
+        "pos": "3",
+        "name": "Adam Maijó",
+        "sex": "M",
+        "club": "CA Adidas",
+        "mark": "30:15",
+        "nat": "ESP"
+       }
+      ],
+      "a_mano": true
+     },
      {
       "name": "Élite Mujeres (6,6 km)",
       "round": "Provisional",
@@ -62,7 +93,7 @@
      }
     ]
    },
-   "checked": "2026-11-29T12:34:31+01:00",
+   "checked": "2026-11-29T12:38:40+01:00",
    "results_id": "rfea-2026-11-29-103-allianz-jean-bouin"
   },
   "adoc-2026-11-29-xliv-c-i-c-alcobendas-ciudad-europea-del": {
@@ -122,6 +153,6 @@
    "data": null
   }
  },
- "generated": "2026-11-29T12:34:31+01:00",
+ "generated": "2026-11-29T12:38:40+01:00",
  "any_active": true
 }
