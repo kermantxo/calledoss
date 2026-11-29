@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 29/11/2026: Jean Bouin (Barcelona): podios de la élite masculina (Menacho, De las Heras, Maijó) y femenina (Laura Rodríguez, Beatriz Álvarez, Natalia Ruiz) en el directo y top en Resultados, sacados de Xip Groc.
 - 2026-11-28: Directo de SmartTrack (RFEA): las pruebas en marcha (concursos ronda a ronda, carreras según llegan) ya salen con la clasificación del momento, sin esperar a que sean oficiales; la competición se marca «En directo» en cuanto hay una prueba empezada. Hoy: Ctos. de España por clubes Short Track sub-16 y Máster mixto (SmartTrack), Cross de Dueñas e Ibiza Trail.
 - 2026-11-24: Previa de la Santurce-Bilbao (29/11, 11:00): candidatos anunciados por ADOC (Munke, Kiptoo, Kipkoech, Chiki Pérez, Fernando Carro, Javi Guerra, Raúl Celada, Herrán, Goitisolo, Mikel y Ander Aramendi; Brenda Jepchumba, Scovia Ngeywo, Irene Pelayo, Andrea Romero, Elena Loyo, Lidia Campo, Azucena Díaz y Sara Alonso). Méritos de las previas: ganar una categoría, el bloque de españoles o el Campeonato por clubes dentro de un cross ya no cuenta como «Ganador/a de la carrera».
 - 2026-11-22: Atapuerca: relevo mixto y clasificación por equipos (los 3 primeros clubes de cada categoría en el directo, al final; top 10 en Resultados). Carreras terminadas: solo el podio general de cada sexo.
