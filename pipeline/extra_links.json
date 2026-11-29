@@ -3018,9 +3018,39 @@
   "directo": "https://smarttrackrfea.es/sch/2026AND65598"
  },
  "rfea-2026-11-29-103-allianz-jean-bouin": {
-  "resultados": "https://xipgroc.cat/ca/curses/JeanBouinFedEsc2026/senf/resultats",
+  "resultados": "https://xipgroc.cat/ca/curses/JeanBouinFedEsc2026/senm/resultats",
   "_fuente_a_mano": "Clasificación de Xip Groc (cronometraje oficial), carreras de federados, 29/11/2026. Pedido por Kerman.",
   "a_mano": [
+   {
+    "name": "Élite Hombres (9,9 km)",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Eduardo Menacho",
+      "sex": "M",
+      "club": "Asics Running",
+      "mark": "29:28",
+      "nat": "ESP"
+     },
+     {
+      "pos": "2",
+      "name": "Aarón de las Heras",
+      "sex": "M",
+      "club": "New Balance Team",
+      "mark": "30:11",
+      "nat": "ESP"
+     },
+     {
+      "pos": "3",
+      "name": "Adam Maijó",
+      "sex": "M",
+      "club": "CA Adidas",
+      "mark": "30:15",
+      "nat": "ESP"
+     }
+    ]
+   },
    {
     "name": "Élite Mujeres (6,6 km)",
     "round": "Provisional",
