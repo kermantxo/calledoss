@@ -4195,7 +4195,9 @@ function renderLive(){
     const links = linkButtons(l.links||{});
     let body = '';
     const hasTl = !!(d.timeline && d.timeline.length);
-    if(isOpen && res && !hasTl){
+    // podios puestos a mano (extra_links «a_mano»): se enseñan tal cual, en su orden y con el podio español
+    const aMano = (d.events || []).some(e => e.a_mano);
+    if(isOpen && res && !hasTl && !aMano){
       // solo los podios (la clasificación completa está en Resultados); sin podios, el resumen de siempre
       const pods = livePodios(res);
       body += `<div style="padding:10px 14px;">${pods ? pods + (res.url ? `<div class="data-note">🏁 <a href="${esc(res.url)}" target="_blank" rel="noopener">${t('Ver la clasificación completa en el documento oficial →')}</a></div>` : '') : renderResultSummary(res)}</div>`;

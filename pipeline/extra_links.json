@@ -3009,7 +3009,129 @@
  },
  "rfea-2026-11-29-carrera-internacional-desde-santurce-bilbao": {
   "time": "11:00",
-  "_fuente_horario": "ADOC (24/11/2026): salida a las 11:00"
+  "_fuente_horario": "ADOC (24/11/2026): salida a las 11:00",
+  "_fuente_a_mano": "Hoja de clasificación oficial que la organización mandó a Kerman (29/11/2026), sin tiempos.",
+  "a_mano": [
+   {
+    "name": "Masculino",
+    "round": "Clasificación oficial",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Javier Guerra Polo",
+      "club": "Vicky Foods Athletics",
+      "mark": "",
+      "sex": "M",
+      "nat": "ESP"
+     },
+     {
+      "pos": "2",
+      "name": "Mark Kipcoech",
+      "club": "",
+      "mark": "",
+      "sex": "M",
+      "nat": "KEN"
+     },
+     {
+      "pos": "3",
+      "name": "Nicholas Saitoti",
+      "club": "",
+      "mark": "",
+      "sex": "M"
+     }
+    ]
+   },
+   {
+    "name": "Primeros españoles",
+    "round": "Clasificación oficial",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Javier Guerra Polo",
+      "club": "Vicky Foods Athletics",
+      "mark": "",
+      "sex": "M",
+      "nat": "ESP"
+     },
+     {
+      "pos": "2",
+      "name": "Juan Antonio Pérez Moreno",
+      "club": "Joma",
+      "mark": "",
+      "sex": "M",
+      "nat": "ESP"
+     },
+     {
+      "pos": "3",
+      "name": "Raúl Celada Álvarez",
+      "club": "CA Bikila",
+      "mark": "",
+      "sex": "M",
+      "nat": "ESP"
+     }
+    ]
+   },
+   {
+    "name": "Femenino",
+    "round": "Clasificación oficial",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Brenda Jepchumba Kenei",
+      "club": "",
+      "mark": "",
+      "sex": "F",
+      "nat": "KEN"
+     },
+     {
+      "pos": "2",
+      "name": "Lidia Campo Sastre",
+      "club": "CA Hoka",
+      "mark": "",
+      "sex": "F",
+      "nat": "ESP"
+     },
+     {
+      "pos": "3",
+      "name": "Sara Alonso Martínez",
+      "club": "Asics Running",
+      "mark": "",
+      "sex": "F",
+      "nat": "ESP"
+     }
+    ]
+   },
+   {
+    "name": "Primeras españolas",
+    "round": "Clasificación oficial",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Lidia Campo Sastre",
+      "club": "CA Hoka",
+      "mark": "",
+      "sex": "F",
+      "nat": "ESP"
+     },
+     {
+      "pos": "2",
+      "name": "Sara Alonso Martínez",
+      "club": "Asics Running",
+      "mark": "",
+      "sex": "F",
+      "nat": "ESP"
+     },
+     {
+      "pos": "3",
+      "name": "Andrea Romero Escandel",
+      "club": "CA Hoka",
+      "mark": "",
+      "sex": "F",
+      "nat": "ESP"
+     }
+    ]
+   }
+  ]
  },
  "rfea-2026-11-28-campeonato-de-espana-master-por-clubes-mixto": {
   "directo": "https://smarttrackrfea.es/sch/202665596"

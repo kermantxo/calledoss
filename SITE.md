@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 29/11/2026: Santurce-Bilbao: podios de la hoja oficial de la organización (Javi Guerra, Mark Kipcoech, Nicholas Saitoti; Brenda Jepchumba, Lidia Campo, Sara Alonso) con podio español (Guerra, Chiki Pérez, Celada; Campo, Alonso, Andrea Romero), sin tiempos. En directo, los podios puestos a mano se enseñan tal cual, en su orden y con el podio español.
 - 29/11/2026: En directo: cuando una competición tiene varias carreras (p. ej. Jean Bouin: 10K Open e Internacional), los podios van en un bloque por carrera, cada uno con hombres primero y luego mujeres.
 - 29/11/2026: Jean Bouin (Barcelona): podios del 10K Open (Marc Fernández, Genís Ferràndez, Miquel Corbera; Marta Galimany, Argentina Oria, Laia González) y debajo la Internacional (Menacho, De las Heras, Maijó; Laura Rodríguez, Beatriz Álvarez, Natalia Ruiz), en el directo y en Resultados (top 8-10), de la web de la organización.
 - 2026-11-28: Directo de SmartTrack (RFEA): las pruebas en marcha (concursos ronda a ronda, carreras según llegan) ya salen con la clasificación del momento, sin esperar a que sean oficiales; la competición se marca «En directo» en cuanto hay una prueba empezada. Hoy: Ctos. de España por clubes Short Track sub-16 y Máster mixto (SmartTrack), Cross de Dueñas e Ibiza Trail.
