@@ -3019,7 +3019,7 @@
  },
  "rfea-2026-11-29-103-allianz-jean-bouin": {
   "resultados": "https://allianzjeanbouin.mundodeportivo.com/es/resultados/",
-  "_fuente_a_mano": "Clasificación de Xip Groc (cronometraje oficial), 10K Open, 29/11/2026. Podios dados por Kerman.",
+  "_fuente_a_mano": "Resultados de la organización (allianzjeanbouin.mundodeportivo.com/es/resultados, cronometraje Xip Groc), 29/11/2026: 10K Open e Internacional. Pedido por Kerman.",
   "a_mano": [
    {
     "name": "10K Open Masculino",
@@ -3072,6 +3072,60 @@
       "sex": "F",
       "club": "Trotasierra",
       "mark": "34:30"
+     }
+    ]
+   },
+   {
+    "name": "Internacional Masculina (9,9 km)",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Eduardo Menacho",
+      "sex": "M",
+      "club": "Asics Running",
+      "mark": "29:28"
+     },
+     {
+      "pos": "2",
+      "name": "Aarón de las Heras",
+      "sex": "M",
+      "club": "New Balance Team",
+      "mark": "30:11"
+     },
+     {
+      "pos": "3",
+      "name": "Adam Maijó",
+      "sex": "M",
+      "club": "CA Adidas",
+      "mark": "30:15"
+     }
+    ]
+   },
+   {
+    "name": "Internacional Femenina (6,6 km)",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Laura Rodríguez",
+      "sex": "F",
+      "club": "Tenerife CajaCanarias",
+      "mark": "22:45"
+     },
+     {
+      "pos": "2",
+      "name": "Beatriz Álvarez",
+      "sex": "F",
+      "club": "",
+      "mark": "23:09"
+     },
+     {
+      "pos": "3",
+      "name": "Natalia Ruiz Lara",
+      "sex": "F",
+      "club": "CA Cárnicas Serrano",
+      "mark": "23:22"
      }
     ]
    }
