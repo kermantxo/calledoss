@@ -199,10 +199,138 @@
     "web": "https://www.atletismosanturtzi.com",
     "adoc": "https://www.adocasociacion.es/Organizacion/17/Desde-Santurce-a-Bilbao"
    },
-   "status": "en directo",
-   "data": null
+   "status": "finalizado",
+   "data": {
+    "events": [
+     {
+      "name": "Masculino",
+      "round": "Clasificación oficial",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Javier Guerra Polo",
+        "club": "Vicky Foods Athletics",
+        "mark": "",
+        "sex": "M",
+        "nat": "ESP"
+       },
+       {
+        "pos": "2",
+        "name": "Mark Kipcoech",
+        "club": "",
+        "mark": "",
+        "sex": "M",
+        "nat": "KEN"
+       },
+       {
+        "pos": "3",
+        "name": "Nicholas Saitoti",
+        "club": "",
+        "mark": "",
+        "sex": "M"
+       }
+      ],
+      "a_mano": true
+     },
+     {
+      "name": "Primeros españoles",
+      "round": "Clasificación oficial",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Javier Guerra Polo",
+        "club": "Vicky Foods Athletics",
+        "mark": "",
+        "sex": "M",
+        "nat": "ESP"
+       },
+       {
+        "pos": "2",
+        "name": "Juan Antonio Pérez Moreno",
+        "club": "Joma",
+        "mark": "",
+        "sex": "M",
+        "nat": "ESP"
+       },
+       {
+        "pos": "3",
+        "name": "Raúl Celada Álvarez",
+        "club": "CA Bikila",
+        "mark": "",
+        "sex": "M",
+        "nat": "ESP"
+       }
+      ],
+      "a_mano": true
+     },
+     {
+      "name": "Femenino",
+      "round": "Clasificación oficial",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Brenda Jepchumba Kenei",
+        "club": "",
+        "mark": "",
+        "sex": "F",
+        "nat": "KEN"
+       },
+       {
+        "pos": "2",
+        "name": "Lidia Campo Sastre",
+        "club": "CA Hoka",
+        "mark": "",
+        "sex": "F",
+        "nat": "ESP"
+       },
+       {
+        "pos": "3",
+        "name": "Sara Alonso Martínez",
+        "club": "Asics Running",
+        "mark": "",
+        "sex": "F",
+        "nat": "ESP"
+       }
+      ],
+      "a_mano": true
+     },
+     {
+      "name": "Primeras españolas",
+      "round": "Clasificación oficial",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Lidia Campo Sastre",
+        "club": "CA Hoka",
+        "mark": "",
+        "sex": "F",
+        "nat": "ESP"
+       },
+       {
+        "pos": "2",
+        "name": "Sara Alonso Martínez",
+        "club": "Asics Running",
+        "mark": "",
+        "sex": "F",
+        "nat": "ESP"
+       },
+       {
+        "pos": "3",
+        "name": "Andrea Romero Escandel",
+        "club": "CA Hoka",
+        "mark": "",
+        "sex": "F",
+        "nat": "ESP"
+       }
+      ],
+      "a_mano": true
+     }
+    ]
+   },
+   "checked": "2026-11-29T12:54:56+01:00",
+   "results_id": "rfea-2026-11-29-carrera-internacional-desde-santurce-bilbao"
   }
  },
- "generated": "2026-11-29T12:47:55+01:00",
+ "generated": "2026-11-29T12:54:56+01:00",
  "any_active": true
 }
