@@ -61,12 +61,12 @@
  },
  "rfea-2026-11-29-103-allianz-jean-bouin": {
   "since": "2026-11-29",
-  "tries": 5,
+  "tries": 6,
   "last": "2026-11-30"
  },
  "rfea-2026-11-29-carrera-internacional-desde-santurce-bilbao": {
   "since": "2026-11-29",
-  "tries": 5,
+  "tries": 6,
   "last": "2026-11-30"
  },
  "avaibook-xiv-ruta-del-escalofrio-guardo": {
@@ -76,12 +76,12 @@
  },
  "adoc-2026-11-29-xliv-c-i-c-alcobendas-ciudad-europea-del": {
   "since": "2026-11-29",
-  "tries": 5,
+  "tries": 6,
   "last": "2026-11-30"
  },
  "rfea-2026-11-29-xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista": {
   "since": "2026-11-29",
-  "tries": 5,
+  "tries": 6,
   "last": "2026-11-30"
  }
 }
