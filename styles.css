@@ -1165,6 +1165,7 @@ nav.tabs a.lang-switch:hover{border-color:var(--brand);background:var(--brand);}
   box-shadow:var(--shadow);animation:toastIn .35s ease-out;
 }
 .home-toast[hidden]{display:none;}
+.home-toast-label{color:#FF6B5B;text-transform:uppercase;letter-spacing:0.05em;font-weight:800;margin-right:6px;}
 .home-toast-text{flex:1;font-size:17px;line-height:1.3;font-weight:600;}
 .home-toast-cta{
   flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:40px;

@@ -5260,11 +5260,10 @@ function showPodcastEpisode(ep){
    Para quitarla: pon AVISO_INICIO = null.
    ============================================================ */
 const AVISO_INICIO = {
-  id: 'minimas-la28',
-  texto: 'Ya son oficiales las mínimas olímpicas para Los Ángeles 2028.',
-  boton: 'Mirarlo ahora',
-  imagen: 'images/minimas-los-angeles-2028.jpg',
-  alt: 'Mínimas de World Athletics para los Juegos Olímpicos de Los Ángeles 2028, prueba a prueba, hombres y mujeres'
+  id: 'kwizera-belgrado',
+  etiqueta: 'Última hora',
+  texto: 'Rodrigue Kwizera podrá competir por España en el Europeo de Belgrado.'
+  // con imagen: añade  boton: 'Mirarlo ahora', imagen: 'images/....jpg', alt: '...'
 };
 (function(){
   if(!AVISO_INICIO || LANG !== 'es' || PAGE_VIEW !== 'home') return;
@@ -5272,38 +5271,41 @@ const AVISO_INICIO = {
   if(!grid) return;
   const KEY = 'calledoss-aviso-cerrado';
   try { if(localStorage.getItem(KEY) === AVISO_INICIO.id) return; } catch(e) {}
-  const img = '/' + AVISO_INICIO.imagen;
+  const img = AVISO_INICIO.imagen ? '/' + AVISO_INICIO.imagen : '';
   const box = document.createElement('div');
   box.className = 'home-toast';
   box.setAttribute('role', 'region');
   box.setAttribute('aria-label', 'Aviso');
-  box.innerHTML = '<p class="home-toast-text"></p>' +
-    '<a class="home-toast-cta" href="' + img + '"></a>' +
+  box.innerHTML = '<p class="home-toast-text">' + (AVISO_INICIO.etiqueta ? '<span class="home-toast-label"></span>' : '') + '<span class="home-toast-msg"></span></p>' +
+    (img ? '<a class="home-toast-cta" href="' + img + '"></a>' : '') +
     '<button type="button" class="home-toast-close" aria-label="Cerrar aviso">✕</button>';
-  box.querySelector('.home-toast-text').textContent = AVISO_INICIO.texto;
-  box.querySelector('.home-toast-cta').textContent = AVISO_INICIO.boton + ' →';
+  if(AVISO_INICIO.etiqueta) box.querySelector('.home-toast-label').textContent = AVISO_INICIO.etiqueta + ':';
+  box.querySelector('.home-toast-msg').textContent = AVISO_INICIO.texto;
   grid.parentNode.insertBefore(box, grid);
 
-  // la imagen se abre en grande encima de la web; Esc, la ✕ o pulsar fuera la cierran
-  const viewer = document.createElement('div');
-  viewer.className = 'img-viewer';
-  viewer.setAttribute('role', 'dialog');
-  viewer.setAttribute('aria-modal', 'true');
-  viewer.setAttribute('aria-label', AVISO_INICIO.texto);
-  viewer.hidden = true;
-  viewer.innerHTML = '<button type="button" class="img-viewer-close" aria-label="Cerrar imagen">✕</button><img alt="">';
-  viewer.querySelector('img').alt = AVISO_INICIO.alt;
-  document.body.appendChild(viewer);
-  const closeViewer = () => { viewer.hidden = true; document.body.style.overflow = ''; };
-  box.querySelector('.home-toast-cta').addEventListener('click', ev => {
-    ev.preventDefault();
-    viewer.querySelector('img').src = img;
-    viewer.hidden = false;
-    document.body.style.overflow = 'hidden';
-    viewer.querySelector('.img-viewer-close').focus();
-  });
-  viewer.addEventListener('click', ev => { if(ev.target !== viewer.querySelector('img')) closeViewer(); });
-  document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && !viewer.hidden) closeViewer(); });
+  if(img){
+    box.querySelector('.home-toast-cta').textContent = AVISO_INICIO.boton + ' →';
+    // la imagen se abre en grande encima de la web; Esc, la ✕ o pulsar fuera la cierran
+    const viewer = document.createElement('div');
+    viewer.className = 'img-viewer';
+    viewer.setAttribute('role', 'dialog');
+    viewer.setAttribute('aria-modal', 'true');
+    viewer.setAttribute('aria-label', AVISO_INICIO.texto);
+    viewer.hidden = true;
+    viewer.innerHTML = '<button type="button" class="img-viewer-close" aria-label="Cerrar imagen">✕</button><img alt="">';
+    viewer.querySelector('img').alt = AVISO_INICIO.alt || '';
+    document.body.appendChild(viewer);
+    const closeViewer = () => { viewer.hidden = true; document.body.style.overflow = ''; };
+    box.querySelector('.home-toast-cta').addEventListener('click', ev => {
+      ev.preventDefault();
+      viewer.querySelector('img').src = img;
+      viewer.hidden = false;
+      document.body.style.overflow = 'hidden';
+      viewer.querySelector('.img-viewer-close').focus();
+    });
+    viewer.addEventListener('click', ev => { if(ev.target !== viewer.querySelector('img')) closeViewer(); });
+    document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && !viewer.hidden) closeViewer(); });
+  }
 
   box.querySelector('.home-toast-close').addEventListener('click', () => {
     box.remove();
