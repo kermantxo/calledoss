@@ -230,6 +230,8 @@ window.CALLEDOSS_EN = {
   "Configurar": "Settings",
   "Configurar cookies": "Cookie settings",
   "Contacto": "Contact",
+  "Porras": "Prediction games",
+  "Acierta el podio español de las grandes carreras.": "Guess the Spanish podium of the big races.",
   "El atletismo español al día": "Spanish athletics, up to date",
   "El pódcast": "The podcast",
   "Entérate de los resultados, competiciones y rankings de cada modalidad en Calledoss.": "Results, competitions and rankings for every discipline of Spanish athletics, all in one place.",

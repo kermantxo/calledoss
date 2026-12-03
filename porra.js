@@ -6,7 +6,23 @@
    - Se cierra sola el domingo 6 de diciembre a las 8:00 (y la hoja tampoco acepta porras después).
    - Cuando hay resultados oficiales, se enseña el podio español.
    ============================================================ */
+/* Página «Porras» (calledoss.com/porras): cada tarjeta dice si la porra está abierta o cerrada */
 (function(){
+  const cards = document.querySelectorAll('.porras-card[data-cierre]');
+  cards.forEach(card => {
+    const cierre = new Date(card.dataset.cierre);
+    const abierta = new Date() < cierre;
+    card.classList.toggle('is-cerrada', !abierta);
+    card.querySelector('.porras-estado').textContent = abierta ? 'Abierta' : 'Cerrada';
+    card.querySelector('.porras-cierre').textContent = abierta
+      ? 'Se cierra el ' + cierre.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Madrid'}) + ' a las ' + cierre.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Madrid'})
+      : 'Porra cerrada';
+    card.querySelector('.porras-cta').textContent = abierta ? 'Haz tu porra →' : 'Ver resultados →';
+  });
+})();
+
+(function(){
+  if(!document.getElementById('porraForm')) return;
   // Dirección de la aplicación web de Google (acaba en /exec). Vacía = la porra aún no acepta envíos.
   const PORRA_URL = 'https://script.google.com/macros/s/AKfycbwYLgBbozGhTtBOkmLUAnL3wudDvnQRKFY_vElQl3xkShfn2QLhGSJ501PWMbTvstC5/exec';
   const CIERRE = new Date('2026-12-06T08:00:00+01:00');

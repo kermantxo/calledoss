@@ -748,7 +748,7 @@ nav.tabs button.active,nav.tabs a.active{color:#fff;border-bottom-color:var(--br
 .pill-live{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--brand-dark);border-radius:20px;
   font-family:'Roboto Mono',monospace;font-size:11px;font-weight:700;padding:2px 8px;letter-spacing:0.06em;}
 
-.home-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:0;padding-bottom:40px;}
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:0;padding-bottom:40px;}
 .home-card{
   max-width:none;border:none;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);
   padding:18px;flex-direction:row;align-items:flex-start;gap:14px;color:var(--ink);border-top:none;
@@ -1258,3 +1258,19 @@ nav.tabs a.lang-switch:hover{border-color:var(--brand);background:var(--brand);}
 @media (min-width:640px){ .porra-res-grid{grid-template-columns:1fr 1fr;} }
 /* avisos de Inicio uno debajo de otro */
 .home-toast + .home-toast{margin-top:-10px;}
+
+/* ---------- PORRAS (calledoss.com/porras): una tarjeta por porra ---------- */
+.porras-lista{list-style:none;display:grid;gap:16px;padding:0;margin:0 0 40px;}
+.porras-card a{display:grid;gap:6px;padding:20px;border-radius:var(--radius);background:var(--ink);color:#fff;text-decoration:none;
+  border-left:6px solid var(--brand);box-shadow:var(--shadow);transition:transform .15s;}
+.porras-card a:hover{transform:translateY(-2px);}
+.porras-card h2{font-size:clamp(40px,9vw,60px);line-height:0.95;color:#fff;}
+.porras-estado{justify-self:start;padding:3px 10px;border-radius:20px;background:#1F8F4E;color:#fff;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;}
+.porras-card.is-cerrada .porras-estado{background:#57544e;}
+.porras-carrera{color:var(--brand-soft);font-weight:700;font-size:18px;}
+.porras-que{color:#CFC8BF;font-size:17px;}
+.porras-cierre{color:#A8A198;font-size:15px;}
+.porras-cta{justify-self:start;margin-top:8px;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:40px;background:var(--brand);color:#fff;font-weight:700;font-size:18px;}
+@media (min-width:640px){ .porras-lista{grid-template-columns:1fr 1fr;} }
+
+a.home-card{text-decoration:none;color:inherit;}
