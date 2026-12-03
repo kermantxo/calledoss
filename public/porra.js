@@ -8,7 +8,7 @@
    ============================================================ */
 (function(){
   // Dirección de la aplicación web de Google (acaba en /exec). Vacía = la porra aún no acepta envíos.
-  const PORRA_URL = '';
+  const PORRA_URL = 'https://script.google.com/macros/s/AKfycbwYLgBbozGhTtBOkmLUAnL3wudDvnQRKFY_vElQl3xkShfn2QLhGSJ501PWMbTvstC5/exec';
   const CIERRE = new Date('2026-12-06T08:00:00+01:00');
   const DATA_URLS = [
     'https://calledoss-panel.kermantxo.workers.dev/data/',
