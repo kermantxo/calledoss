@@ -22,7 +22,9 @@ const CONFIG = {
   CIERRE: new Date('2026-12-06T08:00:00+01:00'),
   HOJA_PORRAS: 'Porras',
   HOJA_RESULTADOS: 'Resultados oficiales',
-  HOJA_CLASIFICACION: 'Clasificación'
+  HOJA_CLASIFICACION: 'Clasificación',
+  // Correo al que llega un aviso con cada porra nueva (vacío = no se avisa). Google deja enviar unos 100 al día.
+  AVISAR_A: ''
 };
 
 const CABECERA = ['Fecha y hora', 'Correo',
@@ -109,6 +111,16 @@ function doPost(e) {
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
+  }
+  if (CONFIG.AVISAR_A) {
+    try {  // si falla el aviso (p. ej. se acaba el cupo diario de Google), la porra ya está guardada
+      const total = hoja_(CONFIG.HOJA_PORRAS).getLastRow() - 1;
+      MailApp.sendEmail(CONFIG.AVISAR_A, 'Porra Valencia: nueva porra (' + total + ')',
+        'Nueva porra de ' + correo + '\n\n' +
+        'Masculino: 1º ' + m[0] + ', 2º ' + m[1] + ', 3º ' + m[2] + '\n' +
+        'Femenino: 1º ' + f[0] + ', 2º ' + f[1] + ', 3º ' + f[2] + '\n\n' +
+        'Porras recibidas hasta ahora: ' + total + '\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    } catch (err) { /* sin aviso, pero la porra queda guardada */ }
   }
   return respuesta_({ ok: true });
 }
