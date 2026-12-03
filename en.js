@@ -259,6 +259,7 @@ window.CALLEDOSS_EN = {
   "Para saber cuántas personas visitan la web y qué secciones se usan. Ahora mismo no se usan.": "To find out how many people visit the website and which sections they use. Not used at the moment.",
   "Podios de cada prueba, femenino y masculino.": "Podiums for every event, women and men.",
   "Política de cookies": "Cookie policy",
+  "Política de privacidad": "Privacy policy",
   "Próximas": "Upcoming",
   "Próximas competiciones": "Upcoming competitions",
   "Próximos 7 días": "Next 7 days",

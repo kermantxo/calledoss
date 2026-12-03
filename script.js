@@ -5256,59 +5256,84 @@ function showPodcastEpisode(ep){
 /* ============================================================
    AVISO DE INICIO: noticia encima de los recuadros («Lo que puedes ver hoy»…), con un botón que abre una imagen en grande.
    Solo en la página de Inicio en castellano. Si se cierra con la ✕, no vuelve a salir en ese navegador.
-   Para cambiar la noticia: edita AVISO_INICIO (cambia "id" para que la vean también quien cerró la anterior).
-   Para quitarla: pon AVISO_INICIO = null.
+   AVISO_INICIO es una lista: cada aviso sale uno debajo de otro, en ese orden. Con «enlace» el texto lleva a esa página.
+   Para cambiar un aviso: edítalo (cambia "id" para que lo vean también quien cerró el anterior). Para quitarlo: bórralo de la lista.
    ============================================================ */
-const AVISO_INICIO = {
-  id: 'kwizera-belgrado',
-  etiqueta: 'Última hora',
-  texto: 'Rodrigue Kwizera podrá competir por España en el Europeo de Belgrado.'
-  // con imagen: añade  boton: 'Mirarlo ahora', imagen: 'images/....jpg', alt: '...'
-};
+const AVISO_INICIO = [
+  {
+    id: 'porra-valencia-2026',
+    etiqueta: 'Porra Valencia',
+    texto: 'Haz tu porra para el maratón de Valencia',
+    enlace: '/porra',
+    boton: 'Participar',
+    hasta: '2026-12-06T08:00:00+01:00'   // a partir de aquí el aviso cambia el botón por «Ver resultados»
+  },
+  {
+    id: 'kwizera-belgrado',
+    etiqueta: 'Última hora',
+    texto: 'Rodrigue Kwizera podrá competir por España en el Europeo de Belgrado.'
+    // con imagen: añade  boton: 'Mirarlo ahora', imagen: 'images/....jpg', alt: '...'
+  }
+];
 (function(){
-  if(!AVISO_INICIO || LANG !== 'es' || PAGE_VIEW !== 'home') return;
+  const avisos = Array.isArray(AVISO_INICIO) ? AVISO_INICIO : (AVISO_INICIO ? [AVISO_INICIO] : []);
+  if(!avisos.length || LANG !== 'es' || PAGE_VIEW !== 'home') return;
   const grid = document.querySelector('#view-home .now-grid');
   if(!grid) return;
   const KEY = 'calledoss-aviso-cerrado';
-  try { if(localStorage.getItem(KEY) === AVISO_INICIO.id) return; } catch(e) {}
-  const img = AVISO_INICIO.imagen ? '/' + AVISO_INICIO.imagen : '';
-  const box = document.createElement('div');
-  box.className = 'home-toast';
-  box.setAttribute('role', 'region');
-  box.setAttribute('aria-label', 'Aviso');
-  box.innerHTML = '<p class="home-toast-text">' + (AVISO_INICIO.etiqueta ? '<span class="home-toast-label"></span>' : '') + '<span class="home-toast-msg"></span></p>' +
-    (img ? '<a class="home-toast-cta" href="' + img + '"></a>' : '') +
-    '<button type="button" class="home-toast-close" aria-label="Cerrar aviso">✕</button>';
-  if(AVISO_INICIO.etiqueta) box.querySelector('.home-toast-label').textContent = AVISO_INICIO.etiqueta + ':';
-  box.querySelector('.home-toast-msg').textContent = AVISO_INICIO.texto;
-  grid.parentNode.insertBefore(box, grid);
+  let cerrados = [];
+  try { const v = localStorage.getItem(KEY) || ''; cerrados = v.startsWith('[') ? JSON.parse(v) : [v]; } catch(e) {}
+  avisos.forEach(av => {
+    if(cerrados.includes(av.id)) return;
+    const img = av.imagen ? '/' + av.imagen : '';
+    const href = img || av.enlace || '';
+    const box = document.createElement('div');
+    box.className = 'home-toast';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', av.etiqueta || 'Aviso');
+    box.innerHTML = '<p class="home-toast-text">' + (av.etiqueta ? '<span class="home-toast-label"></span>' : '') + '<span class="home-toast-msg"></span></p>' +
+      (href && av.boton ? '<a class="home-toast-cta" href="' + href + '"></a>' : '') +
+      '<button type="button" class="home-toast-close" aria-label="Cerrar aviso">✕</button>';
+    if(av.etiqueta) box.querySelector('.home-toast-label').textContent = av.etiqueta + ':';
+    const msg = box.querySelector('.home-toast-msg');
+    if(av.enlace && !img){
+      const a = document.createElement('a');
+      a.href = av.enlace;
+      a.className = 'home-toast-link';
+      a.textContent = av.texto;
+      msg.appendChild(a);
+    } else msg.textContent = av.texto;
+    const pasado = av.hasta && new Date() >= new Date(av.hasta);
+    if(href && av.boton) box.querySelector('.home-toast-cta').textContent = (pasado ? 'Ver resultados' : av.boton) + ' →';
+    grid.parentNode.insertBefore(box, grid);
 
-  if(img){
-    box.querySelector('.home-toast-cta').textContent = AVISO_INICIO.boton + ' →';
-    // la imagen se abre en grande encima de la web; Esc, la ✕ o pulsar fuera la cierran
-    const viewer = document.createElement('div');
-    viewer.className = 'img-viewer';
-    viewer.setAttribute('role', 'dialog');
-    viewer.setAttribute('aria-modal', 'true');
-    viewer.setAttribute('aria-label', AVISO_INICIO.texto);
-    viewer.hidden = true;
-    viewer.innerHTML = '<button type="button" class="img-viewer-close" aria-label="Cerrar imagen">✕</button><img alt="">';
-    viewer.querySelector('img').alt = AVISO_INICIO.alt || '';
-    document.body.appendChild(viewer);
-    const closeViewer = () => { viewer.hidden = true; document.body.style.overflow = ''; };
-    box.querySelector('.home-toast-cta').addEventListener('click', ev => {
-      ev.preventDefault();
-      viewer.querySelector('img').src = img;
-      viewer.hidden = false;
-      document.body.style.overflow = 'hidden';
-      viewer.querySelector('.img-viewer-close').focus();
+    if(img){
+      // la imagen se abre en grande encima de la web; Esc, la ✕ o pulsar fuera la cierran
+      const viewer = document.createElement('div');
+      viewer.className = 'img-viewer';
+      viewer.setAttribute('role', 'dialog');
+      viewer.setAttribute('aria-modal', 'true');
+      viewer.setAttribute('aria-label', av.texto);
+      viewer.hidden = true;
+      viewer.innerHTML = '<button type="button" class="img-viewer-close" aria-label="Cerrar imagen">✕</button><img alt="">';
+      viewer.querySelector('img').alt = av.alt || '';
+      document.body.appendChild(viewer);
+      const closeViewer = () => { viewer.hidden = true; document.body.style.overflow = ''; };
+      box.querySelector('.home-toast-cta').addEventListener('click', ev => {
+        ev.preventDefault();
+        viewer.querySelector('img').src = img;
+        viewer.hidden = false;
+        document.body.style.overflow = 'hidden';
+        viewer.querySelector('.img-viewer-close').focus();
+      });
+      viewer.addEventListener('click', ev => { if(ev.target !== viewer.querySelector('img')) closeViewer(); });
+      document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && !viewer.hidden) closeViewer(); });
+    }
+
+    box.querySelector('.home-toast-close').addEventListener('click', () => {
+      box.remove();
+      cerrados.push(av.id);
+      try { localStorage.setItem(KEY, JSON.stringify(cerrados)); } catch(e) {}
     });
-    viewer.addEventListener('click', ev => { if(ev.target !== viewer.querySelector('img')) closeViewer(); });
-    document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && !viewer.hidden) closeViewer(); });
-  }
-
-  box.querySelector('.home-toast-close').addEventListener('click', () => {
-    box.remove();
-    try { localStorage.setItem(KEY, AVISO_INICIO.id); } catch(e) {}
   });
 })();

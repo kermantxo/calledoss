@@ -27,7 +27,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "October", "November", "December"]
 SECTIONS = [("", "1.0", "hourly"), ("calendario", "0.9", "daily"), ("resultados", "0.9", "hourly"),
             ("directo", "0.7", "hourly"), ("proximas", "0.8", "daily"), ("ranking", "0.8", "daily"),
-            ("contacto", "0.3", "monthly"), ("cookies", "0.2", "yearly"),
+            ("contacto", "0.3", "monthly"), ("cookies", "0.2", "yearly"), ("porra", "0.6", "daily"), ("privacidad", "0.2", "yearly"),
             ("en/", "0.9", "hourly"), ("en/calendar", "0.8", "daily"), ("en/results", "0.8", "hourly"),
             ("en/live", "0.6", "hourly"), ("en/upcoming", "0.7", "daily"), ("en/rankings", "0.7", "daily"),
             ("en/contact", "0.3", "monthly"), ("en/cookies", "0.2", "yearly")]

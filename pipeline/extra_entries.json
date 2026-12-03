@@ -4300,5 +4300,276 @@
     "note": "Anunciado por la organización (ADOC): subcampeona del mundo de trail y ganadora del maratón alpino Zegama-Aizkorri"
    }
   ]
+ },
+ "rfea-2026-12-06-maraton-valencia-trinidad-alfonso-zurich": {
+  "_fuente": "Entry list oficial de la élite (Valencia Ciudad del Running): https://www.valenciaciudaddelrunning.com/listado-atletas-entry-list-del-maraton-valencia-2026/ — solo los españoles (lo pidió Kerman el 03/12/2026), con su dorsal y la marca tal cual la da la organización; sin liebres.",
+  "fuente": "https://www.valenciaciudaddelrunning.com/listado-atletas-entry-list-del-maraton-valencia-2026/",
+  "max_por_sexo": 40,
+  "atletas": [
+   {
+    "name": "Ibrahim Chakir Elosri",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 24,
+    "note": "Marca personal en maratón (lista oficial): 2h07:21"
+   },
+   {
+    "name": "Yago Rojo Sancho",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 25,
+    "note": "Marca personal en maratón (lista oficial): 2h07:47"
+   },
+   {
+    "name": "Daniel Mateo",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 50,
+    "note": "Marca personal en maratón (lista oficial): 2h08:22"
+   },
+   {
+    "name": "Jorge Gonzalez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 51,
+    "note": "Marca personal en maratón (lista oficial): 2h08:34"
+   },
+   {
+    "name": "Andreu Blanes Reig",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 67,
+    "note": "Marca personal en maratón (lista oficial): 2h09:18"
+   },
+   {
+    "name": "Chakib Lachgar Latrache",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 74,
+    "note": "Marca personal en maratón (lista oficial): 2h09:55"
+   },
+   {
+    "name": "Jesús Angel",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 79,
+    "note": "Marca personal en maratón (lista oficial): 2h10:16"
+   },
+   {
+    "name": "Iraitz Arrospide",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 86,
+    "note": "Marca personal en maratón (lista oficial): 2h10:59"
+   },
+   {
+    "name": "Cristian Martinez Alaez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 114,
+    "note": "Marca personal en maratón (lista oficial): 2h13:05"
+   },
+   {
+    "name": "Abdennasser Oukhelfen",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 117,
+    "note": "Marca personal en maratón (lista oficial): 2h12:13"
+   },
+   {
+    "name": "Josep Gómez Sarria",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 129,
+    "note": "Marca personal en maratón (lista oficial): 2h13:50"
+   },
+   {
+    "name": "Alberto Puyuelo",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 169,
+    "note": "Marca personal en maratón (lista oficial): 2h17:10"
+   },
+   {
+    "name": "Albert Olle Aldeguer",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 181,
+    "note": "Marca personal en maratón (lista oficial): 2h17:47"
+   },
+   {
+    "name": "Mikel García Escocia",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 193,
+    "note": "Marca personal en maratón (lista oficial): 2h18:27"
+   },
+   {
+    "name": "Ivan Hernandez Illan",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 198,
+    "note": "Marca personal en maratón (lista oficial): 2h18:43"
+   },
+   {
+    "name": "Artur Bossy Anguera",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 205,
+    "note": "Marca personal en maratón (lista oficial): 2h19:11"
+   },
+   {
+    "name": "Alex Cervero",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 219,
+    "note": "Marca personal en maratón (lista oficial): 2h19:51"
+   },
+   {
+    "name": "Miguel Risco",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 227,
+    "note": "Marca personal en maratón (lista oficial): 2h19:59"
+   },
+   {
+    "name": "Adel Mechaal",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 22,
+    "note": "Marca personal en media maratón (lista oficial): 1h01:00"
+   },
+   {
+    "name": "Alejandro González",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 236,
+    "note": "Marca personal en media maratón (lista oficial): 1h04:23"
+   },
+   {
+    "name": "Fernando González-Mohíno",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 248,
+    "note": "Marca personal en media maratón (lista oficial): 1h05:13"
+   },
+   {
+    "name": "Luis Agustín Escriche",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 250,
+    "note": "Marca personal en media maratón (lista oficial): 1h05:30"
+   },
+   {
+    "name": "Pablo Otero",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 255,
+    "note": "Marca personal en media maratón (lista oficial): 1h05:35"
+   },
+   {
+    "name": "Joseba Díaz",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 272,
+    "note": "Marca personal en la lista oficial: 29.56"
+   },
+   {
+    "name": "Laura Luengo",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 308,
+    "note": "Marca personal en maratón (lista oficial): 2h22:31"
+   },
+   {
+    "name": "Meritxell Soler",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 311,
+    "note": "Marca personal en maratón (lista oficial): 2h23:49"
+   },
+   {
+    "name": "Fatima Ouhaddou",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 312,
+    "note": "Marca personal en maratón (lista oficial): 2h24:05"
+   },
+   {
+    "name": "Ester Navarrete",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 317,
+    "note": "Marca personal en maratón (lista oficial): 2h24:31"
+   },
+   {
+    "name": "Ikram Rharsalla Laktab",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 350,
+    "note": "Marca personal en maratón (lista oficial): 2h28:35"
+   },
+   {
+    "name": "María Lázaro",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 482,
+    "note": "Marca personal en maratón (lista oficial): 2h35:52"
+   },
+   {
+    "name": "Ana Llorens",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 483,
+    "note": "Marca personal en maratón (lista oficial): 2h43:05"
+   },
+   {
+    "name": "Irene Sánchez-Escribano",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 324,
+    "note": "Marca personal en media maratón (lista oficial): 1h08:47"
+   },
+   {
+    "name": "Cristina Juan",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Maratón",
+    "bib": 484,
+    "note": "Marca personal en media maratón (lista oficial): 1h16:21"
+   }
+  ]
  }
 }

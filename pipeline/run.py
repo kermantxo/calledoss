@@ -13,7 +13,7 @@ import os
 import sys
 import time
 
-from . import backfill, calendar_build, highlights, live, podcast, previas, ranking, results, static_pages
+from . import backfill, calendar_build, highlights, live, podcast, porra, previas, ranking, results, static_pages
 from .common import Health, Http, load_json, save_json, iso_now
 
 
@@ -30,6 +30,7 @@ def daily():
     health.run("previas", "Previas (listas de inscritos)", previas.run, h, health, items, expect_min=0)
     health.run("ranking", "Ranking RFEA (aire libre y pista cubierta)", ranking.run, h, health, expect_min=20)
     health.run("podcast", "Pódcast (último programa en Spotify)", podcast.run, h, health)
+    health.run("porra", "Porra Valencia (entry list y podio español)", porra.run, h, health, expect_min=0)
     live.plan(items)
     health.save()
 
@@ -45,6 +46,7 @@ def results_only():
     items = _items()
     health.run("results", "Resultados (todas las fuentes)", results.sweep, h, items, health, expect_min=0)
     health.run("podcast", "Pódcast (último programa en Spotify)", podcast.run, h, health)
+    health.run("porra", "Porra Valencia (entry list y podio español)", porra.run, h, health, expect_min=0)
     health.save()
 
 
@@ -55,6 +57,7 @@ def previas_only():
     items = _items()
     calendar_build.add_extra_links(items)  # enlaces añadidos a mano (pipeline/extra_links.json), p. ej. un PDF de inscritos
     health.run("previas", "Previas (listas de inscritos)", previas.run, h, health, items, expect_min=0)
+    health.run("porra", "Porra Valencia (entry list y podio español)", porra.run, h, health, expect_min=0)
     health.save()
 
 
@@ -113,6 +116,12 @@ def podcast_only():
     health.save()
 
 
+def porra_only():
+    h, health = Http(), Health()
+    health.run("porra", "Porra Valencia (entry list y podio español)", porra.run, h, health, expect_min=0)
+    health.save()
+
+
 def paginas():
     """Páginas de resultados para Google (una por competición) y sitemap.xml."""
     print("páginas de resultados:", static_pages.run())
@@ -130,5 +139,5 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "daily"
     t = time.time()
     {"daily": daily, "results": results_only, "plan": plan_only, "live": live_tick, "backfill": backfill_run,
-     "revisar": revisar, "previas": previas_only, "ranking": ranking_only, "paginas": paginas, "podcast": podcast_only}[mode]()
+     "revisar": revisar, "previas": previas_only, "ranking": ranking_only, "paginas": paginas, "podcast": podcast_only, "porra": porra_only}[mode]()
     print("%s terminado en %.0f s" % (mode, time.time() - t))

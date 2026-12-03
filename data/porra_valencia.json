@@ -1,0 +1,182 @@
+{
+ "carrera": "Maratón Valencia Trinidad Alfonso Zurich 2026",
+ "fecha": "2026-12-06",
+ "salida": "08:15",
+ "cierre": "2026-12-06T08:00:00+01:00",
+ "entry_list": {
+  "ok": true,
+  "url": "https://www.valenciaciudaddelrunning.com/listado-atletas-entry-list-del-maraton-valencia-2026/",
+  "leida": "2026-12-03T14:06:57+01:00",
+  "masculino": [
+   {
+    "nombre": "Ibrahim Chakir Elosri",
+    "dorsal": "24",
+    "marca": "2h07:21"
+   },
+   {
+    "nombre": "Yago Rojo Sancho",
+    "dorsal": "25",
+    "marca": "2h07:47"
+   },
+   {
+    "nombre": "Daniel Mateo",
+    "dorsal": "50",
+    "marca": "2h08:22"
+   },
+   {
+    "nombre": "Jorge Gonzalez",
+    "dorsal": "51",
+    "marca": "2h08:34"
+   },
+   {
+    "nombre": "Andreu Blanes Reig",
+    "dorsal": "67",
+    "marca": "2h09:18"
+   },
+   {
+    "nombre": "Chakib Lachgar Latrache",
+    "dorsal": "74",
+    "marca": "2h09:55"
+   },
+   {
+    "nombre": "Jesús Angel",
+    "dorsal": "79",
+    "marca": "2h10:16"
+   },
+   {
+    "nombre": "Iraitz Arrospide",
+    "dorsal": "86",
+    "marca": "2h10:59"
+   },
+   {
+    "nombre": "Cristian Martinez Alaez",
+    "dorsal": "114",
+    "marca": "2h13:05"
+   },
+   {
+    "nombre": "Abdennasser Oukhelfen",
+    "dorsal": "117",
+    "marca": "2h12:13"
+   },
+   {
+    "nombre": "Josep Gómez Sarria",
+    "dorsal": "129",
+    "marca": "2h13:50"
+   },
+   {
+    "nombre": "Alberto Puyuelo",
+    "dorsal": "169",
+    "marca": "2h17:10"
+   },
+   {
+    "nombre": "Albert Olle Aldeguer",
+    "dorsal": "181",
+    "marca": "2h17:47"
+   },
+   {
+    "nombre": "Mikel García Escocia",
+    "dorsal": "193",
+    "marca": "2h18:27"
+   },
+   {
+    "nombre": "Ivan Hernandez Illan",
+    "dorsal": "198",
+    "marca": "2h18:43"
+   },
+   {
+    "nombre": "Artur Bossy Anguera",
+    "dorsal": "205",
+    "marca": "2h19:11"
+   },
+   {
+    "nombre": "Alex Cervero",
+    "dorsal": "219",
+    "marca": "2h19:51"
+   },
+   {
+    "nombre": "Miguel Risco",
+    "dorsal": "227",
+    "marca": "2h19:59"
+   },
+   {
+    "nombre": "Adel Mechaal",
+    "dorsal": "22",
+    "marca": "1h01:00"
+   },
+   {
+    "nombre": "Alejandro González",
+    "dorsal": "236",
+    "marca": "1h04:23"
+   },
+   {
+    "nombre": "Fernando González-Mohíno",
+    "dorsal": "248",
+    "marca": "1h05:13"
+   },
+   {
+    "nombre": "Luis Agustín Escriche",
+    "dorsal": "250",
+    "marca": "1h05:30"
+   },
+   {
+    "nombre": "Pablo Otero",
+    "dorsal": "255",
+    "marca": "1h05:35"
+   },
+   {
+    "nombre": "Joseba Díaz",
+    "dorsal": "272",
+    "marca": "29.56"
+   }
+  ],
+  "femenino": [
+   {
+    "nombre": "Laura Luengo",
+    "dorsal": "308",
+    "marca": "2h22:31"
+   },
+   {
+    "nombre": "Meritxell Soler",
+    "dorsal": "311",
+    "marca": "2h23:49"
+   },
+   {
+    "nombre": "Fatima Ouhaddou",
+    "dorsal": "312",
+    "marca": "2h24:05"
+   },
+   {
+    "nombre": "Ester Navarrete",
+    "dorsal": "317",
+    "marca": "2h24:31"
+   },
+   {
+    "nombre": "Ikram Rharsalla Laktab",
+    "dorsal": "350",
+    "marca": "2h28:35"
+   },
+   {
+    "nombre": "María Lázaro",
+    "dorsal": "482",
+    "marca": "2h35:52"
+   },
+   {
+    "nombre": "Ana Llorens",
+    "dorsal": "483",
+    "marca": "2h43:05"
+   },
+   {
+    "nombre": "Irene Sánchez-Escribano",
+    "dorsal": "324",
+    "marca": "1h08:47"
+   },
+   {
+    "nombre": "Cristina Juan",
+    "dorsal": "484",
+    "marca": "1h16:21"
+   }
+  ]
+ },
+ "resultados": null,
+ "actualizado": "2026-12-03T14:06:57+01:00"
+}

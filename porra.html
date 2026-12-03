@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porra Valencia · Maratón Valencia 2026 · Calledoss</title>
+<meta name="description" content="Haz tu porra para el Maratón de Valencia 2026: elige los tres primeros españoles y las tres primeras españolas. Gratis y sin registro.">
+<link rel="canonical" href="https://calledoss.com/porra">
+<meta name="theme-color" content="#1B1A19">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calledoss">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://calledoss.com/porra">
+<meta property="og:title" content="Porra Valencia · Calledoss">
+<meta property="og:description" content="¿Quiénes serán los tres primeros españoles y españolas del Maratón de Valencia? Haz tu porra.">
+<meta property="og:image" content="https://calledoss.com/images/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=20261203a">
+</head>
+<body class="porra-page">
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="/" aria-label="Ir a la página principal de Calledoss"><img src="images/logo.png" alt="Calledoss"><small>CALLEDOSS</small></a>
+    <nav class="tabs tabs-static" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="/calendario">Calendario</a>
+      <a href="/resultados">Resultados</a>
+      <a href="/directo">En directo</a>
+      <a href="/proximas">Próximas</a>
+      <a href="/ranking">Ranking</a>
+      <a href="/contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="porra">
+  <div class="hero porra-hero">
+    <div class="eyebrow">Maratón Valencia 2026 · domingo 6 de diciembre, 8:15</div>
+    <h1>Porra Valencia</h1>
+    <p>Elige a los tres primeros españoles y a las tres primeras españolas. 3 puntos por cada acierto en su puesto exacto y 1 punto si aciertas un atleta del podio español en otro puesto.</p>
+  </div>
+
+  <div class="porra-aviso" id="porraAviso" role="status" hidden></div>
+
+  <form class="porra-form" id="porraForm" novalidate hidden>
+    <div class="porra-field">
+      <label for="porraCorreo">Tu correo electrónico</label>
+      <input type="email" id="porraCorreo" name="correo" autocomplete="email" inputmode="email" required maxlength="120" placeholder="nombre@correo.com">
+      <p class="porra-error" id="errCorreo" hidden></p>
+    </div>
+
+    <fieldset class="porra-cat" id="catM">
+      <legend>Masculino · primeros españoles</legend>
+      <div class="porra-picks" data-cat="masculino"></div>
+      <p class="porra-error" id="errM" hidden></p>
+    </fieldset>
+
+    <fieldset class="porra-cat" id="catF">
+      <legend>Femenino · primeras españolas</legend>
+      <div class="porra-picks" data-cat="femenino"></div>
+      <p class="porra-error" id="errF" hidden></p>
+    </fieldset>
+
+    <div class="porra-trampa" aria-hidden="true">
+      <label for="porraWeb">No rellenes este campo</label>
+      <input type="text" id="porraWeb" name="web" tabindex="-1" autocomplete="off">
+    </div>
+
+    <label class="porra-check">
+      <input type="checkbox" id="porraConsent" required>
+      <span>Acepto que Calledoss use mi correo solo para esta porra (identificar mi participación y avisarme si gano). Más información en la <a href="/privacidad">política de privacidad</a>.</span>
+    </label>
+    <p class="porra-error" id="errConsent" hidden></p>
+
+    <button type="submit" class="porra-btn" id="porraEnviar">Enviar mi porra</button>
+    <p class="porra-error porra-error-envio" id="errEnvio" role="alert" hidden></p>
+    <p class="porra-nota" id="porraFuente"></p>
+  </form>
+
+  <section class="porra-ok" id="porraOk" hidden>
+    <h2>¡Porra enviada!</h2>
+    <p>Ya estás dentro. Comparte tu porra:</p>
+    <canvas id="porraCanvas" width="1080" height="1350" aria-label="Imagen de tu porra para compartir"></canvas>
+    <div class="porra-share">
+      <button type="button" class="porra-btn" id="porraCompartir">Compartir imagen</button>
+      <a class="porra-btn porra-btn-wa" id="porraWhatsapp" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button type="button" class="porra-btn porra-btn-sec" id="porraDescargar">Descargar imagen</button>
+    </div>
+    <p class="porra-nota">Para Instagram: pulsa «Compartir imagen» desde el móvil y elige Instagram, o descarga la imagen y súbela a tu historia.</p>
+  </section>
+
+  <section class="porra-res" id="porraRes" hidden>
+    <h2>Podio español oficial</h2>
+    <div class="porra-res-grid" id="porraResGrid"></div>
+    <p class="porra-nota" id="porraResFuente"></p>
+  </section>
+</main>
+
+<footer>
+  <span>CALLEDOSS © 2026 — Atletismo español</span>
+  <span class="footer-links"><a href="/contacto">Contacto</a> · <a href="/privacidad">Política de privacidad</a> · <a href="cookies.html">Política de cookies</a></span>
+  <span>Lista de atletas: entry list oficial del Maratón Valencia</span>
+</footer>
+
+<script src="porra.js?v=20261203a"></script>
+</body>
+</html>

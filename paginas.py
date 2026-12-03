@@ -201,7 +201,8 @@ def main():
                 f.write(out)
         print(name)
     os.makedirs(os.path.join("public", "en"), exist_ok=True)
-    for name in ("robots.txt", "sitemap.xml", "en.js", os.path.join("en", "cookies.html")):
+    for name in ("robots.txt", "sitemap.xml", "en.js", os.path.join("en", "cookies.html"),
+                 "porra.html", "porra.js", "privacidad.html"):
         shutil.copy(name, os.path.join("public", name))
 
 
