@@ -4571,5 +4571,176 @@
     "note": "Marca personal en media maratón (lista oficial): 1h16:21"
    }
   ]
+ },
+ "rfea-2026-12-08-liv-cross-nacional-ayuntamiento-de-cantimpalos": {
+  "_fuente": "Noticia de ADOC «Cantimpalos presenta su próxima edición» (01/12/2026), pasada por Kerman el 03/12/2026: https://www.adocasociacion.es/Noticia/727/Cantimpalos-presenta-su-proxima-edicion — solo los nombres de la noticia, en su orden; 'bib' es ese orden, no el dorsal. Nombres como ya salen en la web: «Javi Guerra» = Javier Guerra, «Katerine» = Katherine Tisalema, «Lidia Camp o» = Lidia Campo, tildes en Rubén Álvarez y Azucena Díaz. Chicas a las 13:00 (7 km), chicos a las 13:30 (9 km).",
+  "fuente": [
+   "https://www.adocasociacion.es/Noticia/727/Cantimpalos-presenta-su-proxima-edicion",
+   "https://www.adocasociacion.es/Organizacion/8/Cantimpalos-Segovia"
+  ],
+  "solo_anunciados": true,
+  "max_por_sexo": 30,
+  "atletas": [
+   {
+    "name": "Javier Guerra",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciado por ADOC en la presentación (local; ganador en la Desde Santurce a Bilbao)",
+    "bib": 1
+   },
+   {
+    "name": "David Bascuñana",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 2
+   },
+   {
+    "name": "Vicente Viciosa",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 3
+   },
+   {
+    "name": "Brahim El Ourzadi",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 4
+   },
+   {
+    "name": "Rubén Álvarez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 5
+   },
+   {
+    "name": "Dani Alonso",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 6
+   },
+   {
+    "name": "Mario Priego",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 7
+   },
+   {
+    "name": "Yahya Aouina",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Posible participante, según ADOC («y puede que también»); campeón de España de cross en 2025",
+    "bib": 8
+   },
+   {
+    "name": "Zakariya Boufaljat",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 9
+   },
+   {
+    "name": "Katherine Tisalema",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC como favorita (2.ª en Aranda, ganadora en Quintanar de la Orden)",
+    "bib": 1
+   },
+   {
+    "name": "Carla Arce",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación de la carrera",
+    "bib": 2
+   },
+   {
+    "name": "Lidia Campo",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación (2.ª en la Desde Santurce a Bilbao)",
+    "bib": 3
+   },
+   {
+    "name": "Andrea Romero",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación de la carrera",
+    "bib": 4
+   },
+   {
+    "name": "Laura Priego",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación de la carrera",
+    "bib": 5
+   },
+   {
+    "name": "Antía Castro",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación de la carrera",
+    "bib": 6
+   },
+   {
+    "name": "Celia Antón",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación de la carrera",
+    "bib": 7
+   },
+   {
+    "name": "Queralt Criado",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación de la carrera",
+    "bib": 8
+   },
+   {
+    "name": "Cristina Polanco",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación de la carrera",
+    "bib": 9
+   },
+   {
+    "name": "Sara Alonso",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación (subcampeona mundial de trail; 3.ª en la Desde Santurce a Bilbao)",
+    "bib": 10
+   },
+   {
+    "name": "Azucena Díaz",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto",
+    "note": "Anunciada por ADOC en la presentación; recibirá un homenaje de la organización en su última temporada",
+    "bib": 11
+   }
+  ]
  }
 }
