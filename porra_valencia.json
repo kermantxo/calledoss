@@ -6,7 +6,7 @@
  "entry_list": {
   "ok": true,
   "url": "https://www.valenciaciudaddelrunning.com/listado-atletas-entry-list-del-maraton-valencia-2026/",
-  "leida": "2026-12-04T10:11:25+01:00",
+  "leida": "2026-12-04T18:46:58+01:00",
   "masculino": [
    {
     "nombre": "Ibrahim Chakir Elosri",
@@ -161,11 +161,6 @@
     "marca": "2h35:52"
    },
    {
-    "nombre": "Ana Llorens",
-    "dorsal": "483",
-    "marca": "2h43:05"
-   },
-   {
     "nombre": "Irene Sánchez-Escribano",
     "dorsal": "324",
     "marca": "1h08:47"
@@ -178,5 +173,5 @@
   ]
  },
  "resultados": null,
- "actualizado": "2026-12-04T10:11:25+01:00"
+ "actualizado": "2026-12-04T18:46:58+01:00"
 }
