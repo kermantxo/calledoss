@@ -3366,5 +3366,255 @@
     ]
    }
   ]
+ },
+ "rfea-2026-12-05-campeonato-de-espana-de-short-track-master-por-clubes": {
+  "_fuente_horario": "Circular RFEA 217/2026 (25/11/2026), «Equipos participantes, dorsales, sorteo y horario»: hora de cada prueba (columna «Hora»)",
+  "horario": "https://atletismorfea.es/sites/default/files/2026-11/217-2026%20Campeonato%20de%20Espa%C3%B1a%20de%20Short%20Track%20Master%20por%20clubes%20-%20Equipos%20participantes%2C%20dorsales%2C%20sorteo%20y%20horario.pdf",
+  "time": "16:00",
+  "time_end": "19:30",
+  "schedule": [
+   {
+    "d": "2026-12-05",
+    "t": "16:00",
+    "e": "Mujeres",
+    "r": "Salto de Altura"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "16:00",
+    "e": "Hombres",
+    "r": "Salto con Pértiga"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "16:00",
+    "e": "Hombres",
+    "r": "Salto de Longitud"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "16:10",
+    "e": "Mixto",
+    "r": "60 m Extra · Extra"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "16:15",
+    "e": "Hombres",
+    "r": "60 m Extra · Extra"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "16:35",
+    "e": "Mixto",
+    "r": "200 m Extra · Extra"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "16:45",
+    "e": "Hombres",
+    "r": "3000 m"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:00",
+    "e": "Mujeres",
+    "r": "Salto de Longitud"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:00",
+    "e": "Mujeres",
+    "r": "3000 m"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:15",
+    "e": "Mujeres",
+    "r": "Lanzamiento de Peso"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:15",
+    "e": "Hombres",
+    "r": "60 m vallas"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:25",
+    "e": "Mujeres",
+    "r": "60 m vallas"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:35",
+    "e": "Hombres",
+    "r": "60 m"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:40",
+    "e": "Mujeres",
+    "r": "60 m"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:50",
+    "e": "Hombres",
+    "r": "400 m · Serie 1/2"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "17:55",
+    "e": "Hombres",
+    "r": "400 m · Serie 2/2"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:00",
+    "e": "Hombres",
+    "r": "Salto de Altura"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:00",
+    "e": "Hombres",
+    "r": "Triple"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:00",
+    "e": "Mujeres",
+    "r": "400 m · Serie 1/2"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:05",
+    "e": "Mujeres",
+    "r": "400 m · Serie 2/2"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:15",
+    "e": "Mujeres",
+    "r": "Salto con Pértiga"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:15",
+    "e": "Hombres",
+    "r": "1500 m"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:25",
+    "e": "Mujeres",
+    "r": "1500 m"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:30",
+    "e": "Hombres",
+    "r": "Lanzamiento de Peso"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:35",
+    "e": "Hombres",
+    "r": "200 m · Serie 1/2"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:40",
+    "e": "Hombres",
+    "r": "200 m · Serie 2/2"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:45",
+    "e": "Mujeres",
+    "r": "200 m · Serie 1/2"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "18:50",
+    "e": "Mujeres",
+    "r": "200 m · Serie 2/2"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "19:00",
+    "e": "Mujeres",
+    "r": "Triple"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "19:00",
+    "e": "Hombres",
+    "r": "800 m"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "19:05",
+    "e": "Mujeres",
+    "r": "800 m"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "19:15",
+    "e": "Hombres",
+    "r": "4x200 m · 5º al 8º"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "19:20",
+    "e": "Hombres",
+    "r": "4x200 m · 1º al 4º"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "19:25",
+    "e": "Mujeres",
+    "r": "4x200 m · 5º al 8º"
+   },
+   {
+    "d": "2026-12-05",
+    "t": "19:30",
+    "e": "Mujeres",
+    "r": "4x200 m · 1º al 4º"
+   }
+  ]
+ },
+ "rfea-2026-12-06-maraton-valencia-trinidad-alfonso-zurich": {
+  "_fuente_horario": "Guía oficial de la carrera (valenciaciudaddelrunning.com/maraton/guia-de-la-carrera/): salida a las 8:15",
+  "horario": "https://www.valenciaciudaddelrunning.com/maraton/guia-de-la-carrera/",
+  "time": "08:15",
+  "schedule": [
+   {
+    "d": "2026-12-06",
+    "t": "08:15",
+    "e": "Hombres y mujeres",
+    "r": "Maratón"
+   }
+  ]
+ },
+ "rfea-2026-12-08-liv-cross-nacional-ayuntamiento-de-cantimpalos": {
+  "_fuente_horario": "Noticia de ADOC del 01/12/2026 («A la una correrán las chicas sobre siete kilómetros. Y media hora más tarde los chicos sobre nueve»). Solo las carreras absolutas; el resto de categorías no tiene hora publicada.",
+  "horario": "https://www.adocasociacion.es/Noticia/727/Cantimpalos-presenta-su-proxima-edicion",
+  "time": "13:00",
+  "schedule": [
+   {
+    "d": "2026-12-08",
+    "t": "13:00",
+    "e": "Mujeres",
+    "r": "Cross absoluto (7 km)"
+   },
+   {
+    "d": "2026-12-08",
+    "t": "13:30",
+    "e": "Hombres",
+    "r": "Cross absoluto (9 km)"
+   }
+  ]
  }
 }
