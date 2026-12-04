@@ -58,6 +58,49 @@ def _session_soups(http, url):
     return soups
 
 
+# RFEA Live nueva (rfealive.es, desde diciembre de 2026): la página se monta con JavaScript, pero sus datos son
+# archivos públicos (JSON comprimido) en S3: SCH<código> = horario, CH<código> = campeonato.
+ES_DATA = "https://conersys-live-d.s3.dualstack.eu-west-3.amazonaws.com/"
+
+
+def _es_json(http, name):
+    import gzip
+    import json as _json
+    raw = http.get(ES_DATA + name).content
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    return _json.loads(raw.decode("utf-8"))
+
+
+def _es_msg(items, lang="ESP"):
+    items = items or []
+    for x in items:
+        if x.get("Lang") == lang and x.get("Msg"):
+            return clean(x["Msg"])
+    return clean(items[0].get("Msg", "")) if items else ""
+
+
+def schedule_es(http, code):
+    """Horario de un campeonato de la RFEA Live nueva (rfealive.es/sch/<código>), con el mismo formato que schedule()."""
+    data = _es_json(http, "SCH" + code)
+    events = []
+    for e in data or []:
+        if e.get("IsInSchedule") is False:
+            continue
+        tm = (e.get("StartTime") or "").strip()
+        d = (e.get("StartDate") or "")[:10] or None
+        events.append({"key": str(e.get("Order", "")), "time": tm, "date": d,
+                       "event": _es_msg(e.get("Description")), "round": _es_msg(e.get("PhaseDescription")),
+                       "status": _es_msg(e.get("StsDescription")), "results_url": "https://rfealive.es/sch/" + code})
+    evs = sorted(events, key=lambda e: ((e["date"] or ""), e["time"]))
+    name = ""
+    try:
+        name = _es_msg(_es_json(http, "CH" + code).get("Title"))
+    except Exception:
+        pass
+    return {"chid": code, "name": name, "url": "https://rfealive.es/sch/" + code, "events": evs}
+
+
 def schedule(http, chid, base=BASE):
     """Horario completo del campeonato: lista de pruebas con fecha, hora, ronda y estado."""
     url = base + "/Results/Schedule?chid=" + chid

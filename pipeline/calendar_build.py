@@ -214,6 +214,7 @@ def add_times(http, items, health, days_fwd=8):
         end = dt.date.fromisoformat(it.get("end_date") or it["date"])
         soon = t - dt.timedelta(days=1) <= end and d <= t + dt.timedelta(days=days_fwd)
         chids = [(x["chid"], x.get("base") or rfealive.BASE) for x in it.get("live") or [] if x.get("kind") == "rfealive"]
+        chids += [(x["chid"], "es") for x in it.get("live") or [] if x.get("kind") == "rfealive_es"]
         guessed = False
         if not chids and soon and it.get("source") in ("RFEA", "Manual") and not it.get("intl"):
             if indexes is None:
@@ -229,7 +230,7 @@ def add_times(http, items, health, days_fwd=8):
         for chid, base in chids:
             if soon:
                 try:
-                    sc = rfealive.schedule(http, chid, base=base)
+                    sc = rfealive.schedule_es(http, chid) if base == "es" else rfealive.schedule(http, chid, base=base)
                     days = _day_ranges(sc["events"])
                     # un horario encontrado por nombre solo vale si es de estas fechas (no de la edición anterior)
                     if guessed and not any(it["date"] <= x <= (it.get("end_date") or it["date"]) for x in days):
@@ -381,10 +382,17 @@ def tag_adoc(http, items):
 
 
 def live_from_links(it):
-    """Directo de SmartTrack RFEA (smarttrackrfea.es/sch/<código>) a partir del enlace «directo»."""
-    m = re.search(r"smarttrackrfea\.es/sch/(\w+)", (it.get("links") or {}).get("directo", ""))
+    """Directo de SmartTrack RFEA (smarttrackrfea.es/sch/<código>) o de la RFEA Live nueva (rfealive.es/sch/<código>)
+    a partir del enlace «directo»."""
+    directo = (it.get("links") or {}).get("directo", "")
+    m = re.search(r"smarttrackrfea\.es/sch/(\w+)", directo)
     if m:
         lv = {"kind": "smarttrack", "chid": m.group(1)}
+        if lv not in it.setdefault("live", []):
+            it["live"].append(lv)
+    m = re.search(r"rfealive\.es/sch/(\w+)", directo)
+    if m:
+        lv = {"kind": "rfealive_es", "chid": m.group(1)}
         if lv not in it.setdefault("live", []):
             it["live"].append(lv)
 

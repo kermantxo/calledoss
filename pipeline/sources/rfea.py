@@ -184,7 +184,7 @@ def calendar(http, years=None):
 # ------------------------------------------------------------------ ficha
 
 LINK_RULES = [
-    ("directo", lambda t, h: "rfealive.info" in h or "smarttrackrfea.es" in h),
+    ("directo", lambda t, h: "rfealive.info" in h or "rfealive.es" in h or "smarttrackrfea.es" in h),
     ("resultados", lambda t, h: ("resultado" in t and "directo" not in t) or "/resultados/" in h),
     ("inscritos", lambda t, h: "inscrip" in t or "inscritos" in t or "inscritos" in h.lower()),
     ("streaming", lambda t, h: "streaming" in t or "youtube.com" in h or "youtu.be" in h),
