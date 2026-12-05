@@ -41,13 +41,13 @@
  },
  "rfea-2026-11-29-103-allianz-jean-bouin": {
   "since": "2026-11-29",
-  "tries": 11,
-  "last": "2026-12-04"
+  "tries": 12,
+  "last": "2026-12-05"
  },
  "rfea-2026-11-29-carrera-internacional-desde-santurce-bilbao": {
   "since": "2026-11-29",
-  "tries": 11,
-  "last": "2026-12-04"
+  "tries": 12,
+  "last": "2026-12-05"
  },
  "avaibook-xiv-ruta-del-escalofrio-guardo": {
   "since": "2026-11-29",
@@ -56,12 +56,17 @@
  },
  "adoc-2026-11-29-xliv-c-i-c-alcobendas-ciudad-europea-del": {
   "since": "2026-11-29",
-  "tries": 11,
-  "last": "2026-12-04"
+  "tries": 12,
+  "last": "2026-12-05"
  },
  "rfea-2026-11-29-xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista": {
   "since": "2026-11-29",
-  "tries": 11,
-  "last": "2026-12-04"
+  "tries": 12,
+  "last": "2026-12-05"
+ },
+ "rfea-2026-12-05-campeonato-de-espana-de-short-track-master-por-clubes": {
+  "since": "2026-12-05",
+  "tries": 1,
+  "last": "2026-12-05"
  }
 }
