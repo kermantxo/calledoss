@@ -1,23 +1,57 @@
 {
- "date": "2026-12-05",
- "generated": "2026-12-05T14:59:46+01:00",
- "active_day": false,
+ "date": "2026-12-06",
+ "generated": "2026-12-06T00:18:43+01:00",
+ "active_day": true,
  "windows": [
   {
-   "id": "rfea-2026-12-05-campeonato-de-espana-de-short-track-master-por-clubes",
-   "name": "Campeonato de España de Short Track Master por clubes",
-   "place": "Madrid (i)",
+   "id": "rfea-2026-12-06-maraton-valencia-trinidad-alfonso-zurich",
+   "name": "Maratón Valencia Trinidad Alfonso Zurich",
+   "place": "Valencia",
    "source": "RFEA",
-   "start": "2026-12-05T15:00:00+01:00",
-   "end": "2026-12-05T21:30:00+01:00",
-   "first": "16:00",
-   "last": "19:30",
+   "start": "2026-12-06T07:15:00+01:00",
+   "end": "2026-12-06T14:15:00+01:00",
+   "first": "08:15",
+   "last": null,
+   "schedule_known": true,
+   "poll": true,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich",
+    "web": "https://www.valenciaciudaddelrunning.com",
+    "horario": "https://www.valenciaciudaddelrunning.com/maraton/guia-de-la-carrera/"
+   }
+  },
+  {
+   "id": "rfea-2026-12-06-xlvii-memorial-belarmino-alonso-de-campo-traves",
+   "name": "XLVII Memorial Belarmino Alonso de Campo a Traves",
+   "place": "Vigo",
+   "source": "RFEA",
+   "start": "2026-12-06T07:00:00+01:00",
+   "end": "2026-12-06T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/xlvii-memorial-belarmino-alonso-de-campo-traves"
+   }
+  },
+  {
+   "id": "avaibook-iv-trail-trijonero-paredes-de-nava",
+   "name": "IV Trail Trijonero Paredes de Nava",
+   "place": "",
+   "source": "AvaiBook (Runvasport)",
+   "start": "2026-12-06T10:00:00+01:00",
+   "end": "2026-12-06T20:00:00+01:00",
+   "first": "11:00",
+   "last": null,
    "schedule_known": true,
    "poll": false,
    "intl": false,
    "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-short-track-master-por-clubes",
-    "horario": "https://atletismorfea.es/sites/default/files/2026-11/217-2026%20Campeonato%20de%20Espa%C3%B1a%20de%20Short%20Track%20Master%20por%20clubes%20-%20Equipos%20participantes%2C%20dorsales%2C%20sorteo%20y%20horario.pdf"
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/iv-trail-trijonero-paredes-de-nava/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/iv-trail-trijonero-paredes-de-nava/clasificaciones/"
    }
   }
  ]
