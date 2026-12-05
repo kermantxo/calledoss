@@ -68,21 +68,21 @@
   },
   "results": {
    "label": "Resultados (todas las fuentes)",
-   "last_run": "2026-12-05T18:49:21+01:00",
+   "last_run": "2026-12-06T00:53:51+01:00",
    "ok": true,
-   "last_ok": "2026-12-05T18:51:09+01:00",
+   "last_ok": "2026-12-06T00:58:06+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   },
   "rfea_results": {
    "label": "RFEA · índice de resultados (PDF)",
-   "last_run": "2026-12-05T18:49:21+01:00",
+   "last_run": "2026-12-06T00:53:51+01:00",
    "ok": false,
    "last_ok": "2026-11-17T14:33:48+01:00",
-   "fails_in_a_row": 50,
+   "fails_in_a_row": 51,
    "last_count": 0,
    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
-   "last_error_at": "2026-12-05T18:49:31+01:00"
+   "last_error_at": "2026-12-06T00:54:01+01:00"
   },
   "backfill": {
    "label": "Carga histórica de resultados 2026",
@@ -138,9 +138,9 @@
   },
   "podcast": {
    "label": "Pódcast (último programa en Spotify)",
-   "last_run": "2026-12-05T18:51:09+01:00",
+   "last_run": "2026-12-06T00:58:06+01:00",
    "ok": true,
-   "last_ok": "2026-12-05T18:51:10+01:00",
+   "last_ok": "2026-12-06T00:58:07+01:00",
    "fails_in_a_row": 0,
    "last_count": 1,
    "last_error": "KeyError: 'state'",
@@ -148,14 +148,57 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-05T18:51:10+01:00",
+   "last_run": "2026-12-06T00:58:07+01:00",
    "ok": true,
-   "last_ok": "2026-12-05T18:51:11+01:00",
+   "last_ok": "2026-12-06T00:58:07+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   }
  },
  "log": [
+  {
+   "at": "2026-12-06T00:57:55+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'Maratón Valencia Trinidad Alfonso Zurich': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-06T00:57:26+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'Campeonato de España de Short Track Master por clubes': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-06T00:56:30+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'XXVIII Trofeo de Marcha Asoc. Deportiva Cerro Buenavista': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-06T00:56:12+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Resultados de 'XXVIII Trofeo de Marcha Asoc. Deportiva Cerro Buenavista' (pdf): 403 Client Error: Forbidden for url: https://atletismomadrid.com/images/stories/ficheros/eventos/resultados_2026.11.29_marcha_getafe_v4.pdf"
+  },
+  {
+   "at": "2026-12-06T00:55:59+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'Carrera Internacional desde Santurce a Bilbao': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-06T00:55:50+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de '103 Allianz Jean Bouin': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-06T00:54:01+01:00",
+   "level": "error",
+   "source": "rfea_results",
+   "msg": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
+   "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 212, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/results.py\", line 229, in rfea_pdf_index\n    for link in rfea.results_index(http):\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/rfea.py\", line 239, in results_index\n    soup = BeautifulSoup(http.get(url).text, \"lxml\")\n                         ^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados\n"
+  },
   {
    "at": "2026-12-05T18:51:09+01:00",
    "level": "warning",
@@ -602,49 +645,7 @@
    "level": "warning",
    "source": "rfea_detail",
    "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/campeonato-de-andalucia-sub23-short-track-1: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/campeonato-de-andalucia-sub23-short-track-1"
-  },
-  {
-   "at": "2026-12-04T06:24:45+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/european-dna-meeting-short-track-clubes-promocion-mixto-sub-18-sub-16-1: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/european-dna-meeting-short-track-clubes-promocion-mixto-sub-18-sub-16-1"
-  },
-  {
-   "at": "2026-12-04T06:24:36+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/campeonato-de-euskadi-absoluto-short-track-0: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/campeonato-de-euskadi-absoluto-short-track-0"
-  },
-  {
-   "at": "2026-12-04T06:24:27+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/campeonato-autonomico-de-castilla-y-leon-sub23-st: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/campeonato-autonomico-de-castilla-y-leon-sub23-st"
-  },
-  {
-   "at": "2026-12-04T06:24:18+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/campeonato-autonomico-de-cyl-de-pruebas-combinadas-de-sub18-absoluto-st: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/campeonato-autonomico-de-cyl-de-pruebas-combinadas-de-sub18-absoluto-st"
-  },
-  {
-   "at": "2026-12-04T06:24:09+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/xxxix-cross-nacional-ciudad-de-valladolid: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/xxxix-cross-nacional-ciudad-de-valladolid"
-  },
-  {
-   "at": "2026-12-04T06:24:00+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/lvi-gran-premio-caceres-de-campo-traves: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/lvi-gran-premio-caceres-de-campo-traves"
-  },
-  {
-   "at": "2026-12-04T06:23:51+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/10k-valencia-ibercaja-kiprun-1: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/10k-valencia-ibercaja-kiprun-1"
   }
  ],
- "updated": "2026-12-06T00:18:43+01:00"
+ "updated": "2026-12-06T00:58:07+01:00"
 }
