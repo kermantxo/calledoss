@@ -298,6 +298,12 @@ def by_item(http, it, health, final=False):
                 if got and (got[1] or final):
                     evs, _, source, url = got
                     return store(it, {"events": timing.to_store(evs)}, source, url)
+            elif kind == "tracx":
+                from .sources import tracx
+                got = tracx.live(http, lv)
+                if got.get("store"):
+                    st = got["store"]
+                    return store(it, {"events": st["events"]}, st["source"], st["url"])
             elif kind == "smarttrack":
                 from .sources import smarttrack
                 from .live import smarttrack_rows

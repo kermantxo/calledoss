@@ -26,7 +26,7 @@ DEFAULT_START, DEFAULT_END = "08:00", "21:00"  # si no se conoce el horario
 
 def _pollable(it):
     kinds = {x.get("kind") for x in it.get("live") or []}
-    return bool(kinds & ({"rfealive", "smarttrack", "wa", "cronomancha", "pdf", "timingsys", "page"} | timing.KINDS))
+    return bool(kinds & ({"rfealive", "smarttrack", "wa", "cronomancha", "pdf", "timingsys", "page", "tracx"} | timing.KINDS))
 
 
 def plan(items):
@@ -144,7 +144,7 @@ def tick(http, health, force=False):
         if prev and not (data or {}).get("events"):
             # la fuente no ha contestado esta vez (o bloquea a GitHub y se cargó en local): se mantiene lo que ya había
             data = _sin_resultados(_with_schedule(it, at, {"events": prev}), at)
-        if data and (data.get("events") or data.get("schedule")):
+        if data and (data.get("events") or data.get("schedule") or data.get("timeline")):
             # aunque aún no haya pruebas terminadas, se enseña el horario de las próximas y el contador
             st["data"] = data
             en_marcha = any(t.get("state") == "en marcha" for t in data.get("timeline") or [])
@@ -326,6 +326,9 @@ def _poll_one(http, it, at, lv):
                     "done": len(done), "total": len(today_evs),
                     "store": {"events": list(guardar.values()), "source": "RFEA Live",
                               "url": (lv.get("base") or rfealive.BASE) + "/Results/Schedule?chid=" + lv["chid"]} if guardar else None}
+        if kind == "tracx":  # TRACX (app oficial de grandes maratones): clasificación en cada paso
+            from .sources import tracx
+            return tracx.live(http, lv, at)
         if kind in timing.KINDS:
             got = timing.poll(http, lv, it)
             if got:
