@@ -1,6 +1,24 @@
 {
- "date": "2026-12-04",
- "generated": "2026-12-04T20:25:38+01:00",
+ "date": "2026-12-05",
+ "generated": "2026-12-05T03:03:59+01:00",
  "active_day": false,
- "windows": []
+ "windows": [
+  {
+   "id": "rfea-2026-12-05-campeonato-de-espana-de-short-track-master-por-clubes",
+   "name": "Campeonato de España de Short Track Master por clubes",
+   "place": "Madrid (i)",
+   "source": "RFEA",
+   "start": "2026-12-05T15:00:00+01:00",
+   "end": "2026-12-05T21:30:00+01:00",
+   "first": "16:00",
+   "last": "19:30",
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-short-track-master-por-clubes",
+    "horario": "https://atletismorfea.es/sites/default/files/2026-11/217-2026%20Campeonato%20de%20Espa%C3%B1a%20de%20Short%20Track%20Master%20por%20clubes%20-%20Equipos%20participantes%2C%20dorsales%2C%20sorteo%20y%20horario.pdf"
+   }
+  }
+ ]
 }
