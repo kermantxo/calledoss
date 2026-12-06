@@ -3602,10 +3602,14 @@
     "kind": "tracx",
     "event": 2181,
     "race": 6454,
-    "entry_list": "https://www.valenciaciudaddelrunning.com/listado-atletas-entry-list-del-maraton-valencia-2026/"
+    "entry_list": "https://www.valenciaciudaddelrunning.com/listado-atletas-entry-list-del-maraton-valencia-2026/",
+    "excluir": [
+     "Mikel Goicoechea"
+    ]
    }
   ],
-  "_fuente_directo": "TRACX, cronometraje en directo de la app oficial del maratón (tracx.events, evento 2181, carrera 6454)"
+  "_fuente_directo": "TRACX, cronometraje en directo de la app oficial del maratón (tracx.events, evento 2181, carrera 6454)",
+  "_excluir": "Mikel Goicoechea: handbike (ciclismo adaptado), no corre el maratón a pie"
  },
  "rfea-2026-12-08-liv-cross-nacional-ayuntamiento-de-cantimpalos": {
   "_fuente_horario": "Noticia de ADOC del 01/12/2026 («A la una correrán las chicas sobre siete kilómetros. Y media hora más tarde los chicos sobre nueve»). Solo las carreras absolutas; el resto de categorías no tiene hora publicada.",

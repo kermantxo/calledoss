@@ -193,6 +193,13 @@ def live(http, lv, at=None):
         nat = IOC.get(a["cc"].upper(), a["cc"].upper()) if a["cc"] else (nat or "")
         return (nombre or _nombre(a["full"])), nat, liebre
 
+    # atletas que no son de la carrera a pie (p. ej. handbike): «excluir» en extra_links.json, por apellidos
+    excluir = [set(strip_accents(x).lower().split()) for x in lv.get("excluir") or []]
+
+    def fuera(nombre):
+        t = set(strip_accents(nombre or "").lower().split())
+        return any(x <= t for x in excluir)
+
     timeline, store_rounds, ultimo = [], {}, None
     sexos = [("M", "General masculina", "Españoles"), ("F", "General femenina", "Españolas")]
     for p in puntos:
@@ -205,7 +212,7 @@ def live(http, lv, at=None):
                 if a["sex"] != sx or not c or p["id"] not in c["p"]:
                     continue
                 nombre, nat, liebre = ficha(a)
-                if liebre:
+                if liebre or fuera(nombre):
                     continue
                 pasan.append((c["p"][p["id"]], nombre, nat, c.get("start")))
             pasan.sort(key=lambda x: x[0])
