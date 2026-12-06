@@ -23,7 +23,7 @@ WEB = "https://tracx.events/es/events/%s/races/%s"
 ESTADO = "state/tracx.json"
 TOP_GENERAL = 10   # filas de la general en cada paso
 TOP_ESP = 15       # filas de españoles en cada paso
-OPEN_TOP = 100     # de la salida popular, los primeros de cada sexo
+OPEN_TOP = 200     # de la salida popular, los primeros de cada sexo
 VIGILAR_ELITE = 25  # en cada vuelta se piden los pasos de los 25 primeros de cada clasificación élite,
 VIGILAR_OPEN = 10   # los 10 primeros de cada popular y todos los españoles (TRACX corta si se le pide mucho)
 GUARDAR = 100      # filas de la general que pasan a Resultados
@@ -87,6 +87,14 @@ def _entry_list(http, url):
     return out
 
 
+def _ms(t):
+    """«02:07:40» (o «2:07:40.3») → milisegundos."""
+    m = re.match(r"^(\d+):(\d\d):(\d\d)(?:[.,](\d+))?$", (t or "").strip())
+    if not m:
+        return None
+    return ((int(m.group(1)) * 60 + int(m.group(2))) * 60 + int(m.group(3))) * 1000
+
+
 def _mark(ms):
     s = int(ms // 1000)
     h, m, sec = s // 3600, s // 60 % 60, s % 60
@@ -145,13 +153,16 @@ def live(http, lv, at=None):
                 pid = (i.get("participant") or {}).get("id")
                 orden = (page - 1) * 200 + n if elite else n
                 vigilar = orden < (VIGILAR_ELITE if elite else VIGILAR_OPEN) or (i.get("country_code") or "").upper() == "ES" and (elite or n < 30)
+                # tiempo de llegada que da la propia clasificación (todos los llegados de golpe, sin pedirlos uno a uno)
+                rt = _ms(i.get("race_time")) if i.get("status") in ("finished", "after") else None
                 if pid and pid in atletas:
                     atletas[pid]["vigilar"] = atletas[pid]["vigilar"] or vigilar
+                    atletas[pid]["rt"] = atletas[pid].get("rt") or rt
                 elif pid:
                     atletas.setdefault(pid, {"id": pid, "full": i.get("full_name"), "cc": i.get("country_code") or "",
                                              "sex": "M" if i.get("gender") == "male" else "F" if i.get("gender") == "female" else "",
                                              "bib": str(i.get("start_number") or ""), "status": i.get("status") or "",
-                                             "vigilar": vigilar})
+                                             "vigilar": vigilar, "rt": rt, "fin_t": i.get("finish_time")})
             page += 1
 
     # pasos de cada atleta (los que ya han llegado a meta se guardan y no se vuelven a pedir)
@@ -212,12 +223,18 @@ def live(http, lv, at=None):
             pasan = []
             for a in atletas.values():
                 c = cache.get(str(a["id"]))
-                if a["sex"] != sx or not c or p["id"] not in c["p"]:
+                if a["sex"] != sx:
+                    continue
+                if p["final"] and a.get("rt"):
+                    ms, t0 = a["rt"], None  # meta: el tiempo de la clasificación de llegada
+                elif c and p["id"] in c["p"]:
+                    ms, t0 = c["p"][p["id"]], c.get("start")
+                else:
                     continue
                 nombre, nat, liebre = ficha(a)
                 if liebre or fuera(nombre):
                     continue
-                pasan.append((c["p"][p["id"]], nombre, nat, c.get("start")))
+                pasan.append((ms, nombre, nat, t0))
             pasan.sort(key=lambda x: x[0])
             if not pasan:
                 continue
