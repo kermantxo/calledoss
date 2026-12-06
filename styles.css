@@ -929,6 +929,15 @@ table.rank td.mark{color:var(--ink);font-size:16px;}
 .sb-name small{display:block;font-size:12px;font-weight:500;color:#BDB6AD;text-transform:none;}
 .sb-mark{font-family:'Roboto Mono',monospace;font-weight:700;font-size:24px;color:#fff;animation:num-in .5s ease both;}
 .sb-mark small{font-size:11px;color:#BDB6AD;font-weight:500;}
+/* nota bajo la marca («+0:19», «17º de la general»): en su propia línea, alineada a la derecha */
+.sb-mark{text-align:right;white-space:nowrap;}
+.sb-mark small{display:block;margin-top:2px;}
+@media (max-width:560px){
+  .sb-row{gap:8px;padding:8px 12px;grid-template-columns:30px minmax(0,1fr) auto;}
+  .sb-pos{width:28px;height:28px;font-size:18px;}
+  .sb-name{font-size:15px;overflow-wrap:anywhere;}
+  .sb-mark{font-size:18px;}
+}
 @keyframes row-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 @keyframes num-in{from{opacity:0;transform:perspective(300px) rotateX(-90deg);}to{opacity:1;transform:none;}}
 .type-tag .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
