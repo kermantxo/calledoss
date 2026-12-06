@@ -95,14 +95,29 @@ def _ms(t):
     return ((int(m.group(1)) * 60 + int(m.group(2))) * 60 + int(m.group(3))) * 1000
 
 
+def _seg(ms):
+    """Segundos de la marca oficial: en ruta se redondea siempre hacia arriba (2:03:10,59 → 2:03:11)."""
+    return -(-int(ms) // 1000)
+
+
+def _llegada(i):
+    """Tiempo de llegada en milisegundos (salida y llegada exactas; si no, el que trae redondeado)."""
+    try:
+        a = dt.datetime.fromisoformat(i["start_time"].replace("Z", "+00:00"))
+        b = dt.datetime.fromisoformat(i["finish_time"].replace("Z", "+00:00"))
+        return int((b - a).total_seconds() * 1000)
+    except Exception:
+        return _ms(i.get("race_time"))
+
+
 def _mark(ms):
-    s = int(ms // 1000)
+    s = _seg(ms)
     h, m, sec = s // 3600, s // 60 % 60, s % 60
     return "%d:%02d:%02d" % (h, m, sec) if h else "%d:%02d" % (m, sec)
 
 
 def _gap(ms, lider):
-    d = int(ms // 1000) - int(lider // 1000)  # con los segundos que se ven en las marcas
+    d = _seg(ms) - _seg(lider)  # con los segundos que se ven en las marcas
     return "+" + _mark(d * 1000) if d >= 1 else ""
 
 
@@ -154,7 +169,7 @@ def live(http, lv, at=None):
                 orden = (page - 1) * 200 + n if elite else n
                 vigilar = orden < (VIGILAR_ELITE if elite else VIGILAR_OPEN) or (i.get("country_code") or "").upper() == "ES" and (elite or n < 30)
                 # tiempo de llegada que da la propia clasificación (todos los llegados de golpe, sin pedirlos uno a uno)
-                rt = _ms(i.get("race_time")) if i.get("status") in ("finished", "after") else None
+                rt = _llegada(i) if i.get("status") in ("finished", "after") else None
                 if pid and pid in atletas:
                     atletas[pid]["vigilar"] = atletas[pid]["vigilar"] or vigilar
                     atletas[pid]["rt"] = atletas[pid].get("rt") or rt
