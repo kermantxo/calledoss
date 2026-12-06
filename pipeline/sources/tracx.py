@@ -41,6 +41,9 @@ IOC = {"ES": "ESP", "KE": "KEN", "ET": "ETH", "UG": "UGA", "ER": "ERI", "TZ": "T
        "PR": "PUR", "SA": "KSA", "MN": "MGL", "ZW": "ZIM", "NA": "NAM", "BW": "BOT", "NG": "NGR", "AD": "AND",
        "SO": "SOM", "YE": "YEM", "LY": "LBA", "TW": "TPE", "ID": "INA", "MY": "MAS", "PH": "PHI", "VN": "VIE"}
 
+# no corren a pie (handbike / ciclismo adaptado): fuera de todas las clasificaciones
+EXCLUIR = ["Mikel Goicoechea", "Mikel Goiokoetxea"]
+
 LIEBRE = re.compile(r"grupo|group|personal|pacer", re.I)
 
 
@@ -194,7 +197,7 @@ def live(http, lv, at=None):
         return (nombre or _nombre(a["full"])), nat, liebre
 
     # atletas que no son de la carrera a pie (p. ej. handbike): «excluir» en extra_links.json, por apellidos
-    excluir = [set(strip_accents(x).lower().split()) for x in lv.get("excluir") or []]
+    excluir = [set(strip_accents(x).lower().split()) for x in list(EXCLUIR) + list(lv.get("excluir") or [])]
 
     def fuera(nombre):
         t = set(strip_accents(nombre or "").lower().split())
