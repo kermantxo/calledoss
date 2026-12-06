@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 06/12/2026: Previa del Cross de Cantimpalos: quitada Cristina Polanco de las favoritas del cross absoluto (corre la popular).
 - 29/11/2026: Trofeo de Marcha Cerro Buenavista (Getafe): podios de 10 km (Nicolás Collazo; Paula Elvira) y 5 km (Gabriel González; Irene Casas) del PDF oficial de la Federación de Madrid. Ibiza Trail: sus podios (ya en Resultados) también en «En directo».
 - 29/11/2026: Santurce-Bilbao: podios de la hoja oficial de la organización (Javi Guerra, Mark Kipcoech, Nicholas Saitoti; Brenda Jepchumba, Lidia Campo, Sara Alonso) con podio español (Guerra, Chiki Pérez, Celada; Campo, Alonso, Andrea Romero), sin tiempos. En directo, los podios puestos a mano se enseñan tal cual, en su orden y con el podio español.
 - 29/11/2026: En directo: cuando una competición tiene varias carreras (p. ej. Jean Bouin: 10K Open e Internacional), los podios van en un bloque por carrera, cada uno con hombres primero y luego mujeres.
