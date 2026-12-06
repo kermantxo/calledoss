@@ -6,7 +6,7 @@
  "entry_list": {
   "ok": true,
   "url": "https://www.valenciaciudaddelrunning.com/listado-atletas-entry-list-del-maraton-valencia-2026/",
-  "leida": "2026-12-06T02:36:02+01:00",
+  "leida": "2026-12-06T15:10:34+01:00",
   "masculino": [
    {
     "nombre": "Ibrahim Chakir Elosri",
@@ -172,6 +172,57 @@
    }
   ]
  },
- "resultados": null,
- "actualizado": "2026-12-06T02:36:02+01:00"
+ "resultados": {
+  "estado": "oficial",
+  "fuente": "Cronometraje oficial en directo (TRACX, app del maratón) · provisional",
+  "url": "https://tracx.events/es/events/2181/races/6454",
+  "leido": "2026-12-06T15:10:34+01:00",
+  "masculino": [
+   {
+    "puesto": 1,
+    "pos_general": 17,
+    "nombre": "Yago Rojo Sancho",
+    "nombre_lista": "Yago Rojo Sancho",
+    "marca": "2:07:42"
+   },
+   {
+    "puesto": 2,
+    "pos_general": 19,
+    "nombre": "Andreu Blanes Reig",
+    "nombre_lista": "Andreu Blanes Reig",
+    "marca": "2:07:58"
+   },
+   {
+    "puesto": 3,
+    "pos_general": 20,
+    "nombre": "Adel Mechaal",
+    "nombre_lista": "Adel Mechaal",
+    "marca": "2:08:04"
+   }
+  ],
+  "femenino": [
+   {
+    "puesto": 1,
+    "pos_general": 9,
+    "nombre": "Laura Luengo",
+    "nombre_lista": "Laura Luengo",
+    "marca": "2:22:10"
+   },
+   {
+    "puesto": 2,
+    "pos_general": 11,
+    "nombre": "Irene Sánchez-Escribano",
+    "nombre_lista": "Irene Sánchez-Escribano",
+    "marca": "2:22:39"
+   },
+   {
+    "puesto": 3,
+    "pos_general": 16,
+    "nombre": "Fatima Ouhaddou",
+    "nombre_lista": "Fatima Ouhaddou",
+    "marca": "2:24:32"
+   }
+  ]
+ },
+ "actualizado": "2026-12-06T15:10:34+01:00"
 }

@@ -1,6 +1,6 @@
 {
  "date": "2026-12-06",
- "generated": "2026-12-06T02:12:30+01:00",
+ "generated": "2026-12-06T15:10:34+01:00",
  "active_day": true,
  "windows": [
   {
@@ -35,23 +35,6 @@
    "intl": false,
    "links": {
     "info": "https://atletismorfea.es/calendario/campeonato/xlvii-memorial-belarmino-alonso-de-campo-traves"
-   }
-  },
-  {
-   "id": "avaibook-iv-trail-trijonero-paredes-de-nava",
-   "name": "IV Trail Trijonero Paredes de Nava",
-   "place": "",
-   "source": "AvaiBook (Runvasport)",
-   "start": "2026-12-06T10:00:00+01:00",
-   "end": "2026-12-06T20:00:00+01:00",
-   "first": "11:00",
-   "last": null,
-   "schedule_known": true,
-   "poll": false,
-   "intl": false,
-   "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/iv-trail-trijonero-paredes-de-nava/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/iv-trail-trijonero-paredes-de-nava/clasificaciones/"
    }
   }
  ]
