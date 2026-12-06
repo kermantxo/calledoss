@@ -41,6 +41,9 @@ IOC = {"ES": "ESP", "KE": "KEN", "ET": "ETH", "UG": "UGA", "ER": "ERI", "TZ": "T
        "PR": "PUR", "SA": "KSA", "MN": "MGL", "ZW": "ZIM", "NA": "NAM", "BW": "BOT", "NG": "NGR", "AD": "AND",
        "SO": "SOM", "YE": "YEM", "LY": "LBA", "TW": "TPE", "ID": "INA", "MY": "MAS", "PH": "PHI", "VN": "VIE"}
 
+# clasificación en vivo oficial de la organización, para la meta (por evento de TRACX)
+OFICIAL = {"2181": "https://resultados.valenciaciudaddelrunning.com/live-results-api/maraton/"}
+
 # no corren a pie (handbike / ciclismo adaptado): fuera de todas las clasificaciones
 EXCLUIR = ["Mikel Goicoechea", "Mikel Goiokoetxea"]
 
@@ -132,6 +135,52 @@ def _punto(nombre, dist, final):
     if 21000 <= dist <= 21200:
         return "Media maratón (21,1 km)"
     return re.sub(r"(?i)^km\s*", "Km ", nombre).strip()
+
+
+def _oficial(http, url, entry, fuera):
+    """Llegados a meta según la clasificación en vivo oficial de la organización (p. ej.
+    resultados.valenciaciudaddelrunning.com/live-results-api/maraton/): cuatro tablas de 100 (élite y popular,
+    hombres y mujeres) con puesto, dorsal, «NOMBRE (país)», tiempo y último punto. Se juntan élite y popular de
+    cada sexo y se ordenan por tiempo. Como cada tabla tiene solo 100, el puesto en la general solo se da hasta
+    donde están todos (el tiempo del último de una tabla llena); los españoles de después salen sin puesto."""
+    try:
+        s = http.get(url, timeout=30).content.decode("utf-8", "replace")
+    except Exception:
+        return {}
+    out = {}
+    for div, sx in (("divelitemen", "M"), ("divopenmen", "M"), ("divelitewomen", "F"), ("divopenwomen", "F")):
+        m = re.search(r'<div id="%s"[^>]*>(.*?)</table>' % div, s, re.S)
+        if not m:
+            continue
+        filas = []
+        for tr in re.findall(r"<tr>(.*?)</tr>", m.group(1), re.S):
+            c = [html.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+            if len(c) >= 5:
+                filas.append(c)
+        d = out.setdefault(sx, {"rows": [], "corte": None})
+        llegados = [_ms(c[3]) for c in filas if c[4].lower() == "finish" and _ms(c[3])]
+        if len(filas) >= 100 and llegados:  # tabla llena: más allá de su último llegado puede faltar gente
+            ult = max(llegados)
+            d["corte"] = min(d["corte"], ult) if d["corte"] else ult
+        for c in filas:
+            if c[4].lower() != "finish":
+                continue
+            ms = _ms(c[3])
+            nm = re.match(r"^(.*?)\s*\((\w{2,3})\)$", c[2])
+            full, cc = (nm.group(1), nm.group(2)) if nm else (c[2], "")
+            nombre = (entry.get(c[1]) or (None,))[0] or _nombre(full)
+            if ms is None or fuera(nombre) or fuera(_nombre(full)):
+                continue
+            d["rows"].append((ms, nombre, IOC.get(cc.upper(), cc.upper())))
+    res = {}
+    for sx, d in out.items():
+        rows = sorted(d["rows"], key=lambda x: x[0])
+        if not rows:
+            continue
+        lider = rows[0][0]
+        res[sx] = [{"pos": str(i + 1) if d["corte"] is None or ms <= d["corte"] else "", "name": n, "nat": nat,
+                    "mark": _mark(ms), "note": _gap(ms, lider)} for i, (ms, n, nat) in enumerate(rows)]
+    return res
 
 
 def live(http, lv, at=None):
@@ -229,6 +278,8 @@ def live(http, lv, at=None):
         t = set(strip_accents(nombre or "").lower().split())
         return any(x <= t for x in excluir)
 
+    url_oficial = lv.get("oficial") or OFICIAL.get(str(ev))
+    oficial = _oficial(http, url_oficial, entry, fuera) if url_oficial else {}
     timeline, store_rounds, ultimo = [], {}, None
     sexos = [("M", "General masculina", "Españoles"), ("F", "General femenina", "Españolas")]
     for p in puntos:
@@ -262,7 +313,11 @@ def live(http, lv, at=None):
             hora = min(hora, h) if hora else h
             gen = [{"pos": str(i + 1), "name": n, "nat": nat, "mark": _mark(ms), "note": _gap(ms, lider)}
                    for i, (ms, n, nat, _) in enumerate(pasan)]
-            esp = [dict(r, pos=str(j + 1), note="%sº de la general" % r["pos"]) for j, r in enumerate(x for x in gen if x["nat"] == "ESP")]
+            if p["final"] and oficial.get(sx):
+                gen = oficial[sx]  # meta: la clasificación en vivo oficial de la organización
+            esp = [dict(r, pos=str(j + 1), note="%sº de la general" % r["pos"] if r["pos"] else "")
+                   for j, r in enumerate(x for x in gen if x["nat"] == "ESP")]
+            gen = [r for r in gen if r["pos"]]
             grupos.append({"name": tg, "rows": gen[:TOP_GENERAL]})
             if esp:
                 grupos.append({"name": te, "rows": esp[:TOP_ESP]})

@@ -3605,7 +3605,8 @@
     "entry_list": "https://www.valenciaciudaddelrunning.com/listado-atletas-entry-list-del-maraton-valencia-2026/",
     "excluir": [
      "Mikel Goicoechea"
-    ]
+    ],
+    "oficial": "https://resultados.valenciaciudaddelrunning.com/live-results-api/maraton/"
    }
   ],
   "_fuente_directo": "TRACX, cronometraje en directo de la app oficial del maratón (tracx.events, evento 2181, carrera 6454)",
