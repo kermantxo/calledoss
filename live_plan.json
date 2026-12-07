@@ -1,41 +1,6 @@
 {
- "date": "2026-12-06",
- "generated": "2026-12-06T20:27:36+01:00",
- "active_day": true,
- "windows": [
-  {
-   "id": "rfea-2026-12-06-maraton-valencia-trinidad-alfonso-zurich",
-   "name": "Maratón Valencia Trinidad Alfonso Zurich",
-   "place": "Valencia",
-   "source": "RFEA",
-   "start": "2026-12-06T07:15:00+01:00",
-   "end": "2026-12-06T14:15:00+01:00",
-   "first": "08:15",
-   "last": null,
-   "schedule_known": true,
-   "poll": true,
-   "intl": false,
-   "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich",
-    "web": "https://www.valenciaciudaddelrunning.com",
-    "horario": "https://www.valenciaciudaddelrunning.com/maraton/guia-de-la-carrera/"
-   }
-  },
-  {
-   "id": "rfea-2026-12-06-xlvii-memorial-belarmino-alonso-de-campo-traves",
-   "name": "XLVII Memorial Belarmino Alonso de Campo a Traves",
-   "place": "Vigo",
-   "source": "RFEA",
-   "start": "2026-12-06T07:00:00+01:00",
-   "end": "2026-12-06T23:00:00+01:00",
-   "first": null,
-   "last": null,
-   "schedule_known": false,
-   "poll": false,
-   "intl": false,
-   "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/xlvii-memorial-belarmino-alonso-de-campo-traves"
-   }
-  }
- ]
+ "date": "2026-12-07",
+ "generated": "2026-12-07T02:29:20+01:00",
+ "active_day": false,
+ "windows": []
 }
