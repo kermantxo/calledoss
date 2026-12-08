@@ -1,6 +1,26 @@
 {
- "date": "2026-12-07",
- "generated": "2026-12-07T02:29:20+01:00",
+ "date": "2026-12-08",
+ "generated": "2026-12-08T00:38:20+01:00",
  "active_day": false,
- "windows": []
+ "windows": [
+  {
+   "id": "rfea-2026-12-08-liv-cross-nacional-ayuntamiento-de-cantimpalos",
+   "name": "LIV Cross Nacional Ayuntamiento de Cantimpalos",
+   "place": "Cantimpalos",
+   "source": "RFEA",
+   "start": "2026-12-08T12:00:00+01:00",
+   "end": "2026-12-08T19:00:00+01:00",
+   "first": "13:00",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/liv-cross-nacional-ayuntamiento-de-cantimpalos",
+    "web": "https://crosscantimpalos.com",
+    "adoc": "https://www.adocasociacion.es/Organizacion/8/Cantimpalos-Segovia",
+    "horario": "https://www.adocasociacion.es/Noticia/727/Cantimpalos-presenta-su-proxima-edicion"
+   }
+  }
+ ]
 }
