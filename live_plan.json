@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "generated": "2026-12-08T01:01:38+01:00",
+ "generated": "2026-12-08T17:11:42+01:00",
  "active_day": false,
  "windows": [
   {
@@ -19,7 +19,8 @@
     "info": "https://atletismorfea.es/calendario/campeonato/liv-cross-nacional-ayuntamiento-de-cantimpalos",
     "web": "https://crosscantimpalos.com",
     "adoc": "https://www.adocasociacion.es/Organizacion/8/Cantimpalos-Segovia",
-    "horario": "https://www.adocasociacion.es/Noticia/727/Cantimpalos-presenta-su-proxima-edicion"
+    "horario": "https://www.adocasociacion.es/Noticia/727/Cantimpalos-presenta-su-proxima-edicion",
+    "resultados": "https://youevent.es/sport/Clasificaciones.asp"
    }
   }
  ]
