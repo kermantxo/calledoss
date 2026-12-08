@@ -3630,68 +3630,7 @@
     "r": "Cross absoluto (9 km)"
    }
   ],
-  "_fuente_a_mano": "Podios oficiales dados por Kerman el 08/12/2026 (sin tiempos, a falta de la clasificación completa).",
-  "a_mano": [
-   {
-    "name": "Hombres",
-    "round": "Cross absoluto (9 km)",
-    "rows": [
-     {
-      "pos": "1",
-      "name": "Javier Guerra",
-      "sex": "M",
-      "nat": "ESP",
-      "club": "",
-      "mark": ""
-     },
-     {
-      "pos": "2",
-      "name": "Zakariya Boufaljat",
-      "sex": "M",
-      "nat": "ESP",
-      "club": "",
-      "mark": ""
-     },
-     {
-      "pos": "3",
-      "name": "Álex Quijada",
-      "sex": "M",
-      "nat": "ESP",
-      "club": "",
-      "mark": ""
-     }
-    ]
-   },
-   {
-    "name": "Mujeres",
-    "round": "Cross absoluto (7 km)",
-    "rows": [
-     {
-      "pos": "1",
-      "name": "Carla Arce",
-      "sex": "F",
-      "nat": "ESP",
-      "club": "",
-      "mark": ""
-     },
-     {
-      "pos": "2",
-      "name": "Katherine Tisalema",
-      "sex": "F",
-      "nat": "ECU",
-      "club": "",
-      "mark": ""
-     },
-     {
-      "pos": "3",
-      "name": "Celia Antón",
-      "sex": "F",
-      "nat": "ESP",
-      "club": "",
-      "mark": ""
-     }
-    ]
-   }
-  ]
+  "resultados": "https://youevent.es/sport/Clasificaciones.asp",
+  "_fuente_resultados": "Clasificaciones oficiales en PDF de YouEvent (cronometraje): absolutas femenina (…-14.pdf, 7 km) y masculina (…-15.pdf, 9 km). Metidas a mano el 08/12/2026."
  }
 }
