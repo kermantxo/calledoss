@@ -3630,8 +3630,38 @@
     "r": "Cross absoluto (9 km)"
    }
   ],
-  "_fuente_a_mano": "Podio femenino oficial dado por Kerman el 08/12/2026 (sin tiempos, a falta de la clasificación completa).",
+  "_fuente_a_mano": "Podios oficiales dados por Kerman el 08/12/2026 (sin tiempos, a falta de la clasificación completa).",
   "a_mano": [
+   {
+    "name": "Hombres",
+    "round": "Cross absoluto (9 km)",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Javier Guerra",
+      "sex": "M",
+      "nat": "ESP",
+      "club": "",
+      "mark": ""
+     },
+     {
+      "pos": "2",
+      "name": "Zakariya Boufaljat",
+      "sex": "M",
+      "nat": "ESP",
+      "club": "",
+      "mark": ""
+     },
+     {
+      "pos": "3",
+      "name": "Álex Quijada",
+      "sex": "M",
+      "nat": "ESP",
+      "club": "",
+      "mark": ""
+     }
+    ]
+   },
    {
     "name": "Mujeres",
     "round": "Cross absoluto (7 km)",
