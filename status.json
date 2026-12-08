@@ -52,11 +52,11 @@
   },
   "rfealive": {
    "label": "RFEA Live · horarios",
-   "last_run": "2026-12-08T16:44:34+01:00",
+   "last_run": "2026-12-08T23:03:33+01:00",
    "ok": true,
-   "last_ok": "2026-12-08T16:45:20+01:00",
+   "last_ok": "2026-12-08T23:05:37+01:00",
    "fails_in_a_row": 0,
-   "last_count": 0
+   "last_count": 90
   },
   "destacados": {
    "label": "Atletas destacados (listas de salida)",
@@ -104,9 +104,9 @@
   },
   "previas": {
    "label": "Previas (listas de inscritos)",
-   "last_run": "2026-12-08T16:48:28+01:00",
+   "last_run": "2026-12-08T23:05:37+01:00",
    "ok": true,
-   "last_ok": "2026-12-08T17:11:32+01:00",
+   "last_ok": "2026-12-08T23:28:06+01:00",
    "fails_in_a_row": 0,
    "last_count": 15
   },
@@ -148,9 +148,9 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-08T22:13:42+01:00",
+   "last_run": "2026-12-08T23:28:06+01:00",
    "ok": true,
-   "last_ok": "2026-12-08T22:13:43+01:00",
+   "last_ok": "2026-12-08T23:28:06+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   }
@@ -647,5 +647,5 @@
    "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 212, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/results.py\", line 229, in rfea_pdf_index\n    for link in rfea.results_index(http):\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/rfea.py\", line 239, in results_index\n    soup = BeautifulSoup(http.get(url).text, \"lxml\")\n                         ^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados\n"
   }
  ],
- "updated": "2026-12-08T22:13:43+01:00"
+ "updated": "2026-12-08T23:28:06+01:00"
 }
