@@ -3629,6 +3629,39 @@
     "e": "Hombres",
     "r": "Cross absoluto (9 km)"
    }
+  ],
+  "_fuente_a_mano": "Podio femenino dado por Kerman el 08/12/2026 al acabar la carrera, a falta de la clasificación oficial (sin tiempos).",
+  "a_mano": [
+   {
+    "name": "Mujeres",
+    "round": "Cross absoluto (7 km) · provisional, a falta de la clasificación oficial",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Carla Arce",
+      "sex": "F",
+      "nat": "ESP",
+      "club": "",
+      "mark": ""
+     },
+     {
+      "pos": "2",
+      "name": "Katherine Tisalema",
+      "sex": "F",
+      "nat": "ECU",
+      "club": "",
+      "mark": ""
+     },
+     {
+      "pos": "3",
+      "name": "Celia Antón",
+      "sex": "F",
+      "nat": "ESP",
+      "club": "",
+      "mark": ""
+     }
+    ]
+   }
   ]
  }
 }
