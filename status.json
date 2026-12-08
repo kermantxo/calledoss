@@ -52,9 +52,9 @@
   },
   "rfealive": {
    "label": "RFEA Live · horarios",
-   "last_run": "2026-12-08T00:37:46+01:00",
+   "last_run": "2026-12-08T01:01:03+01:00",
    "ok": true,
-   "last_ok": "2026-12-08T00:38:20+01:00",
+   "last_ok": "2026-12-08T01:01:38+01:00",
    "fails_in_a_row": 0,
    "last_count": 89
   },
@@ -104,9 +104,9 @@
   },
   "previas": {
    "label": "Previas (listas de inscritos)",
-   "last_run": "2026-12-08T00:38:20+01:00",
+   "last_run": "2026-12-08T01:01:38+01:00",
    "ok": true,
-   "last_ok": "2026-12-08T01:00:31+01:00",
+   "last_ok": "2026-12-08T01:28:38+01:00",
    "fails_in_a_row": 0,
    "last_count": 15
   },
@@ -148,9 +148,9 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-08T01:00:31+01:00",
+   "last_run": "2026-12-08T01:28:38+01:00",
    "ok": true,
-   "last_ok": "2026-12-08T01:00:31+01:00",
+   "last_ok": "2026-12-08T01:28:38+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   }
@@ -647,5 +647,5 @@
    "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/universiada-de-invierno-campo-traves: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/universiada-de-invierno-campo-traves"
   }
  ],
- "updated": "2026-12-08T01:00:31+01:00"
+ "updated": "2026-12-08T01:28:38+01:00"
 }
