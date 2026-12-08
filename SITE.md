@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 08/12/2026: Inicio: quitados los avisos de la Porra Valencia y de última hora (Kwizera). Para poner otro aviso, se añade a AVISO_INICIO en script.js.
 - 08/12/2026: Cross de Cantimpalos: clasificación oficial completa con tiempos (YouEvent) en Resultados y los 10 primeros en «En directo» (Javier Guerra 27:21; Carla Arce 24:29). Previa con los fichajes élite de la organización.
 - 06/12/2026: Previa del Cross de Cantimpalos: quitada Cristina Polanco de las favoritas del cross absoluto (corre la popular).
 - 29/11/2026: Trofeo de Marcha Cerro Buenavista (Getafe): podios de 10 km (Nicolás Collazo; Paula Elvira) y 5 km (Gabriel González; Irene Casas) del PDF oficial de la Federación de Madrid. Ibiza Trail: sus podios (ya en Resultados) también en «En directo».

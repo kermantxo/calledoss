@@ -5259,22 +5259,7 @@ function showPodcastEpisode(ep){
    AVISO_INICIO es una lista: cada aviso sale uno debajo de otro, en ese orden. Con «enlace» el texto lleva a esa página.
    Para cambiar un aviso: edítalo (cambia "id" para que lo vean también quien cerró el anterior). Para quitarlo: bórralo de la lista.
    ============================================================ */
-const AVISO_INICIO = [
-  {
-    id: 'porra-valencia-2026',
-    etiqueta: 'Porra Valencia',
-    texto: 'Haz tu porra para el maratón de Valencia',
-    enlace: '/porra',
-    boton: 'Participar',
-    hasta: '2026-12-06T08:00:00+01:00'   // a partir de aquí el aviso cambia el botón por «Ver resultados»
-  },
-  {
-    id: 'kwizera-belgrado',
-    etiqueta: 'Última hora',
-    texto: 'Rodrigue Kwizera podrá competir por España en el Europeo de Belgrado.'
-    // con imagen: añade  boton: 'Mirarlo ahora', imagen: 'images/....jpg', alt: '...'
-  }
-];
+const AVISO_INICIO = [];
 (function(){
   const avisos = Array.isArray(AVISO_INICIO) ? AVISO_INICIO : (AVISO_INICIO ? [AVISO_INICIO] : []);
   if(!avisos.length || LANG !== 'es' || PAGE_VIEW !== 'home') return;
