@@ -5085,7 +5085,7 @@
   ]
  },
  "rfea-2026-12-13-viii-cross-nacional-aniversario-alcala-patrimonio-mundial": {
-  "_fuente": "Noticia de ADOC «Aarón Las Heras, estrella en Alcalá de Henares» (09/12/2026), pasada por Kerman el 09/12/2026. Solo los nombres de la noticia, en su orden; 'bib' es ese orden, no el dorsal. Carrera conjunta (hombres y mujeres) a las 12:55 sobre 6.400 m. Ivana Zagorac sin nacionalidad (la noticia no la dice).",
+  "_fuente": "Noticia de ADOC «Aarón Las Heras, estrella en Alcalá de Henares» (09/12/2026), pasada por Kerman el 09/12/2026. Solo los nombres de la noticia, en su orden; 'bib' es ese orden, no el dorsal. Carrera conjunta (hombres y mujeres) a las 12:55 sobre 6.400 m. Ivana Zagorac sin nacionalidad (la noticia no la dice). Xabier Sesma añadido a petición de Kerman (09/12/2026).",
   "fuente": [
    "https://www.adocasociacion.es/Noticia/731/Aaron-Las-Heras-estrella-en-Alcala-de-Henares"
   ],
@@ -5131,6 +5131,14 @@
     "event": "Cross absoluto (6,4 km)",
     "note": "Anunciado por ADOC en la presentación de la carrera",
     "bib": 5
+   },
+   {
+    "name": "Xabier Sesma",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "En la élite de la carrera",
+    "bib": 6
    },
    {
     "name": "Rosalía Tárraga",

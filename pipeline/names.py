@@ -87,7 +87,14 @@ def clean_name(raw, nat=""):
         rest = toks[upper_lead:]
         if 0 < upper_lead < len(toks) and rest and all(t[:1].isupper() and not t.isupper() for t in rest):
             toks = rest + toks[:upper_lead]
-    s = " ".join(_cap(t) for t in toks)
+    out = []
+    for i, t in enumerate(toks):
+        w = _cap(t)
+        # «Aarón Las Heras»: «la/las/los» sin «de» delante es parte del apellido, con mayúscula
+        if w in ("la", "las", "los") and i > 0 and _strip(toks[i - 1]) not in ("de", "del", "y") and i + 1 < len(toks):
+            w = w.capitalize()
+        out.append(w)
+    s = " ".join(out)
     return s[:1].upper() + s[1:], nat
 
 
