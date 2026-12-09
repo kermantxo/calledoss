@@ -4752,5 +4752,336 @@
     "bib": 12
    }
   ]
+ },
+ "rfea-2026-12-13-campeonato-de-europa-de-campo-traves-1": {
+  "_fuente": "Convocatoria oficial de la RFEA para el Europeo de Cross de Belgrado (24/11/2026), publicada por la federación y compartida en el Instagram de Calledoss (https://www.instagram.com/p/DgH5UVZiJxw/). Pedido por Kerman el 09/12/2026. 'bib' es el orden de la lista, no el dorsal. Solo el equipo español.",
+  "fuente": [
+   "https://www.instagram.com/p/DgH5UVZiJxw/",
+   "https://atletismorfea.es/calendario/campeonato/campeonato-de-europa-de-campo-traves-1"
+  ],
+  "solo_anunciados": true,
+  "max_por_sexo": 30,
+  "atletas": [
+   {
+    "name": "Adrià Ceballos",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocado por la RFEA",
+    "bib": 1
+   },
+   {
+    "name": "Miguel Ángel Chazarra",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocado por la RFEA",
+    "bib": 2
+   },
+   {
+    "name": "Ilias Fifa",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocado por la RFEA",
+    "bib": 3
+   },
+   {
+    "name": "Rodrigue Kwizera",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocado por la RFEA",
+    "bib": 4
+   },
+   {
+    "name": "Thierry Ndikumwenayo",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocado por la RFEA",
+    "bib": 5
+   },
+   {
+    "name": "Abdessamad Oukhelfen",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocado por la RFEA",
+    "bib": 6
+   },
+   {
+    "name": "María Forero",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocada por la RFEA",
+    "bib": 1
+   },
+   {
+    "name": "Carla Gallardo",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocada por la RFEA",
+    "bib": 2
+   },
+   {
+    "name": "Idaira Prieto",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocada por la RFEA",
+    "bib": 3
+   },
+   {
+    "name": "Carolina Robles",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocada por la RFEA",
+    "bib": 4
+   },
+   {
+    "name": "Marta Serrano",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocada por la RFEA",
+    "bib": 5
+   },
+   {
+    "name": "Ángela Viciosa",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Absoluto",
+    "note": "Convocada por la RFEA",
+    "bib": 6
+   },
+   {
+    "name": "Manex Cívico",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocado por la RFEA",
+    "bib": 1
+   },
+   {
+    "name": "Mesfin Escamilla",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocado por la RFEA",
+    "bib": 2
+   },
+   {
+    "name": "Óscar Gaitán",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocado por la RFEA",
+    "bib": 3
+   },
+   {
+    "name": "Rubén Leonardo",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocado por la RFEA",
+    "bib": 4
+   },
+   {
+    "name": "Pedro Viciosa",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocado por la RFEA",
+    "bib": 5
+   },
+   {
+    "name": "Aleix Vives",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocado por la RFEA",
+    "bib": 6
+   },
+   {
+    "name": "Candela Blázquez",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocada por la RFEA",
+    "bib": 1
+   },
+   {
+    "name": "Andrea Buenavida",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocada por la RFEA",
+    "bib": 2
+   },
+   {
+    "name": "Emma Méndez",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocada por la RFEA",
+    "bib": 3
+   },
+   {
+    "name": "Silvia Rey",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocada por la RFEA",
+    "bib": 4
+   },
+   {
+    "name": "Àmbar Tomàs",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocada por la RFEA",
+    "bib": 5
+   },
+   {
+    "name": "María Viciosa",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-23",
+    "note": "Convocada por la RFEA",
+    "bib": 6
+   },
+   {
+    "name": "Adrià Boyano",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocado por la RFEA",
+    "bib": 1
+   },
+   {
+    "name": "Teo de Frutos",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocado por la RFEA",
+    "bib": 2
+   },
+   {
+    "name": "Álvaro González",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocado por la RFEA",
+    "bib": 3
+   },
+   {
+    "name": "Alejandro Ibáñez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocado por la RFEA",
+    "bib": 4
+   },
+   {
+    "name": "Alejandro Muñoz",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocado por la RFEA",
+    "bib": 5
+   },
+   {
+    "name": "Álex Sierpes",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocado por la RFEA",
+    "bib": 6
+   },
+   {
+    "name": "Rocío García",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocada por la RFEA",
+    "bib": 1
+   },
+   {
+    "name": "Sandra González",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocada por la RFEA",
+    "bib": 2
+   },
+   {
+    "name": "Claudia Gutiérrez",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocada por la RFEA",
+    "bib": 3
+   },
+   {
+    "name": "Debritu Paniagua",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocada por la RFEA",
+    "bib": 4
+   },
+   {
+    "name": "Demeku Paniagua",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocada por la RFEA",
+    "bib": 5
+   },
+   {
+    "name": "Mara Rolli",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Sub-20",
+    "note": "Convocada por la RFEA",
+    "bib": 6
+   },
+   {
+    "name": "Mariano García",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Relevo mixto",
+    "note": "Convocado por la RFEA",
+    "bib": 1
+   },
+   {
+    "name": "Martín Segurola",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Relevo mixto",
+    "note": "Convocado por la RFEA",
+    "bib": 2
+   },
+   {
+    "name": "Rocío Garrido",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Relevo mixto",
+    "note": "Convocada por la RFEA",
+    "bib": 1
+   },
+   {
+    "name": "Marta Mitjans",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Relevo mixto",
+    "note": "Convocada por la RFEA",
+    "bib": 2
+   }
+  ]
  }
 }

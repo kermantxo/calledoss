@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porra Europeo de Cross · Belgrado 2026 · Calledoss</title>
+<meta name="description" content="Haz tu porra para el Campeonato de Europa de Cross de Belgrado: los tres mejores españoles de cada carrera, medallas individuales y por equipos. Gratis.">
+<link rel="canonical" href="https://calledoss.com/porra-europeo">
+<meta name="theme-color" content="#1B1A19">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calledoss">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://calledoss.com/porra-europeo">
+<meta property="og:title" content="Porra Europeo de Cross · Calledoss">
+<meta property="og:description" content="¿Quiénes serán los mejores españoles en Belgrado? ¿Habrá medallas? Haz tu porra.">
+<meta property="og:image" content="https://calledoss.com/images/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=20261209a">
+</head>
+<body class="porra-page">
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="/" aria-label="Ir a la página principal de Calledoss"><img src="images/logo.png" alt="Calledoss"><small>CALLEDOSS</small></a>
+    <nav class="tabs tabs-static" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="/calendario">Calendario</a>
+      <a href="/resultados">Resultados</a>
+      <a href="/directo">En directo</a>
+      <a href="/proximas">Próximas</a>
+      <a href="/ranking">Ranking</a>
+      <a href="/porras" class="active">Porras</a>
+      <a href="/contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="porra">
+  <div class="hero porra-hero">
+    <div class="eyebrow">Campeonato de Europa de Cross · Belgrado · domingo 13 de diciembre</div>
+    <h1>Porra Europeo de Cross</h1>
+    <p>Elige a los tres mejores españoles de cada carrera y di si habrá medalla. Tu nombre y tu porra salen en la clasificación de abajo; tu correo no lo ve nadie más que Calledoss.</p>
+  </div>
+
+  <details class="porra-reglas">
+    <summary>Cómo se puntúa</summary>
+    <ul>
+      <li><b>3 puntos</b> por cada atleta en su puesto exacto entre los tres primeros españoles de la carrera.</li>
+      <li><b>1 punto</b> si está entre los tres primeros españoles pero en otro puesto.</li>
+      <li><b>2 puntos</b> si aciertas si habrá medalla individual española (alguien de España entre los tres primeros de la carrera).</li>
+      <li><b>2 puntos</b> si aciertas si España gana medalla por equipos.</li>
+      <li><b>Relevo mixto: 2 puntos</b> si aciertas si España queda entre los tres primeros equipos.</li>
+      <li>Máximo: 80 puntos. Si hay empate, gana quien envió antes la porra.</li>
+    </ul>
+  </details>
+
+  <div class="porra-aviso" id="porraAviso" role="status" hidden></div>
+
+  <form class="porra-form" id="porraForm" novalidate hidden>
+    <div class="porra-field">
+      <label for="porraNombre">Tu nombre</label>
+      <input type="text" id="porraNombre" name="nombre" autocomplete="nickname" required minlength="2" maxlength="30" placeholder="Así saldrás en la clasificación">
+      <p class="porra-error" id="errNombre" hidden></p>
+    </div>
+    <div class="porra-field">
+      <label for="porraCorreo">Tu correo electrónico</label>
+      <input type="email" id="porraCorreo" name="correo" autocomplete="email" inputmode="email" required maxlength="120" placeholder="nombre@correo.com">
+      <p class="porra-nota">No se publica: solo lo ve Calledoss, para que cada persona participe una vez y para avisarte si ganas.</p>
+      <p class="porra-error" id="errCorreo" hidden></p>
+    </div>
+
+    <div id="porraCarreras"></div>
+
+    <fieldset class="porra-cat" id="catRelevo">
+      <legend>Relevo mixto</legend>
+      <p class="porra-sub">Mariano García, Rocío Garrido, Marta Mitjans y Martín Segurola</p>
+      <div class="porra-sino" role="radiogroup" aria-label="¿España queda entre los tres primeros equipos del relevo mixto?">
+        <span class="porra-sino-q">¿España queda entre los tres primeros?</span>
+        <label><input type="radio" name="relevo" value="si"><span>Sí</span></label>
+        <label><input type="radio" name="relevo" value="no"><span>No</span></label>
+      </div>
+      <p class="porra-error" id="errRelevo" hidden></p>
+    </fieldset>
+
+    <div class="porra-trampa" aria-hidden="true">
+      <label for="porraWeb">No rellenes este campo</label>
+      <input type="text" id="porraWeb" name="web" tabindex="-1" autocomplete="off">
+    </div>
+
+    <label class="porra-check">
+      <input type="checkbox" id="porraConsent" required>
+      <span>Acepto que Calledoss publique mi nombre y mi porra en la clasificación y use mi correo solo para esta porra (identificar mi participación y avisarme si gano). Más información en la <a href="/privacidad">política de privacidad</a>.</span>
+    </label>
+    <p class="porra-error" id="errConsent" hidden></p>
+
+    <button type="submit" class="porra-btn" id="porraEnviar">Enviar mi porra</button>
+    <p class="porra-error porra-error-envio" id="errEnvio" role="alert" hidden></p>
+    <p class="porra-nota">Atletas: convocatoria oficial de la RFEA para Belgrado. La porra se cierra el domingo 13 de diciembre a las 10:00, antes de la primera carrera.</p>
+  </form>
+
+  <section class="porra-ok" id="porraOk" hidden>
+    <h2>¡Porra enviada!</h2>
+    <p>Ya estás en la clasificación. Compártela:</p>
+    <div class="porra-share">
+      <a class="porra-btn porra-btn-wa" id="porraWhatsapp" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="porra-clas" id="porraClas" aria-labelledby="clasTitulo">
+    <h2 id="clasTitulo">Clasificación</h2>
+    <p class="porra-nota" id="clasNota">Cargando…</p>
+    <ol class="porra-clas-lista" id="clasLista"></ol>
+  </section>
+</main>
+
+<footer>
+  <span>CALLEDOSS © 2026 — Atletismo español</span>
+  <span class="footer-links"><a href="/contacto">Contacto</a> · <a href="/privacidad">Política de privacidad</a> · <a href="cookies.html">Política de cookies</a></span>
+  <span>Atletas: convocatoria oficial de la RFEA</span>
+</footer>
+
+<script src="porra-europeo.js?v=20261209a"></script>
+</body>
+</html>
