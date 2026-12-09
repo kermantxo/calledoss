@@ -202,7 +202,40 @@
     }
   }
 
+
+  /* ---------- resultados oficiales (porra_europeo_cross.json, rama datos; se rellena carrera a carrera) ---------- */
+  async function cargarResultados(){
+    const bases = ['https://calledoss-panel.kermantxo.workers.dev/data/', 'https://raw.githubusercontent.com/kermantxo/calledoss/datos/'];
+    let d = null;
+    for(const b of bases){
+      try{ const r = await fetch(b + 'porra_europeo_cross.json?t=' + Math.floor(Date.now() / 60000), {cache:'no-store'}); if(r.ok){ d = await r.json(); break; } }catch(e){}
+    }
+    const res = d && d.resultados;
+    if(!res) return;
+    const grid = $('porraResGrid');
+    grid.innerHTML = '';
+    const sn = v => v === true ? 'sí' : v === false ? 'no' : 'pendiente';
+    CARRERAS.forEach(c => {
+      const o = (res.carreras || {})[c.id];
+      const col = el('div', 'porra-res-col');
+      col.appendChild(el('h3', '', c.nombre));
+      if(!o || !o.top){ col.appendChild(el('p', 'porra-nota', 'Pendiente')); grid.appendChild(col); return; }
+      const ol = el('ol');
+      o.top.forEach(n => ol.appendChild(el('li', '', n)));
+      col.appendChild(ol);
+      col.appendChild(el('p', 'porra-nota', 'Medalla individual: ' + sn(o.medalla) + ' · Medalla por equipos: ' + sn(o.equipos)));
+      grid.appendChild(col);
+    });
+    const rel = el('div', 'porra-res-col');
+    rel.appendChild(el('h3', '', 'Relevo mixto'));
+    rel.appendChild(el('p', '', res.relevo === true ? 'España, entre los tres primeros' : res.relevo === false ? 'España, fuera de los tres primeros' : 'Pendiente'));
+    grid.appendChild(rel);
+    $('porraResFuente').textContent = 'Clasificación oficial de European Athletics' + (d.actualizado ? ' · actualizado el ' + new Date(d.actualizado).toLocaleString('es-ES', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Madrid'}) : '') + '. Los puntos se recalculan solos unos minutos después.';
+    $('porraRes').hidden = false;
+  }
+
   /* ---------- arranque ---------- */
+  cargarResultados();
   cargarClasificacion();
   if(new Date() >= CIERRE){ cerrar(); return; }
   montar();
