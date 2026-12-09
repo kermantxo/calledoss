@@ -3632,5 +3632,18 @@
   ],
   "resultados": "https://youevent.es/sport/Clasificaciones.asp",
   "_fuente_resultados": "Clasificaciones oficiales en PDF de YouEvent (cronometraje): absolutas femenina (…-14.pdf, 7 km) y masculina (…-15.pdf, 9 km). Metidas a mano el 08/12/2026."
+ },
+ "rfea-2026-12-13-viii-cross-nacional-aniversario-alcala-patrimonio-mundial": {
+  "_fuente_horario": "Noticia de ADOC del 09/12/2026: «La carrera conjunta comenzará a las 12:55 y discurrirá sobre 6400 metros». Solo la carrera absoluta.",
+  "horario": "https://www.adocasociacion.es/Noticia/731/Aaron-Las-Heras-estrella-en-Alcala-de-Henares",
+  "time": "12:55",
+  "schedule": [
+   {
+    "d": "2026-12-13",
+    "t": "12:55",
+    "e": "Hombres y mujeres",
+    "r": "Cross absoluto (6,4 km)"
+   }
+  ]
  }
 }

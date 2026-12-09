@@ -5083,5 +5083,119 @@
     "bib": 2
    }
   ]
+ },
+ "rfea-2026-12-13-viii-cross-nacional-aniversario-alcala-patrimonio-mundial": {
+  "_fuente": "Noticia de ADOC «Aarón Las Heras, estrella en Alcalá de Henares» (09/12/2026), pasada por Kerman el 09/12/2026. Solo los nombres de la noticia, en su orden; 'bib' es ese orden, no el dorsal. Carrera conjunta (hombres y mujeres) a las 12:55 sobre 6.400 m. Ivana Zagorac sin nacionalidad (la noticia no la dice).",
+  "fuente": [
+   "https://www.adocasociacion.es/Noticia/731/Aaron-Las-Heras-estrella-en-Alcala-de-Henares"
+  ],
+  "solo_anunciados": true,
+  "max_por_sexo": 30,
+  "atletas": [
+   {
+    "name": "Aarón Las Heras",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciado por ADOC como la estrella de la carrera",
+    "bib": 1
+   },
+   {
+    "name": "Jaime Migallón",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciado por ADOC (5.º en el Europeo sub-23 de cross de 2025)",
+    "bib": 2
+   },
+   {
+    "name": "Daniel Hernando",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 3
+   },
+   {
+    "name": "Alejandro Nogales",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 4
+   },
+   {
+    "name": "Alejandro Ríos",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciado por ADOC en la presentación de la carrera",
+    "bib": 5
+   },
+   {
+    "name": "Rosalía Tárraga",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciada por ADOC entre las más destacadas",
+    "bib": 1
+   },
+   {
+    "name": "Elia Saura",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciada por ADOC entre las más destacadas",
+    "bib": 2
+   },
+   {
+    "name": "Laura Priego",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciada por ADOC entre las más destacadas",
+    "bib": 3
+   },
+   {
+    "name": "Beatriz Álvarez",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciada por ADOC entre las más destacadas",
+    "bib": 4
+   },
+   {
+    "name": "Ivana Zagorac",
+    "sex": "F",
+    "nat": "",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciada por ADOC entre las más destacadas",
+    "bib": 5
+   },
+   {
+    "name": "Claudia Rodríguez",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciada por ADOC entre las más destacadas",
+    "bib": 6
+   },
+   {
+    "name": "Miriam López",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciada por ADOC entre las más destacadas",
+    "bib": 7
+   },
+   {
+    "name": "Esther Ramos",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto (6,4 km)",
+    "note": "Anunciada por ADOC entre las más destacadas",
+    "bib": 8
+   }
+  ]
  }
 }
