@@ -8,7 +8,7 @@
    ============================================================ */
 (function(){
   // Dirección de la aplicación web de Google (acaba en /exec). Vacía = la porra aún no acepta envíos.
-  const PORRA_URL = '';
+  const PORRA_URL = 'https://script.google.com/macros/s/AKfycbye-TVcmIaF9qBuLgufgJSlb_x5phH7roSgQOc3SDsp4efkPXymKCgmPPZqTqhvBiY1ZQ/exec';
   const CIERRE = new Date('2026-12-13T10:00:00+01:00');
   const CARRERAS = [
     { id: 'abs_m', nombre: 'Absoluto hombres', esp: 'españoles', atletas: ['Adrià Ceballos', 'Miguel Ángel Chazarra', 'Ilias Fifa', 'Rodrigue Kwizera', 'Thierry Ndikumwenayo', 'Abdessamad Oukhelfen'] },
