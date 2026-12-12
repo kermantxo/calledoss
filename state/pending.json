@@ -46,8 +46,8 @@
  },
  "rfea-2026-12-05-campeonato-de-espana-de-short-track-master-por-clubes": {
   "since": "2026-12-05",
-  "tries": 13,
-  "last": "2026-12-11"
+  "tries": 14,
+  "last": "2026-12-12"
  },
  "avaibook-iv-trail-trijonero-paredes-de-nava": {
   "since": "2026-12-06",
@@ -56,12 +56,22 @@
  },
  "rfea-2026-12-06-xlvii-memorial-belarmino-alonso-de-campo-traves": {
   "since": "2026-12-06",
-  "tries": 11,
-  "last": "2026-12-11"
+  "tries": 12,
+  "last": "2026-12-12"
  },
  "rfea-2026-12-08-liv-cross-nacional-ayuntamiento-de-cantimpalos": {
   "since": "2026-12-08",
-  "tries": 7,
-  "last": "2026-12-11"
+  "tries": 8,
+  "last": "2026-12-12"
+ },
+ "avaibook-17a-carrera-popular-solidaria-memorial-tomas-dominguez-pelayo": {
+  "since": "2026-12-12",
+  "tries": 1,
+  "last": "2026-12-12"
+ },
+ "rfea-2026-12-12-24-hores-dultrafons-en-pista-de-barcelona-1": {
+  "since": "2026-12-12",
+  "tries": 1,
+  "last": "2026-12-12"
  }
 }
