@@ -5197,5 +5197,183 @@
     "bib": 8
    }
   ]
+ },
+ "rfea-2026-12-13-medio-maraton-de-sevilla-2": {
+  "_fuente": "Post de Atletismo24h en X (12/12/2026) con el listado de élite, pasado por Kerman el 12/12/2026 con permiso expreso para usar prensa. Solo los atletas españoles, en el orden del post; 'bib' es ese orden, no el dorsal. Las marcas son las que da el post.",
+  "fuente": [
+   "https://x.com/Atletismo24h/status/2131656442553811196"
+  ],
+  "solo_anunciados": true,
+  "max_por_sexo": 30,
+  "atletas": [
+   {
+    "name": "Juan Antonio Pérez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:00:58",
+    "bib": 1
+   },
+   {
+    "name": "Pablo Sánchez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:02:03",
+    "bib": 2
+   },
+   {
+    "name": "Fernando Carro",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:03:29",
+    "bib": 3
+   },
+   {
+    "name": "Albert Ollé Aldeguer",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:03:59",
+    "bib": 4
+   },
+   {
+    "name": "Mohamed Abdesalam",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:04:09",
+    "bib": 5
+   },
+   {
+    "name": "Raúl Celada",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:04:24",
+    "bib": 6
+   },
+   {
+    "name": "Francisco Cabrera",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:04:28",
+    "bib": 7
+   },
+   {
+    "name": "Jesús Ángel Rodríguez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:04:29",
+    "bib": 8
+   },
+   {
+    "name": "Marc Fernández",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:04:31",
+    "bib": 9
+   },
+   {
+    "name": "Roger Sans",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:04:48",
+    "bib": 10
+   },
+   {
+    "name": "Alejandro Onís",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:05:10",
+    "bib": 11
+   },
+   {
+    "name": "Francisco Serrano",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:05:13",
+    "bib": 12
+   },
+   {
+    "name": "Ismael Allagui",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:05:39",
+    "bib": 13
+   },
+   {
+    "name": "Jorge Fresnillo",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:06:29",
+    "bib": 14
+   },
+   {
+    "name": "Eduardo Menacho",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:06:57",
+    "bib": 15
+   },
+   {
+    "name": "Diego Jiménez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:07:23",
+    "bib": 16
+   },
+   {
+    "name": "Marta Galimany",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:09:22",
+    "bib": 1
+   },
+   {
+    "name": "Ikram Rharsalla",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:11:05",
+    "bib": 2
+   },
+   {
+    "name": "María Ureña",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:11:31",
+    "bib": 3
+   },
+   {
+    "name": "Sara Alonso",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:11:46",
+    "bib": 4
+   },
+   {
+    "name": "Paula Herrero",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Medio maratón",
+    "note": "Élite anunciada en prensa (Atletismo24h) · marca 1:20:14",
+    "bib": 5
+   }
+  ]
  }
 }

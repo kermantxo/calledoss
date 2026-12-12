@@ -3645,5 +3645,18 @@
     "r": "Cross absoluto (7 km)"
    }
   ]
+ },
+ "rfea-2026-12-13-medio-maraton-de-sevilla-2": {
+  "_fuente_horario": "Post de Atletismo24h en X del 12/12/2026: salida a las 9:00, con directo en YouTube.",
+  "horario": "https://x.com/Atletismo24h/status/2131656442553811196",
+  "time": "09:00",
+  "schedule": [
+   {
+    "d": "2026-12-13",
+    "t": "09:00",
+    "e": "Hombres y mujeres",
+    "r": "Medio maratón"
+   }
+  ]
  }
 }
