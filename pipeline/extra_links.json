@@ -3950,9 +3950,711 @@
  "rfea-2026-12-13-campeonato-de-europa-de-campo-traves-1": {
   "a_mano": [
    {
-    "name": "Sub-20 femenino",
-    "round": "Españolas (RFEA) · España, 9.ª por equipos",
+    "name": "Absoluto masculino",
+    "round": "Oficial · 8 km · Equipos: 1. Francia, 2. España (18 puntos), 3. Bélgica",
     "rows": [
+     {
+      "pos": "1",
+      "name": "Yann Schrub",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "22:42"
+     },
+     {
+      "pos": "2",
+      "name": "Rodrigue Kwizera",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "22:42"
+     },
+     {
+      "pos": "3",
+      "name": "Ruben Querinjean",
+      "sex": "M",
+      "club": "",
+      "nat": "LUX",
+      "mark": "22:46"
+     },
+     {
+      "pos": "4",
+      "name": "Antoine Senard",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "22:51"
+     },
+     {
+      "pos": "5",
+      "name": "Isaac Kimeli",
+      "sex": "M",
+      "club": "",
+      "nat": "BEL",
+      "mark": "22:55"
+     },
+     {
+      "pos": "6",
+      "name": "Bastien Augusto",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "22:57"
+     },
+     {
+      "pos": "7",
+      "name": "Thierry Ndikumwenayo",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "22:59"
+     },
+     {
+      "pos": "8",
+      "name": "Pierrik Jocteur-Monrozier",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "22:59"
+     },
+     {
+      "pos": "9",
+      "name": "Abdessamad Oukhelfen",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "23:01"
+     },
+     {
+      "pos": "10",
+      "name": "Simon Sundström",
+      "sex": "M",
+      "club": "",
+      "nat": "SWE",
+      "mark": "23:01"
+     },
+     {
+      "pos": "12",
+      "name": "Ilias Fifa",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "23:04"
+     },
+     {
+      "pos": "23",
+      "name": "Adrià Ceballos",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "23:16"
+     },
+     {
+      "pos": "24",
+      "name": "Miguel Ángel Chazarra",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "23:17"
+     }
+    ]
+   },
+   {
+    "name": "Absoluto femenino",
+    "round": "Oficial · 8 km · Equipos: 1. Gran Bretaña (31 puntos), 2. España (34), 3. Bélgica (39)",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Nadia Battocletti",
+      "sex": "F",
+      "club": "",
+      "nat": "ITA",
+      "mark": "25:47"
+     },
+     {
+      "pos": "2",
+      "name": "Megan Keith",
+      "sex": "F",
+      "club": "",
+      "nat": "GBR",
+      "mark": "25:55"
+     },
+     {
+      "pos": "3",
+      "name": "Agathe Guillemot",
+      "sex": "F",
+      "club": "",
+      "nat": "FRA",
+      "mark": "26:04"
+     },
+     {
+      "pos": "4",
+      "name": "Jana Van Lent",
+      "sex": "F",
+      "club": "",
+      "nat": "BEL",
+      "mark": "26:06"
+     },
+     {
+      "pos": "5",
+      "name": "Ilona Mononen",
+      "sex": "F",
+      "club": "",
+      "nat": "FIN",
+      "mark": "26:06"
+     },
+     {
+      "pos": "6",
+      "name": "Karoline Bjerkeli Grøvdal",
+      "sex": "F",
+      "club": "",
+      "nat": "NOR",
+      "mark": "26:14"
+     },
+     {
+      "pos": "7",
+      "name": "Amina Maatoug",
+      "sex": "F",
+      "club": "",
+      "nat": "NED",
+      "mark": "26:16"
+     },
+     {
+      "pos": "8",
+      "name": "Fiona Everard",
+      "sex": "F",
+      "club": "",
+      "nat": "IRL",
+      "mark": "26:19"
+     },
+     {
+      "pos": "9",
+      "name": "María Forero",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "26:20"
+     },
+     {
+      "pos": "10",
+      "name": "Mariana Machado",
+      "sex": "F",
+      "club": "",
+      "nat": "POR",
+      "mark": "26:24"
+     },
+     {
+      "pos": "12",
+      "name": "Idaira Prieto",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "26:27"
+     },
+     {
+      "pos": "13",
+      "name": "Carolina Robles",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "26:30"
+     },
+     {
+      "pos": "23",
+      "name": "Ángela Viciosa",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "26:44"
+     },
+     {
+      "pos": "34",
+      "name": "Carla Gallardo",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "27:05"
+     },
+     {
+      "pos": "39",
+      "name": "Marta Serrano",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "27:16"
+     }
+    ]
+   },
+   {
+    "name": "Sub-23 masculino",
+    "round": "Oficial · 6,5 km · Equipos: 1. Suiza, 2. Francia, 3. Gran Bretaña · España, 6.ª",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Andreas Fjeld Halvorsen",
+      "sex": "M",
+      "club": "",
+      "nat": "NOR",
+      "mark": "18:37"
+     },
+     {
+      "pos": "2",
+      "name": "Loïc Berger",
+      "sex": "M",
+      "club": "",
+      "nat": "SUI",
+      "mark": "18:39"
+     },
+     {
+      "pos": "3",
+      "name": "Anatole Berthou",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "18:40"
+     },
+     {
+      "pos": "4",
+      "name": "Matthieu Bührer",
+      "sex": "M",
+      "club": "",
+      "nat": "SUI",
+      "mark": "18:41"
+     },
+     {
+      "pos": "5",
+      "name": "George Couttie",
+      "sex": "M",
+      "club": "",
+      "nat": "GBR",
+      "mark": "18:45"
+     },
+     {
+      "pos": "6",
+      "name": "Pierre Boudy",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "18:46"
+     },
+     {
+      "pos": "7",
+      "name": "Gábor Karsai",
+      "sex": "M",
+      "club": "",
+      "nat": "HUN",
+      "mark": "18:48"
+     },
+     {
+      "pos": "8",
+      "name": "Nino Freitag",
+      "sex": "M",
+      "club": "",
+      "nat": "SUI",
+      "mark": "18:51"
+     },
+     {
+      "pos": "9",
+      "name": "Axel Vang Christensen",
+      "sex": "M",
+      "club": "",
+      "nat": "DEN",
+      "mark": "18:52"
+     },
+     {
+      "pos": "10",
+      "name": "Kamil Herzyk",
+      "sex": "M",
+      "club": "",
+      "nat": "POL",
+      "mark": "18:53"
+     },
+     {
+      "pos": "18",
+      "name": "Aleix Vives",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "19:06"
+     },
+     {
+      "pos": "27",
+      "name": "Rubén Leonardo",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "19:17"
+     },
+     {
+      "pos": "30",
+      "name": "Mesfin Escamilla",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": ""
+     },
+     {
+      "pos": "35",
+      "name": "Óscar Gaitán",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "19:23"
+     },
+     {
+      "pos": "51",
+      "name": "Pedro Viciosa",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "19:42"
+     },
+     {
+      "pos": "59",
+      "name": "Manex Cívico",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "19:58"
+     }
+    ]
+   },
+   {
+    "name": "Sub-23 femenino",
+    "round": "Oficial · 6,5 km · Equipos: 1. Francia, 2. Gran Bretaña, 3. España",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Adèle Gay",
+      "sex": "F",
+      "club": "",
+      "nat": "FRA",
+      "mark": "21:06"
+     },
+     {
+      "pos": "2",
+      "name": "Innes FitzGerald",
+      "sex": "F",
+      "club": "",
+      "nat": "GBR",
+      "mark": "21:18"
+     },
+     {
+      "pos": "3",
+      "name": "Anna Marie Nordengen Sirevåg",
+      "sex": "F",
+      "club": "",
+      "nat": "NOR",
+      "mark": "21:20"
+     },
+     {
+      "pos": "4",
+      "name": "Elsa Sundqvist",
+      "sex": "F",
+      "club": "",
+      "nat": "SWE",
+      "mark": "21:21"
+     },
+     {
+      "pos": "5",
+      "name": "Rebecca Flaherty",
+      "sex": "F",
+      "club": "",
+      "nat": "GBR",
+      "mark": "21:31"
+     },
+     {
+      "pos": "6",
+      "name": "Lucie Paturel",
+      "sex": "F",
+      "club": "",
+      "nat": "FRA",
+      "mark": "21:36"
+     },
+     {
+      "pos": "7",
+      "name": "Clara Entresangle",
+      "sex": "F",
+      "club": "",
+      "nat": "FRA",
+      "mark": "21:45"
+     },
+     {
+      "pos": "8",
+      "name": "María Viciosa",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "21:47"
+     },
+     {
+      "pos": "9",
+      "name": "Lizzie Wellsted",
+      "sex": "F",
+      "club": "",
+      "nat": "GBR",
+      "mark": "21:47"
+     },
+     {
+      "pos": "10",
+      "name": "Margot Dajoux",
+      "sex": "F",
+      "club": "",
+      "nat": "FRA",
+      "mark": "21:54"
+     },
+     {
+      "pos": "11",
+      "name": "Silvia Rey",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "21:55"
+     },
+     {
+      "pos": "23",
+      "name": "Àmbar Tomàs",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "22:19"
+     },
+     {
+      "pos": "44",
+      "name": "Candela Blázquez",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "22:43"
+     },
+     {
+      "pos": "51",
+      "name": "Andrea Buenavida",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "22:52"
+     },
+     {
+      "pos": "52",
+      "name": "Emma Méndez",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "22:53"
+     }
+    ]
+   },
+   {
+    "name": "Sub-20 masculino",
+    "round": "Oficial · 5 km · Equipos: 1. Bélgica (14 puntos), 2. Francia (22), 3. España (36)",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Willem Renders",
+      "sex": "M",
+      "club": "",
+      "nat": "BEL",
+      "mark": "14:02"
+     },
+     {
+      "pos": "2",
+      "name": "Aloïs Abraham",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "14:14"
+     },
+     {
+      "pos": "3",
+      "name": "Sebastian Lörstad",
+      "sex": "M",
+      "club": "",
+      "nat": "SWE",
+      "mark": "14:16"
+     },
+     {
+      "pos": "4",
+      "name": "Michael Clark",
+      "sex": "M",
+      "club": "",
+      "nat": "GBR",
+      "mark": "14:22"
+     },
+     {
+      "pos": "5",
+      "name": "Nadim Mameche",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "14:23"
+     },
+     {
+      "pos": "6",
+      "name": "Ilyes Druez",
+      "sex": "M",
+      "club": "",
+      "nat": "BEL",
+      "mark": "14:24"
+     },
+     {
+      "pos": "7",
+      "name": "Roel Damman",
+      "sex": "M",
+      "club": "",
+      "nat": "BEL",
+      "mark": "14:25"
+     },
+     {
+      "pos": "8",
+      "name": "Adam Červinka",
+      "sex": "M",
+      "club": "",
+      "nat": "CZE",
+      "mark": "14:26"
+     },
+     {
+      "pos": "9",
+      "name": "Alejandro Ibáñez",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "14:27"
+     },
+     {
+      "pos": "10",
+      "name": "Aldin Ćatović",
+      "sex": "M",
+      "club": "",
+      "nat": "SRB",
+      "mark": "14:28"
+     },
+     {
+      "pos": "13",
+      "name": "Álvaro González",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "14:34"
+     },
+     {
+      "pos": "14",
+      "name": "Adrià Boyano",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "14:35"
+     },
+     {
+      "pos": "18",
+      "name": "Alejandro Muñoz",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "14:43"
+     },
+     {
+      "pos": "29",
+      "name": "Álex Sierpes",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "14:52"
+     },
+     {
+      "pos": "78",
+      "name": "Teo de Frutos",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "15:37"
+     }
+    ]
+   },
+   {
+    "name": "Sub-20 femenino",
+    "round": "Oficial · 5 km · Equipos: 1. Suecia (21 puntos), 2. Gran Bretaña (25), 3. Italia (27) · España, 9.ª",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Carmen Cernjul",
+      "sex": "F",
+      "club": "",
+      "nat": "SWE",
+      "mark": "16:20"
+     },
+     {
+      "pos": "2",
+      "name": "Elodie Smetz",
+      "sex": "F",
+      "club": "",
+      "nat": "BEL",
+      "mark": "16:32"
+     },
+     {
+      "pos": "3",
+      "name": "Fanny Szalkai",
+      "sex": "F",
+      "club": "",
+      "nat": "SWE",
+      "mark": "16:36"
+     },
+     {
+      "pos": "4",
+      "name": "Lera Miller",
+      "sex": "F",
+      "club": "",
+      "nat": "GER",
+      "mark": "16:41"
+     },
+     {
+      "pos": "5",
+      "name": "Sofia Ferrari",
+      "sex": "F",
+      "club": "",
+      "nat": "ITA",
+      "mark": "16:43"
+     },
+     {
+      "pos": "6",
+      "name": "Maisey Bellwood",
+      "sex": "F",
+      "club": "",
+      "nat": "GBR",
+      "mark": "16:45"
+     },
+     {
+      "pos": "7",
+      "name": "Rosalie ten Bruggencate",
+      "sex": "F",
+      "club": "",
+      "nat": "NED",
+      "mark": "16:45"
+     },
+     {
+      "pos": "8",
+      "name": "Ava James",
+      "sex": "F",
+      "club": "",
+      "nat": "GBR",
+      "mark": "16:47"
+     },
+     {
+      "pos": "9",
+      "name": "Kaate Mulders",
+      "sex": "F",
+      "club": "",
+      "nat": "NED",
+      "mark": "16:48"
+     },
+     {
+      "pos": "10",
+      "name": "Yasmine Lazouzi",
+      "sex": "F",
+      "club": "",
+      "nat": "ITA",
+      "mark": "16:51"
+     },
      {
       "pos": "16",
       "name": "Claudia Gutiérrez",
@@ -4002,7 +4704,94 @@
       "mark": "17:33"
      }
     ]
+   },
+   {
+    "name": "Relevo mixto",
+    "round": "Oficial · 6,5 km · España (Mariano García, Marta Mitjans, Rocío Garrido, Martín Segurola), 6.ª",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Gran Bretaña",
+      "sex": "",
+      "club": "",
+      "nat": "GBR",
+      "mark": "18:17"
+     },
+     {
+      "pos": "2",
+      "name": "Noruega",
+      "sex": "",
+      "club": "",
+      "nat": "NOR",
+      "mark": "18:17"
+     },
+     {
+      "pos": "3",
+      "name": "Dinamarca",
+      "sex": "",
+      "club": "",
+      "nat": "DEN",
+      "mark": "18:20"
+     },
+     {
+      "pos": "4",
+      "name": "Bélgica",
+      "sex": "",
+      "club": "",
+      "nat": "BEL",
+      "mark": "18:23"
+     },
+     {
+      "pos": "5",
+      "name": "Francia",
+      "sex": "",
+      "club": "",
+      "nat": "FRA",
+      "mark": "18:25"
+     },
+     {
+      "pos": "6",
+      "name": "España",
+      "sex": "",
+      "club": "",
+      "nat": "ESP",
+      "mark": "18:36"
+     },
+     {
+      "pos": "7",
+      "name": "Países Bajos",
+      "sex": "",
+      "club": "",
+      "nat": "NED",
+      "mark": "18:48"
+     },
+     {
+      "pos": "8",
+      "name": "Italia",
+      "sex": "",
+      "club": "",
+      "nat": "ITA",
+      "mark": "18:50"
+     },
+     {
+      "pos": "9",
+      "name": "Turquía",
+      "sex": "",
+      "club": "",
+      "nat": "TUR",
+      "mark": "19:18"
+     },
+     {
+      "pos": "10",
+      "name": "Portugal",
+      "sex": "",
+      "club": "",
+      "nat": "POR",
+      "mark": "19:25"
+     }
+    ]
    }
-  ]
+  ],
+  "_fuente_a_mano": "Top 10 y podios por equipos: crónicas de European Athletics (live.european-athletics.com/belgrade-2026/news). Españoles: RFEA (x.com/atletismoRFEA y noticia «Cinco medallas para #EspañaAtletismo en el Eurocross de Belgrado»). Mesfin Escamilla sin marca: la RFEA da 18:18, imposible siendo 30.º."
  }
 }
