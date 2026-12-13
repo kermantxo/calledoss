@@ -3659,6 +3659,292 @@
    }
   ],
   "resultados": "https://sportmaniacs.com/es/races/32-medio-maratn-de-sevilla",
-  "_fuente_resultados": "Cronometraje oficial (Sportmaniacs), enlazado desde mediomaratondesevilla.es."
+  "_fuente_resultados": "Cronometraje oficial (Sportmaniacs), enlazado desde mediomaratondesevilla.es.",
+  "a_mano": [
+   {
+    "name": "Medio maratón masculino",
+    "round": "Provisional (cronometraje en directo, Sportmaniacs)",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Brian Kibet Kogo",
+      "sex": "M",
+      "club": "",
+      "nat": "KEN",
+      "mark": "0:59:59"
+     },
+     {
+      "pos": "2",
+      "name": "Jonathan Kamosong",
+      "sex": "M",
+      "club": "Mezzo Management",
+      "nat": "KEN",
+      "mark": "1:00:01"
+     },
+     {
+      "pos": "3",
+      "name": "Mahamed Mahamed",
+      "sex": "M",
+      "club": "",
+      "nat": "GBR",
+      "mark": "1:00:04"
+     },
+     {
+      "pos": "4",
+      "name": "Daniel Tumaka Kosen",
+      "sex": "M",
+      "club": "Joma",
+      "nat": "KEN",
+      "mark": "1:00:07"
+     },
+     {
+      "pos": "5",
+      "name": "Ramazan Baştuğ",
+      "sex": "M",
+      "club": "Enka",
+      "nat": "TUR",
+      "mark": "1:00:29"
+     },
+     {
+      "pos": "6",
+      "name": "Dereje Chekole",
+      "sex": "M",
+      "club": "",
+      "nat": "ISR",
+      "mark": "1:00:32"
+     },
+     {
+      "pos": "7",
+      "name": "Tuomas Heikkilä",
+      "sex": "M",
+      "club": "KU-58",
+      "nat": "FIN",
+      "mark": "1:00:34"
+     },
+     {
+      "pos": "8",
+      "name": "Abdulahi Dahir Rabi",
+      "sex": "M",
+      "club": "Bul il",
+      "nat": "",
+      "mark": "1:00:34"
+     },
+     {
+      "pos": "9",
+      "name": "Eduardo Menacho",
+      "sex": "M",
+      "club": "",
+      "nat": "ESP",
+      "mark": "1:00:36"
+     },
+     {
+      "pos": "10",
+      "name": "Mehdi Frère",
+      "sex": "M",
+      "club": "",
+      "nat": "FRA",
+      "mark": "1:00:37"
+     },
+     {
+      "pos": "15",
+      "name": "Fernando Carro",
+      "sex": "M",
+      "club": "Nike Running",
+      "nat": "ESP",
+      "mark": "1:02:10"
+     },
+     {
+      "pos": "22",
+      "name": "Juan Antonio Pérez",
+      "sex": "M",
+      "club": "Joma",
+      "nat": "ESP",
+      "mark": "1:02:38"
+     },
+     {
+      "pos": "23",
+      "name": "Raúl Celada",
+      "sex": "M",
+      "club": "C.A. Bikila",
+      "nat": "ESP",
+      "mark": "1:02:49"
+     },
+     {
+      "pos": "24",
+      "name": "Alejandro Onís",
+      "sex": "M",
+      "club": "Oriente Atlet",
+      "nat": "ESP",
+      "mark": "1:02:55"
+     },
+     {
+      "pos": "27",
+      "name": "Marc Fernández",
+      "sex": "M",
+      "club": "C.A. Fent Camí Mislata",
+      "nat": "ESP",
+      "mark": "1:03:14"
+     },
+     {
+      "pos": "30",
+      "name": "Diego Jiménez",
+      "sex": "M",
+      "club": "Grupompleo Pamplona Atletico",
+      "nat": "ESP",
+      "mark": "1:04:26"
+     },
+     {
+      "pos": "33",
+      "name": "Jorge Fresnillo",
+      "sex": "M",
+      "club": "CD SURCO LUCENA",
+      "nat": "ESP",
+      "mark": "1:04:34"
+     },
+     {
+      "pos": "34",
+      "name": "Mohamed Abdesalam",
+      "sex": "M",
+      "club": "Bm Ramón y cajal",
+      "nat": "ESP",
+      "mark": "1:04:35"
+     },
+     {
+      "pos": "37",
+      "name": "Ismael Allagui",
+      "sex": "M",
+      "club": "VICKY FOODS ATHLETICS",
+      "nat": "ESP",
+      "mark": "1:05:02"
+     },
+     {
+      "pos": "48",
+      "name": "Jesús Ángel Rodríguez",
+      "sex": "M",
+      "club": "C.A albacete-diputación",
+      "nat": "ESP",
+      "mark": "1:06:29"
+     },
+     {
+      "pos": "49",
+      "name": "Francisco Cabrera",
+      "sex": "M",
+      "club": "EAMJ Playas de Jandía",
+      "nat": "ESP",
+      "mark": "1:06:42"
+     }
+    ]
+   },
+   {
+    "name": "Medio maratón femenino",
+    "round": "Provisional (cronometraje en directo, Sportmaniacs)",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Rebecca Chelangat",
+      "sex": "F",
+      "club": "Mezzo Management",
+      "nat": "UGA",
+      "mark": "1:07:37"
+     },
+     {
+      "pos": "2",
+      "name": "Hanne Maridal",
+      "sex": "F",
+      "club": "",
+      "nat": "NOR",
+      "mark": "1:07:46"
+     },
+     {
+      "pos": "3",
+      "name": "Elisa Palmero",
+      "sex": "F",
+      "club": "",
+      "nat": "ITA",
+      "mark": "1:07:47"
+     },
+     {
+      "pos": "4",
+      "name": "Esther Chebet",
+      "sex": "F",
+      "club": "Mezzo Management",
+      "nat": "UGA",
+      "mark": "1:08:13"
+     },
+     {
+      "pos": "5",
+      "name": "Ledhem Fadouwa",
+      "sex": "F",
+      "club": "Dana Sport / puma",
+      "nat": "FRA",
+      "mark": "1:08:14"
+     },
+     {
+      "pos": "6",
+      "name": "Manon Trapp",
+      "sex": "F",
+      "club": "Adidas",
+      "nat": "FRA",
+      "mark": "1:08:17"
+     },
+     {
+      "pos": "7",
+      "name": "Alessia Zarbo",
+      "sex": "F",
+      "club": "HOKA",
+      "nat": "FRA",
+      "mark": "1:08:35"
+     },
+     {
+      "pos": "8",
+      "name": "Zewudie Wudu Admasu",
+      "sex": "F",
+      "club": "",
+      "nat": "",
+      "mark": "1:08:39"
+     },
+     {
+      "pos": "9",
+      "name": "Jessica Martin",
+      "sex": "F",
+      "club": "",
+      "nat": "GBR",
+      "mark": "1:09:35"
+     },
+     {
+      "pos": "10",
+      "name": "Marta Galimany",
+      "sex": "F",
+      "club": "Adidas",
+      "nat": "ESP",
+      "mark": "1:09:50"
+     },
+     {
+      "pos": "17",
+      "name": "Ikram Rharsalla",
+      "sex": "F",
+      "club": "Joma",
+      "nat": "ESP",
+      "mark": "1:11:27"
+     },
+     {
+      "pos": "18",
+      "name": "María Ureña",
+      "sex": "F",
+      "club": "Cárnicas Serrano",
+      "nat": "ESP",
+      "mark": "1:11:38"
+     },
+     {
+      "pos": "20",
+      "name": "Paula Herrero",
+      "sex": "F",
+      "club": "",
+      "nat": "ESP",
+      "mark": "1:12:02"
+     }
+    ]
+   }
+  ]
  }
 }
