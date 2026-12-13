@@ -1,6 +1,6 @@
 {
- "date": "2026-12-12",
- "generated": "2026-12-12T17:49:06+01:00",
+ "date": "2026-12-13",
+ "generated": "2026-12-13T03:17:45+01:00",
  "active_day": false,
  "windows": [
   {
@@ -8,8 +8,8 @@
    "name": "24 hores d'Ultrafons en Pista de Barcelona",
    "place": "Barcelona-se",
    "source": "RFEA",
-   "start": "2026-12-12T07:00:00+01:00",
-   "end": "2026-12-12T23:00:00+01:00",
+   "start": "2026-12-13T07:00:00+01:00",
+   "end": "2026-12-13T23:00:00+01:00",
    "first": null,
    "last": null,
    "schedule_known": false,
@@ -21,20 +21,191 @@
    }
   },
   {
-   "id": "avaibook-17a-carrera-popular-solidaria-memorial-tomas-dominguez-pelayo",
-   "name": "17ª Carrera Popular Solidaria Memorial Tomás Domínguez Pelayo",
+   "id": "rfea-2026-12-13-40-media-maraton-de-cordoba",
+   "name": "40 Media Maratón de Córdoba",
+   "place": "Córdoba",
+   "source": "RFEA",
+   "start": "2026-12-13T07:00:00+01:00",
+   "end": "2026-12-13T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/40-media-maraton-de-cordoba"
+   }
+  },
+  {
+   "id": "rfea-2026-12-13-campeonato-de-espana-de-marcha-de-invierno-de-promocion-y-10",
+   "name": "Campeonato de España de Marcha de Invierno de Promoción y 10 km Master",
+   "place": "Castro Urdiales",
+   "source": "RFEA",
+   "start": "2026-12-13T07:00:00+01:00",
+   "end": "2026-12-13T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-marcha-de-invierno-de-promocion-y-10-km-master-0"
+   }
+  },
+  {
+   "id": "rfea-2026-12-13-campeonato-de-europa-de-campo-traves-1",
+   "name": "Campeonato de Europa de Campo a Través",
+   "place": "Belgrado - (SRB)",
+   "source": "RFEA",
+   "start": "2026-12-13T07:00:00+01:00",
+   "end": "2026-12-13T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": false,
+   "intl": true,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/campeonato-de-europa-de-campo-traves-1",
+    "web": "https://www.european-athletics.com/competitions/spar-european-cross-country-championships/overview"
+   }
+  },
+  {
+   "id": "rfea-2026-12-13-x-gran-premio-de-marcha-ciudad-de-castro-urdiales",
+   "name": "X Gran Premio de Marcha Ciudad de Castro-Urdiales",
+   "place": "Castro Urdiales",
+   "source": "RFEA",
+   "start": "2026-12-13T07:00:00+01:00",
+   "end": "2026-12-13T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/x-gran-premio-de-marcha-ciudad-de-castro-urdiales",
+    "web": "https://www.marchacastro.es"
+   }
+  },
+  {
+   "id": "rfea-2026-12-13-2a-maraton-internacional-elche-alicante-42k",
+   "name": "2ª Maratón Internacional Elche - Alicante 42K",
+   "place": "Alicante",
+   "source": "RFEA",
+   "start": "2026-12-13T08:00:00+01:00",
+   "end": "2026-12-13T15:00:00+01:00",
+   "first": "09:00",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/2a-maraton-internacional-elche-alicante-42k",
+    "web": "https://www.maratonelchealicante.com"
+   }
+  },
+  {
+   "id": "rfea-2026-12-13-medio-maraton-de-sevilla-2",
+   "name": "Medio Maraton de Sevilla",
+   "place": "Sevilla",
+   "source": "RFEA",
+   "start": "2026-12-13T08:00:00+01:00",
+   "end": "2026-12-13T15:00:00+01:00",
+   "first": "09:00",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/medio-maraton-de-sevilla-2",
+    "web": "https://www.mediomaratondesevilla.es",
+    "horario": "https://x.com/Atletismo24h/status/2131656442553811196"
+   }
+  },
+  {
+   "id": "avaibook-xv-marcha-bajocero-bike",
+   "name": "XV Marcha Bajocero Bike",
    "place": "",
    "source": "AvaiBook (Runvasport)",
-   "start": "2026-12-12T09:00:00+01:00",
-   "end": "2026-12-12T16:00:00+01:00",
+   "start": "2026-12-13T08:30:00+01:00",
+   "end": "2026-12-13T15:30:00+01:00",
+   "first": "9:30",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xv-marcha-bajocero-bike/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/xv-marcha-bajocero-bike/clasificaciones/"
+   }
+  },
+  {
+   "id": "avaibook-iii-yuri-trail-por-las-sendas-de-isabel",
+   "name": "III Yuri Trail por las Sendas de Isabel",
+   "place": "",
+   "source": "AvaiBook (Runvasport)",
+   "start": "2026-12-13T09:00:00+01:00",
+   "end": "2026-12-13T19:00:00+01:00",
    "first": "10:00",
    "last": null,
    "schedule_known": true,
    "poll": false,
    "intl": false,
    "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/17a-carrera-popular-solidaria-memorial-tomas-dominguez-pelayo/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/17a-carrera-popular-solidaria-memorial-tomas-dominguez-pelayo/clasificaciones/"
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/iii-yuri-trail-por-las-sendas-de-isabel/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/iii-yuri-trail-por-las-sendas-de-isabel/clasificaciones/"
+   }
+  },
+  {
+   "id": "avaibook-xliv-carrera-pedestre-popular-del-pavo-laguna-de-duero",
+   "name": "XLIV Carrera Pedestre Popular del Pavo Laguna de Duero",
+   "place": "",
+   "source": "AvaiBook (Runvasport)",
+   "start": "2026-12-13T09:30:00+01:00",
+   "end": "2026-12-13T16:30:00+01:00",
+   "first": "10:30",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xliv-carrera-pedestre-popular-del-pavo-laguna-de-duero/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/xliv-carrera-pedestre-popular-del-pavo-laguna-de-duero/clasificaciones/"
+   }
+  },
+  {
+   "id": "avaibook-mushing-zamora-1",
+   "name": "Mushing Zamora",
+   "place": "",
+   "source": "AvaiBook (Runvasport)",
+   "start": "2026-12-13T10:00:00+01:00",
+   "end": "2026-12-13T17:00:00+01:00",
+   "first": "11:00",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/mushing-zamora-1/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/mushing-zamora-1/clasificaciones/"
+   }
+  },
+  {
+   "id": "rfea-2026-12-13-viii-cross-nacional-aniversario-alcala-patrimonio-mundial",
+   "name": "VIII Cross Nacional Aniversario Alcalá Patrimonio Mundial",
+   "place": "Alcalá de Henares",
+   "source": "RFEA",
+   "start": "2026-12-13T11:55:00+01:00",
+   "end": "2026-12-13T18:55:00+01:00",
+   "first": "12:55",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/viii-cross-nacional-aniversario-alcala-patrimonio-mundial",
+    "web": "https://www.clubatletismocervantes.es",
+    "adoc": "https://www.adocasociacion.es/Organizacion/9/Alcala-de-Henares-Madrid",
+    "horario": "https://www.adocasociacion.es/Noticia/731/Aaron-Las-Heras-estrella-en-Alcala-de-Henares"
    }
   }
  ]
