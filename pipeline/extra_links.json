@@ -3644,7 +3644,232 @@
     "e": "Hombres y mujeres",
     "r": "Cross absoluto (6,4 km)"
    }
-  ]
+  ],
+  "a_mano": [
+   {
+    "name": "Cross absoluto masculino",
+    "round": "Clasificación oficial (TimingLap)",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Ramón Rodríguez Jiménez",
+      "sex": "M",
+      "club": "Gatos Atletismo Madrid",
+      "mark": "18:55"
+     },
+     {
+      "pos": "2",
+      "name": "Jaime Migallon Estrigana",
+      "sex": "M",
+      "club": "CA Unión Guadalajara",
+      "mark": "18:55"
+     },
+     {
+      "pos": "3",
+      "name": "Aaron Las Heras Ruiperez",
+      "sex": "M",
+      "club": "New Balance Team",
+      "mark": "18:59"
+     },
+     {
+      "pos": "4",
+      "name": "Daniel Hernando Novo",
+      "sex": "M",
+      "club": "A.D. Marathon",
+      "mark": "19:11"
+     },
+     {
+      "pos": "5",
+      "name": "Pablo Serrrano Galacho",
+      "sex": "M",
+      "club": "Trops-Cueva de Nerja.",
+      "mark": "19:17"
+     },
+     {
+      "pos": "6",
+      "name": "Joan Manera San Pascual",
+      "sex": "M",
+      "club": "At Cervantes Alcala",
+      "mark": "19:58"
+     },
+     {
+      "pos": "7",
+      "name": "Alejandro Nogales Pavón",
+      "sex": "M",
+      "club": "Real Sociedad",
+      "mark": "20:16"
+     },
+     {
+      "pos": "8",
+      "name": "Jorge Fernandez San Jose",
+      "sex": "M",
+      "club": "At Cervantes Alcala",
+      "mark": "20:37"
+     },
+     {
+      "pos": "9",
+      "name": "David Garcia Gutierrez",
+      "sex": "M",
+      "club": "At Cervantes Alcala",
+      "mark": "20:39"
+     },
+     {
+      "pos": "10",
+      "name": "German Andres Ruiz",
+      "sex": "M",
+      "club": "CD Atletismo Tarancón",
+      "mark": "20:43"
+     },
+     {
+      "pos": "11",
+      "name": "Javier Manzanares Amor",
+      "sex": "M",
+      "club": "CD Atletismo Tarancón",
+      "mark": "20:44"
+     },
+     {
+      "pos": "12",
+      "name": "Javier de Miguel Teran",
+      "sex": "M",
+      "club": "Club Atletismo Naron",
+      "mark": "20:56"
+     },
+     {
+      "pos": "13",
+      "name": "Sergio Herance Ropero",
+      "sex": "M",
+      "club": "At Cervantes Alcala",
+      "mark": "21:05"
+     },
+     {
+      "pos": "14",
+      "name": "Daniel Romero Granados",
+      "sex": "M",
+      "club": "At Cervantes Alcala",
+      "mark": "21:11"
+     },
+     {
+      "pos": "15",
+      "name": "Aitor Ramirez Martinez",
+      "sex": "M",
+      "club": "At Cervantes Alcala",
+      "mark": "21:19"
+     }
+    ]
+   },
+   {
+    "name": "Cross absoluto femenino",
+    "round": "Clasificación oficial (TimingLap)",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Rosalía Tarraga Sánchez",
+      "sex": "F",
+      "club": "Diputación Valencia C.A.",
+      "mark": "21:42"
+     },
+     {
+      "pos": "2",
+      "name": "Elia Saura Petegneif",
+      "sex": "F",
+      "club": "Diputación Valencia C.A.",
+      "mark": "22:26"
+     },
+     {
+      "pos": "3",
+      "name": "Beatriz Ávarez Díaz",
+      "sex": "F",
+      "club": "Diputación Valencia C.A.",
+      "mark": "22:37"
+     },
+     {
+      "pos": "4",
+      "name": "Antia Castro Perez",
+      "sex": "F",
+      "club": "Vicky Foods Athletics",
+      "mark": "22:45"
+     },
+     {
+      "pos": "5",
+      "name": "Carla González Martínez",
+      "sex": "F",
+      "club": "Triatlon Don Benito",
+      "mark": "22:54"
+     },
+     {
+      "pos": "6",
+      "name": "Ivana Zagorac",
+      "sex": "F",
+      "club": "A.D. Sprint",
+      "mark": "23:03"
+     },
+     {
+      "pos": "7",
+      "name": "Claudia Rodriguez Vela",
+      "sex": "F",
+      "club": "AA Catalunya",
+      "mark": "23:09"
+     },
+     {
+      "pos": "8",
+      "name": "Azucena Diaz Calvo",
+      "sex": "F",
+      "club": "Bilbao Atletismo",
+      "mark": "23:24"
+     },
+     {
+      "pos": "9",
+      "name": "Esther Ramos Martinez",
+      "sex": "F",
+      "club": "Running Pinto Seoane - Pampin",
+      "mark": "23:29"
+     },
+     {
+      "pos": "10",
+      "name": "Aitana Abrante de la Fuente",
+      "sex": "F",
+      "club": "Atletismo Leganes",
+      "mark": "23:35"
+     },
+     {
+      "pos": "11",
+      "name": "Nadia Lozano Sanchez",
+      "sex": "F",
+      "club": "Unicaja Jaen Paraiso Interior",
+      "mark": "23:39"
+     },
+     {
+      "pos": "12",
+      "name": "Miriam Lopez Hinojosa",
+      "sex": "F",
+      "club": "At Cervantes Alcala",
+      "mark": "23:57"
+     },
+     {
+      "pos": "13",
+      "name": "Sofia Gregorio Alcazar",
+      "sex": "F",
+      "club": "Bikila",
+      "mark": "24:16"
+     },
+     {
+      "pos": "14",
+      "name": "Paula Isabel Martin Gomez",
+      "sex": "F",
+      "club": "A.D. Marathon",
+      "mark": "24:17"
+     },
+     {
+      "pos": "15",
+      "name": "Laura Trenado Escudero",
+      "sex": "F",
+      "club": "Atletismo Alcorcon",
+      "mark": "24:18"
+     }
+    ]
+   }
+  ],
+  "resultados": "https://www.timinglap.com/resultados/G-Live/g-live.html?f=../2026-12-13_Cross_Nacional_Alcala/VIII_Cross_Nacional_Alcala.clax"
  },
  "rfea-2026-12-13-medio-maraton-de-sevilla-2": {
   "_fuente_horario": "Post de Atletismo24h en X del 12/12/2026: salida a las 9:00, con directo en YouTube.",
