@@ -68,21 +68,21 @@
   },
   "results": {
    "label": "Resultados (todas las fuentes)",
-   "last_run": "2026-12-13T10:31:22+01:00",
+   "last_run": "2026-12-14T01:38:30+01:00",
    "ok": true,
-   "last_ok": "2026-12-13T10:35:17+01:00",
+   "last_ok": "2026-12-14T01:44:00+01:00",
    "fails_in_a_row": 0,
-   "last_count": 1
+   "last_count": 5
   },
   "rfea_results": {
    "label": "RFEA · índice de resultados (PDF)",
-   "last_run": "2026-12-13T10:31:22+01:00",
+   "last_run": "2026-12-14T01:38:30+01:00",
    "ok": false,
    "last_ok": "2026-11-17T14:33:48+01:00",
-   "fails_in_a_row": 66,
+   "fails_in_a_row": 67,
    "last_count": 0,
    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
-   "last_error_at": "2026-12-13T10:31:31+01:00"
+   "last_error_at": "2026-12-14T01:38:39+01:00"
   },
   "backfill": {
    "label": "Carga histórica de resultados 2026",
@@ -138,9 +138,9 @@
   },
   "podcast": {
    "label": "Pódcast (último programa en Spotify)",
-   "last_run": "2026-12-13T10:35:17+01:00",
+   "last_run": "2026-12-14T01:44:00+01:00",
    "ok": true,
-   "last_ok": "2026-12-13T10:35:17+01:00",
+   "last_ok": "2026-12-14T01:44:01+01:00",
    "fails_in_a_row": 0,
    "last_count": 1,
    "last_error": "KeyError: 'state'",
@@ -148,14 +148,51 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-13T10:35:17+01:00",
+   "last_run": "2026-12-14T01:44:01+01:00",
    "ok": true,
-   "last_ok": "2026-12-13T10:35:18+01:00",
+   "last_ok": "2026-12-14T01:44:02+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   }
  },
  "log": [
+  {
+   "at": "2026-12-14T01:43:35+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'VIII Cross Nacional Aniversario Alcalá Patrimonio Mundial': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-14T01:43:20+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'Medio Maraton de Sevilla': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-14T01:42:54+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'Campeonato de Europa de Campo a Través': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-14T01:40:45+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'LIV Cross Nacional Ayuntamiento de Cantimpalos': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-14T01:40:24+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'Campeonato de España de Short Track Master por clubes': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-14T01:38:39+01:00",
+   "level": "error",
+   "source": "rfea_results",
+   "msg": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
+   "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 212, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/results.py\", line 229, in rfea_pdf_index\n    for link in rfea.results_index(http):\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/rfea.py\", line 239, in results_index\n    soup = BeautifulSoup(http.get(url).text, \"lxml\")\n                         ^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados\n"
+  },
   {
    "at": "2026-12-13T10:34:58+01:00",
    "level": "warning",
@@ -605,43 +642,7 @@
    "level": "warning",
    "source": "rfea_detail",
    "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/2a-maraton-internacional-elche-alicante-42k: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/2a-maraton-internacional-elche-alicante-42k"
-  },
-  {
-   "at": "2026-12-11T22:00:20+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/24-hores-dultrafons-en-pista-de-barcelona-1: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/24-hores-dultrafons-en-pista-de-barcelona-1"
-  },
-  {
-   "at": "2026-12-11T22:00:11+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/liv-cross-nacional-ayuntamiento-de-cantimpalos: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/liv-cross-nacional-ayuntamiento-de-cantimpalos"
-  },
-  {
-   "at": "2026-12-11T22:00:02+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/xlvii-memorial-belarmino-alonso-de-campo-traves: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/xlvii-memorial-belarmino-alonso-de-campo-traves"
-  },
-  {
-   "at": "2026-12-11T21:59:53+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich"
-  },
-  {
-   "at": "2026-12-11T21:59:44+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-short-track-master-por-clubes: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-short-track-master-por-clubes"
-  },
-  {
-   "at": "2026-12-11T21:59:35+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/xxviii-trofeo-de-marcha-asoc-deportiva-cerro-buenavista"
   }
  ],
- "updated": "2026-12-13T10:35:18+01:00"
+ "updated": "2026-12-14T01:44:02+01:00"
 }

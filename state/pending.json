@@ -46,8 +46,8 @@
  },
  "rfea-2026-12-05-campeonato-de-espana-de-short-track-master-por-clubes": {
   "since": "2026-12-05",
-  "tries": 15,
-  "last": "2026-12-13"
+  "tries": 16,
+  "last": "2026-12-14"
  },
  "avaibook-iv-trail-trijonero-paredes-de-nava": {
   "since": "2026-12-06",
@@ -56,72 +56,47 @@
  },
  "rfea-2026-12-06-xlvii-memorial-belarmino-alonso-de-campo-traves": {
   "since": "2026-12-06",
-  "tries": 13,
-  "last": "2026-12-13"
+  "tries": 14,
+  "last": "2026-12-14"
  },
  "rfea-2026-12-08-liv-cross-nacional-ayuntamiento-de-cantimpalos": {
   "since": "2026-12-08",
-  "tries": 9,
-  "last": "2026-12-13"
+  "tries": 10,
+  "last": "2026-12-14"
  },
  "rfea-2026-12-12-24-hores-dultrafons-en-pista-de-barcelona-1": {
   "since": "2026-12-12",
-  "tries": 4,
-  "last": "2026-12-13"
- },
- "rfea-2026-12-13-2a-maraton-internacional-elche-alicante-42k": {
-  "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
+  "tries": 5,
+  "last": "2026-12-14"
  },
  "rfea-2026-12-13-40-media-maraton-de-cordoba": {
   "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
+  "tries": 4,
+  "last": "2026-12-14"
  },
  "rfea-2026-12-13-campeonato-de-espana-de-marcha-de-invierno-de-promocion-y-10": {
   "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
+  "tries": 4,
+  "last": "2026-12-14"
  },
  "rfea-2026-12-13-campeonato-de-europa-de-campo-traves-1": {
   "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
- },
- "avaibook-iii-yuri-trail-por-las-sendas-de-isabel": {
-  "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
+  "tries": 4,
+  "last": "2026-12-14"
  },
  "rfea-2026-12-13-medio-maraton-de-sevilla-2": {
   "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
- },
- "avaibook-mushing-zamora-1": {
-  "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
+  "tries": 4,
+  "last": "2026-12-14"
  },
  "rfea-2026-12-13-viii-cross-nacional-aniversario-alcala-patrimonio-mundial": {
   "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
+  "tries": 4,
+  "last": "2026-12-14"
  },
  "rfea-2026-12-13-x-gran-premio-de-marcha-ciudad-de-castro-urdiales": {
   "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
- },
- "avaibook-xliv-carrera-pedestre-popular-del-pavo-laguna-de-duero": {
-  "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
- },
- "avaibook-xv-marcha-bajocero-bike": {
-  "since": "2026-12-13",
-  "tries": 3,
-  "last": "2026-12-13"
+  "tries": 4,
+  "last": "2026-12-14"
  }
 }
