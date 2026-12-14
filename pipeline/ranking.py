@@ -111,6 +111,10 @@ HIST_EVENTS = {
 # nombres que la RFEA escribe incompletos en su lista histórica
 HIST_NAMES = {"Luis Miguel Martín": "Luis Miguel Martín Berlanas"}
 
+# lugares que la RFEA tiene mal en su lista histórica: (atleta, marca, fecha) -> lugar correcto
+# Mariano García, 1:45.12 en pista cubierta (6/02/2022): fue en New Jersey, no en Nueva York (nos lo confirmó él)
+HIST_CITIES = {("Mariano García", "1:45.12", "06/02/2022"): "New Jersey (USA)"}
+
 
 def fetch_hist(http, sex, event, style, mixed):
     url = "%s/ajax/ranking/historico/get-event-ranking/no/0/%d/%d/%d/%d/0?_wrapper_format=drupal_ajax" % (
@@ -134,6 +138,7 @@ def fetch_hist(http, sex, event, style, mixed):
         city = c.get("CIUDAD", "")
         if not mixed:
             city = re.sub(r"\s*\(i\)\s*$", "", city)   # en pruebas solo de aire libre, el "(i)" es un error de la RFEA
+        city = HIST_CITIES.get((c["ATLETA"], mark, c.get("FECHA", "")), city)
         rows.append({"rank": c.get("RANK.", ""), "mark": mark,
                      "wind": c.get("VIENTO", "") if c.get("VIENTO", "-") != "-" else "",
                      "name": HIST_NAMES.get(c["ATLETA"], c["ATLETA"]), "born": born if born.isdigit() and born >= "1900" else "",
