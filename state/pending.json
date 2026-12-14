@@ -46,7 +46,7 @@
  },
  "rfea-2026-12-05-campeonato-de-espana-de-short-track-master-por-clubes": {
   "since": "2026-12-05",
-  "tries": 16,
+  "tries": 17,
   "last": "2026-12-14"
  },
  "avaibook-iv-trail-trijonero-paredes-de-nava": {
@@ -56,47 +56,42 @@
  },
  "rfea-2026-12-06-xlvii-memorial-belarmino-alonso-de-campo-traves": {
   "since": "2026-12-06",
-  "tries": 14,
+  "tries": 15,
   "last": "2026-12-14"
  },
  "rfea-2026-12-08-liv-cross-nacional-ayuntamiento-de-cantimpalos": {
   "since": "2026-12-08",
-  "tries": 10,
+  "tries": 11,
   "last": "2026-12-14"
  },
  "rfea-2026-12-12-24-hores-dultrafons-en-pista-de-barcelona-1": {
   "since": "2026-12-12",
-  "tries": 5,
+  "tries": 6,
   "last": "2026-12-14"
  },
  "rfea-2026-12-13-40-media-maraton-de-cordoba": {
   "since": "2026-12-13",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-14"
  },
  "rfea-2026-12-13-campeonato-de-espana-de-marcha-de-invierno-de-promocion-y-10": {
   "since": "2026-12-13",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-14"
  },
  "rfea-2026-12-13-campeonato-de-europa-de-campo-traves-1": {
   "since": "2026-12-13",
-  "tries": 4,
-  "last": "2026-12-14"
- },
- "rfea-2026-12-13-medio-maraton-de-sevilla-2": {
-  "since": "2026-12-13",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-14"
  },
  "rfea-2026-12-13-viii-cross-nacional-aniversario-alcala-patrimonio-mundial": {
   "since": "2026-12-13",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-14"
  },
  "rfea-2026-12-13-x-gran-premio-de-marcha-ciudad-de-castro-urdiales": {
   "since": "2026-12-13",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-14"
  }
 }
