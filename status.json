@@ -52,9 +52,9 @@
   },
   "rfealive": {
    "label": "RFEA Live · horarios",
-   "last_run": "2026-12-13T03:16:20+01:00",
+   "last_run": "2026-12-14T03:10:28+01:00",
    "ok": true,
-   "last_ok": "2026-12-13T03:17:45+01:00",
+   "last_ok": "2026-12-14T03:11:52+01:00",
    "fails_in_a_row": 0,
    "last_count": 94
   },
@@ -104,11 +104,11 @@
   },
   "previas": {
    "label": "Previas (listas de inscritos)",
-   "last_run": "2026-12-13T03:17:45+01:00",
+   "last_run": "2026-12-14T03:11:52+01:00",
    "ok": true,
-   "last_ok": "2026-12-13T03:43:43+01:00",
+   "last_ok": "2026-12-14T03:33:47+01:00",
    "fails_in_a_row": 0,
-   "last_count": 18
+   "last_count": 11
   },
   "ranking": {
    "label": "Ranking RFEA (aire libre y pista cubierta)",
@@ -148,14 +148,26 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-14T01:44:01+01:00",
+   "last_run": "2026-12-14T03:33:47+01:00",
    "ok": true,
-   "last_ok": "2026-12-14T01:44:02+01:00",
+   "last_ok": "2026-12-14T03:33:48+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   }
  },
  "log": [
+  {
+   "at": "2026-12-14T03:11:20+01:00",
+   "level": "warning",
+   "source": "wa_calendar",
+   "msg": "Programa de XLVI Cross Internacional de Venta de Baños no disponible: HTTP 500 en https://worldathletics.org/competition/calendar-"
+  },
+  {
+   "at": "2026-12-14T03:11:11+01:00",
+   "level": "warning",
+   "source": "wa_calendar",
+   "msg": "Programa de V Trofeu Nadal no disponible: HTTP 500 en https://worldathletics.org/competition/calendar-"
+  },
   {
    "at": "2026-12-14T01:43:35+01:00",
    "level": "warning",
@@ -630,19 +642,7 @@
    "level": "warning",
    "source": "rfea_detail",
    "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-marcha-de-invierno-de-promocion-y-10-km-master-0: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-marcha-de-invierno-de-promocion-y-10-km-master-0"
-  },
-  {
-   "at": "2026-12-11T22:00:38+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/40-media-maraton-de-cordoba: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/40-media-maraton-de-cordoba"
-  },
-  {
-   "at": "2026-12-11T22:00:29+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/2a-maraton-internacional-elche-alicante-42k: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/2a-maraton-internacional-elche-alicante-42k"
   }
  ],
- "updated": "2026-12-14T01:44:02+01:00"
+ "updated": "2026-12-14T03:33:48+01:00"
 }
