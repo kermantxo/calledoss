@@ -5375,5 +5375,213 @@
     "bib": 5
    }
   ]
+ },
+ "rfea-2026-12-20-xlvi-cross-internacional-de-venta-de-banos": {
+  "_fuente": "Noticia de ADOC «Kiptoo y Chepkwemoi repiten como favoritos en Venta de Baños» (16/12/2026), pasada por Kerman el 16/12/2026. Solo los nombres de la noticia, en su orden; 'bib' es ese orden, no el dorsal. Tildes puestas como en la web (Mesfin, Óscar, Ángela, María, Azucena Díaz, Beatriz Ríos, Rubén). «Chepwemoi» en el texto: Dorcus Chepkwemoi, como en el titular y en los resultados oficiales de Aranda. Kiptoo y Chepkwemoi sin nacionalidad: la noticia no la da de cada uno. Chicas a las 12:30 y chicos a las 13:20, 9.300 m las dos.",
+  "fuente": [
+   "https://www.adocasociacion.es/Noticia/734/Kiptoo-y-Chepkwemoi-repiten-como-favoritos-en-Venta-de-Banos"
+  ],
+  "solo_anunciados": true,
+  "max_por_sexo": 30,
+  "atletas": [
+   {
+    "name": "Brian Kiptoo",
+    "sex": "M",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC como favorito: ganó en Venta de Baños el año pasado y fue segundo en Amurrio",
+    "bib": 1
+   },
+   {
+    "name": "Graham Blanks",
+    "sex": "M",
+    "nat": "USA",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC: 9.º en la final de 5.000 m de los Juegos de París 2024",
+    "bib": 2
+   },
+   {
+    "name": "Aarón Las Heras",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 3
+   },
+   {
+    "name": "David Bascuñana",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 4
+   },
+   {
+    "name": "Ramón Rodríguez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC: ganó el cross de Alcalá el domingo pasado",
+    "bib": 5
+   },
+   {
+    "name": "Mesfin Escamilla",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 6
+   },
+   {
+    "name": "Vicente Viciosa",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 7
+   },
+   {
+    "name": "Óscar Gaitán",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 8
+   },
+   {
+    "name": "Rubén Quijada",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 9
+   },
+   {
+    "name": "Rubén Leonardo",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 10
+   },
+   {
+    "name": "Abdurrahman Gediklioglu",
+    "sex": "M",
+    "nat": "TUR",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 11
+   },
+   {
+    "name": "Luca Alfieri",
+    "sex": "M",
+    "nat": "ITA",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "Anunciado por ADOC",
+    "bib": 12
+   },
+   {
+    "name": "Dorcus Chepkwemoi",
+    "sex": "F",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC como favorita: ganó en Venta de Baños el año pasado y en Aranda de Duero esta temporada",
+    "bib": 1
+   },
+   {
+    "name": "Ángela Viciosa",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 2
+   },
+   {
+    "name": "Marta Serrano",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 3
+   },
+   {
+    "name": "Carla Arce",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC: ganó en Cantimpalos el día 8",
+    "bib": 4
+   },
+   {
+    "name": "Cristina Ruiz",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 5
+   },
+   {
+    "name": "María Viciosa",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 6
+   },
+   {
+    "name": "Laura Priego",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 7
+   },
+   {
+    "name": "Azucena Díaz",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 8
+   },
+   {
+    "name": "Veerle Baker",
+    "sex": "F",
+    "nat": "NED",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 9
+   },
+   {
+    "name": "Ana Marinho",
+    "sex": "F",
+    "nat": "POR",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 10
+   },
+   {
+    "name": "Beatriz Ríos",
+    "sex": "F",
+    "nat": "POR",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 11
+   },
+   {
+    "name": "Angharad Davies",
+    "sex": "F",
+    "nat": "GBR",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 12
+   },
+   {
+    "name": "Clara Baiocchi",
+    "sex": "F",
+    "nat": "ARG",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "Anunciada por ADOC",
+    "bib": 13
+   }
+  ]
  }
 }
