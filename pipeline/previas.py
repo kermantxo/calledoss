@@ -25,7 +25,7 @@ from bs4 import BeautifulSoup
 from . import athletes as A
 from .common import load_json, norm, save_json, today, iso_now, clean
 from .highlights import FIELD, _mark_value
-from .names import clean_name, sex_from_first_name
+from .names import FEMALE, MALE, PARTICLES, _strip, clean_name, sex_from_first_name
 from .parsers import pdf_columns, pdf_results
 from .sources import rfealive, timers
 
@@ -149,7 +149,7 @@ def from_321go(http, race_slug):
     return out
 
 
-RFEA_LIC = re.compile(r"^[A-Z]{1,3}-?\d{2,7}(?:-[A-Za-z](?:-[A-Za-z]){2,3})?$")
+RFEA_LIC = re.compile(r"^[A-Z]{1,3}-?\d{2,7}[A-Z]?(?:-[A-Za-z](?:-[A-Za-z]){2,3})?$")  # «AR4508P»: alguna acaba en letra
 
 
 def rfea_inscritos_pdf_url(http, info_url):
@@ -211,7 +211,7 @@ def from_rfea_inscritos_pdf(http, url):
                     continue
                 lic = next((w for w in lw if cols["lic"] <= w["x0"] < cols["name"] and RFEA_LIC.match(w["text"])), None)
                 if lic:
-                    anchors.append({"top": lic["top"], "lic": lic, "event": event, "sex": sex, "words": []})
+                    anchors.append({"top": lic["top"], "lic": lic, "event": event, "sex": sex, "words": [], "cols": cols})
             if not cols:
                 continue
             # cada palabra de nombre o club va con la fila (licencia) más cercana en vertical
@@ -224,6 +224,7 @@ def from_rfea_inscritos_pdf(http, url):
             for a in anchors:
                 if a["event"].lower().startswith("4x"):
                     continue
+                cols = a["cols"]  # cada tabla tiene sus anchos de columna, aunque compartan página
                 aw = sorted(a["words"], key=lambda w: (round(w["top"]), w["x0"]))
                 name = " ".join(w["text"] for w in aw if cols["name"] <= w["x0"] < cols["nat"] and w is not a["lic"]
                                 and not RFEA_LIC.match(w["text"]))
@@ -236,6 +237,12 @@ def from_rfea_inscritos_pdf(http, url):
                 above = [w["text"] for w in aw if cols["name"] <= w["x0"] < cols["nat"] and w["top"] < a["top"] - 3]
                 below = [w["text"] for w in aw if cols["name"] <= w["x0"] < cols["nat"] and w["top"] > a["top"] + 3]
                 if above and below:
+                    # el salto de línea puede caer dentro del nombre de pila («ORTIZ VALLECILLO JUAN» / «ANTONIO»)
+                    # o dentro de un apellido («ABECIA RUIZ DE» / «SABANDO MARKEL»)
+                    if len(above) >= 3 and not any(_strip(w) in PARTICLES | {"san", "santa"} for w in above):
+                        above, below = above[:2], above[2:] + below
+                    elif (len(above) == 1 or _strip(above[-1]) in PARTICLES) and len(below) >= 2 and _strip(below[0]) not in MALE | FEMALE and _strip(below[1]) in MALE | FEMALE:
+                        above, below = above + below[:1], below[1:]
                     name = " ".join(below + above)
                 elif len(name.split()) >= 2:  # en una línea: dos apellidos (uno si solo hay dos palabras) y el nombre
                     t = name.split()

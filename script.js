@@ -3875,8 +3875,10 @@ function showCompetitionDetail(calId){
     body = '';
   }
 
-  const euroBrowser = (calId === 'europeo-birmingham')
-    ? `<div class="data-note">📋 <b>${t('Lista de salida completa (todos los países)')}</b> — ${t('disponible dentro de esta misma web.')}<br><button class="comp-pill active" style="margin-top:8px;" onclick="handleNavClick('inscritos')">${t('Ir a la página Inscritos →')}</button></div>`
+  const euroBrowser = (calId === SUB20_ST_CAL_ID)
+    ? `<div class="data-note">📋 <b>${t('Lista completa de inscritos')}</b> — ${t('prueba por prueba y por clubes, dentro de esta misma web.')}<br><button class="comp-pill active" style="margin-top:8px;" onclick="handleNavClick('inscritos')">${t('Ir a la página Inscritos →')}</button></div>`
+    : (calId === 'europeo-birmingham')
+    ? `<div class="data-note">📋 <b>${t('Lista de salida completa (todos los países)')}</b> — ${t('disponible dentro de esta misma web.')}<br><button class="comp-pill active" style="margin-top:8px;" onclick="initInscritosTab('euro');goToView('inscritos')">${t('Ir a la página Inscritos →')}</button></div>`
     : '';
 
   document.getElementById('detailContent').innerHTML = `
@@ -3910,14 +3912,6 @@ function showCompetitionDetail(calId){
 let euroCategory = 'Hombres';
 let euroEvent = null;
 let euroSpainOnly = false;
-
-function initInscritosTab(){
-  euroCategory = 'Hombres';
-  euroEvent = null;
-  euroSpainOnly = false;
-  document.getElementById('inscritosContent').innerHTML = renderEuroBrowserShell();
-  selectEuroCategory('Hombres');
-}
 
 function renderEuroBrowserShell(){
   return `
@@ -4021,6 +4015,317 @@ function renderEuroTable(){
       </table>
     </div>
   `;
+}
+
+/* ============================================================
+   INSCRITOS — Campeonato de España de Short Track sub-20 por Clubes
+   (Trofeo Antonio Ferrer, Zaragoza, 19/12/2026). Lista oficial de la RFEA
+   («Listado de inscritos», generada el 16/12/2026): 168 atletas, 8 clubes por sexo.
+   Cada fila: [atleta, club, marca de inscripción, MMP, MMT, año de nacimiento].
+   ============================================================ */
+const SUB20_ST_STARTLISTS = {
+  M: {
+    "60 m": [
+      ["Ander Garaiar Pikabea", "FC Barcelona", "6.73", "6.73", "6.73", "2007"],
+      ["Izan Garcia Espadero", "Trops-Cueva de Nerja", "6.79", "6.79", "6.79", "2007"],
+      ["Leroy Chacon Puente", "CA Safor-Teika", "7.11", "7.11", "7.11", "2008"],
+      ["Eñaut Arburua Portu", "Super Amara BAT", "7.35", "7.34", "7.35", "2009"],
+      ["Ethan Vivancos Martínez", "Atletismo Albacete", "7.35", "7.35", "7.35", "2009"],
+      ["Aaron Ferreiro Buela", "A.D. Marathon", "7.06", "7.06", "7.06", "2010"],
+      ["Hernan Romero Gazzolo", "Alcampo Scorpio 71", "", "7.33", "", "2007"],
+    ],
+    "200 m": [
+      ["Diego Espeso Cantolla", "A.D. Marathon", "21.84", "21.84", "21.84", "2008"],
+      ["Juan Antonio Ortiz Vallecillo", "Trops-Cueva de Nerja", "21.96", "21.96", "21.96", "2008"],
+      ["Roc Martinez Puigvert", "FC Barcelona", "22.14", "22.14", "22.14", "2009"],
+      ["Markel Garrancho Garcia", "Super Amara BAT", "22.22", "22.42", "", "2008"],
+      ["Ricardo Carcelen Segado", "CA Safor-Teika", "23.63", "23.63", "23.63", "2007"],
+      ["Javier Gormedino Gracia", "Alcampo Scorpio 71", "24.13", "24.13", "24.13", "2009"],
+      ["Vadim Meketiuk Meketiuk", "Atletismo Albacete", "", "24.68", "", "2008"],
+    ],
+    "400 m": [
+      ["Pablo Rojo Castaño", "A.D. Marathon", "47.84", "46.82", "46.82", "2007"],
+      ["Seckou Sissoko", "Super Amara BAT", "48.36", "48.36", "48.36", "2007"],
+      ["Marti Pon Inglada", "FC Barcelona", "49.26", "48.33", "49.26", "2007"],
+      ["Adrian Ropero Burillo", "Atletismo Albacete", "49.60", "49.17", "49.17", "2009"],
+      ["Fabian Serrano Lozano", "Trops-Cueva de Nerja", "49.99", "49.99", "49.99", "2009"],
+      ["Donovan Ibañez Santos", "CA Safor-Teika", "", "50.67", "", "2007"],
+      ["Juan Martin Muñoz", "Alcampo Scorpio 71", "", "", "", "2009"],
+    ],
+    "800 m": [
+      ["Lander Payne Seyller", "FC Barcelona", "1:52.26", "1:52.26", "1:52.26", "2009"],
+      ["Alai Cabello Viña", "Super Amara BAT", "1:52.48", "1:52.48", "1:52.48", "2008"],
+      ["Miguel Collado Mateos", "Trops-Cueva de Nerja", "1:53.47", "1:53.47", "1:53.47", "2007"],
+      ["Alvaro Santiago Perez", "A.D. Marathon", "1:54.35", "1:50.47", "1:50.47", "2008"],
+      ["Miguel Arias Vivar", "Atletismo Albacete", "1:55.20", "1:55.30", "", "2007"],
+      ["Marcos Garcia Pascual", "CA Safor-Teika", "1:56.14", "1:56.14", "1:56.14", "2008"],
+      ["Pablo Ormad Grasa", "Alcampo Scorpio 71", "1:56.93", "1:56.93", "1:56.93", "2009"],
+    ],
+    "1.500 m": [
+      ["Karim Fartaz Berech", "FC Barcelona", "3:50.17", "3:50.17", "3:50.17", "2007"],
+      ["Alex Sangil Casado", "CA Safor-Teika", "3:51.04", "3:51.04", "3:51.04", "2009"],
+      ["Nicolas Rojo Ramirez", "Trops-Cueva de Nerja", "3:52.15", "3:52.15", "3:52.15", "2007"],
+      ["Bilal Dahaoui Karym", "Alcampo Scorpio 71", "3:57.84", "3:57.84", "3:57.84", "2009"],
+      ["Jose Varona San Pablo", "A.D. Marathon", "3:59.31", "3:59.31", "3:59.31", "2008"],
+      ["Julen Mendoza Gonzalez", "Super Amara BAT", "4:01.28", "4:01.28", "4:01.28", "2008"],
+      ["Mario Garcia Lopez", "Atletismo Albacete", "4:03.68", "3:57.77", "4:03.68", "2007"],
+    ],
+    "3.000 m": [
+      ["Samuel Ruiz Herrador", "Trops-Cueva de Nerja", "8:28.38", "8:28.38", "8:28.38", "2008"],
+      ["Gael Muñoz Basso", "FC Barcelona", "8:41.09", "8:41.09", "8:41.09", "2007"],
+      ["Daniel Llorente Rodriguez", "A.D. Marathon", "8:43.39", "8:43.39", "8:43.39", "2010"],
+      ["Lukas Cabezon Elortegui", "Super Amara BAT", "8:43.47", "8:48.51", "", "2008"],
+      ["Carles Badenes Colomina", "CA Safor-Teika", "8:59.81", "8:43.25", "8:59.81", "2008"],
+      ["Ivan Benedicto Sanjoaquin", "Alcampo Scorpio 71", "9:03.67", "9:03.67", "9:03.67", "2008"],
+      ["Alvaro Villalonga Martinez", "Atletismo Albacete", "", "9:25.96", "", "2007"],
+    ],
+    "60 m vallas (1,00)": [
+      ["Hugo Hernandez Gomez", "FC Barcelona", "8.27", "8.18", "8.27", "2007"],
+      ["Jon Gajate Diaz", "Super Amara BAT", "8.29", "8.29", "8.29", "2008"],
+      ["Martin Garcia Lopez", "Alcampo Scorpio 71", "8.41", "8.41", "8.41", "2008"],
+      ["Santiago Rodriguez Block", "Trops-Cueva de Nerja", "8.69", "8.69", "8.69", "2009"],
+      ["Nicolas Ceballos Muñagorri", "A.D. Marathon", "", "8.13", "", "2009"],
+      ["Carlos Fabra Giner", "CA Safor-Teika", "", "8.81", "", "2009"],
+      ["Guillermo García Garrido", "Atletismo Albacete", "", "", "", "2010"],
+    ],
+    "Altura": [
+      ["Leandro Andria Fernandez", "Trops-Cueva de Nerja", "2.11", "2.11", "2.11", "2007"],
+      ["Alejandro Muñoz Rodriguez", "FC Barcelona", "2.09", "2.09", "2.09", "2008"],
+      ["Ismael Mengual Garrigues", "Atletismo Albacete", "1.89", "1.98", "", "2008"],
+      ["Ivan Royo Ruiz", "A.D. Marathon", "1.88", "1.88", "1.88", "2009"],
+      ["Pau Sala Lozano", "Alcampo Scorpio 71", "1.85", "1.45", "", "2007"],
+      ["Ivan Albiol Giner", "CA Safor-Teika", "1.76", "1.78", "1.76", "2007"],
+      ["Markel Abecia Ruiz de Sabando", "Super Amara BAT", "1.70", "1.70", "1.70", "2008"],
+    ],
+    "Pértiga": [
+      ["Marco Rodriguez Sanz", "A.D. Marathon", "5.31", "5.35", "5.35", "2007"],
+      ["Imanol Ibarbia Estanga", "Super Amara BAT", "4.35", "4.35", "4.35", "2008"],
+      ["Hugo Arbona Martinez", "CA Safor-Teika", "4.25", "4.45", "4.25", "2008"],
+      ["Alberto Martínez Ruíz", "Trops-Cueva de Nerja", "4.15", "4.15", "4.15", "2008"],
+      ["Javier Sigüenza Polo", "Atletismo Albacete", "3.90", "3.90", "3.90", "2009"],
+      ["Aritz Fernandez Terron", "FC Barcelona", "3.70", "4.60", "3.70", "2007"],
+      ["Jorge Izquierdo Sáez", "Alcampo Scorpio 71", "3.60", "3.60", "3.60", "2010"],
+    ],
+    "Longitud": [
+      ["Victor Jimenez Garcia", "FC Barcelona", "7.16", "7.16", "7.16", "2008"],
+      ["Andres Garcia Garrido", "Atletismo Albacete", "6.99", "7.05", "6.99", "2008"],
+      ["Gorka Belda Parra", "CA Safor-Teika", "6.87", "6.87", "6.87", "2010"],
+      ["Mateo Gonzalez Silva", "A.D. Marathon", "6.74", "6.74", "6.74", "2007"],
+      ["Mario Fijo Martin", "Trops-Cueva de Nerja", "6.61", "6.61", "6.61", "2008"],
+      ["Cristian Royo Abdallah", "Alcampo Scorpio 71", "6.49", "6.49", "6.49", "2009"],
+      ["Iker Anaut Jimenez", "Super Amara BAT", "6.37", "6.37", "6.37", "2009"],
+    ],
+    "Triple": [
+      ["Sergio Lopez Molina", "Trops-Cueva de Nerja", "14.60", "14.60", "14.60", "2009"],
+      ["Joan Boubacar Guzman Gonzalez", "FC Barcelona", "14.43", "14.43", "14.43", "2009"],
+      ["Oscar Garcia Revenga", "A.D. Marathon", "13.96", "14.18", "13.96", "2010"],
+      ["Carlos Fernandez Sanchez", "CA Safor-Teika", "13.74", "14.24", "13.74", "2008"],
+      ["Francisco Fraile Tirado", "Atletismo Albacete", "13.49", "", "", "2009"],
+      ["Oinatz Almagro Zaldua", "Super Amara BAT", "13.30", "13.48", "13.30", "2007"],
+      ["Jorge Dueso Lorenzo", "Alcampo Scorpio 71", "12.64", "12.64", "12.64", "2010"],
+    ],
+    "Peso (6 kg)": [
+      ["Cristhian Baños de Arriba", "A.D. Marathon", "15.21", "15.21", "15.21", "2008"],
+      ["Ruben Cruz Ruiz", "FC Barcelona", "14.90", "", "", "2010"],
+      ["Adrian Garcia Cruz", "Atletismo Albacete", "13.66", "", "", "2009"],
+      ["Cristobal Diaz Bejar", "Trops-Cueva de Nerja", "13.49", "13.49", "13.49", "2009"],
+      ["Lorien Beltran Morte", "Alcampo Scorpio 71", "12.23", "12.23", "12.23", "2007"],
+      ["Juanjo Gomez Garrucho", "CA Safor-Teika", "", "", "", "2010"],
+      ["Alain Olaizola Agirre", "Super Amara BAT", "", "", "", "2010"],
+    ],
+  },
+  F: {
+    "60 m": [
+      ["Claudia Gutierrez Isidro", "A.D. Sprint", "7.58", "7.58", "7.58", "2010"],
+      ["Lucia Vaca Valiente", "Trops-Cueva de Nerja", "7.61", "7.61", "7.61", "2010"],
+      ["Divine Chidimma Elekwa Nwosu", "Diputación Valencia C.A.", "7.63", "7.63", "7.63", "2008"],
+      ["Daniela Moreno Porcel", "FC Barcelona", "7.71", "7.65", "7.71", "2008"],
+      ["Manuela Cardiel Crespo", "Alcampo Scorpio 71", "7.79", "7.79", "7.79", "2008"],
+      ["Irene Puig Cano", "A.D. Marathon", "7.88", "7.78", "7.88", "2009"],
+      ["Arancha Vazquez Quiroga", "Sanysec - Club Ourense Atletismo", "7.93", "7.76", "7.93", "2008"],
+    ],
+    "200 m": [
+      ["Marina Delgado Montesinos", "Diputación Valencia C.A.", "24.43", "23.70", "23.70", "2007"],
+      ["Paula Vargas de los Reyes", "Trops-Cueva de Nerja", "24.83", "24.83", "24.83", "2007"],
+      ["Candela Gonzalez Rubio", "FC Barcelona", "25.07", "25.03", "25.07", "2008"],
+      ["Daniela Gonzalez Ros", "A.D. Sprint", "25.50", "25.50", "25.50", "2010"],
+      ["Paula de Bustos Pesquero", "A.D. Marathon", "26.80", "26.60", "26.80", "2009"],
+      ["Ariadne Garcia Cartiel", "Alcampo Scorpio 71", "26.80", "25.88", "25.88", "2010"],
+      ["Paula García Domínguez", "Sanysec - Club Ourense Atletismo", "27.32", "27.32", "27.32", "2010"],
+    ],
+    "400 m": [
+      ["Rocio Navarro Guirado", "Trops-Cueva de Nerja", "54.94", "54.94", "54.94", "2007"],
+      ["Irene Garrido Rubio", "FC Barcelona", "56.62", "56.62", "56.62", "2008"],
+      ["Maria Rodriguez Lopez", "A.D. Sprint", "56.94", "56.94", "56.94", "2010"],
+      ["Lucia Gil Sevilla", "Diputación Valencia C.A.", "58.48", "57.92", "58.10", "2008"],
+      ["Carla Frago Chia", "Alcampo Scorpio 71", "1:01.45", "1:01.45", "1:01.45", "2009"],
+      ["Lucia Quintans Gonzalez", "Sanysec - Club Ourense Atletismo", "1:02.22", "1:02.22", "1:02.22", "2009"],
+      ["Clara Rodenas Fernandez", "A.D. Marathon", "57.84", "59.53", "", "2007"],
+    ],
+    "800 m": [
+      ["Alejandra Diaz Gallego", "A.D. Marathon", "2:12.39", "2:12.39", "2:12.39", "2008"],
+      ["Clara Navarro Reyes", "Trops-Cueva de Nerja", "2:13.14", "2:13.14", "2:13.14", "2008"],
+      ["Maia Pares Mateo", "FC Barcelona", "2:13.45", "2:13.45", "2:13.45", "2010"],
+      ["Vera Martinez Gracia", "Alcampo Scorpio 71", "2:15.87", "2:15.41", "2:15.87", "2008"],
+      ["Helena Gutierrez Espinola", "Diputación Valencia C.A.", "2:16.14", "2:15.30", "2:15.30", "2010"],
+      ["Carmen Rodriguez Lopez", "A.D. Sprint", "2:19.22", "2:19.22", "2:19.22", "2010"],
+      ["Aloia Sabucedo Curras", "Sanysec - Club Ourense Atletismo", "2:33.44", "2:33.44", "2:33.44", "2009"],
+    ],
+    "1.500 m": [
+      ["Daniela Sierra Galvez", "Trops-Cueva de Nerja", "4:29.79", "4:33.98", "4:33.98", "2008"],
+      ["Marina Altur Fernandez", "Diputación Valencia C.A.", "4:29.82", "4:19.25", "4:19.25", "2008"],
+      ["Rocio Garcia Ventura", "A.D. Sprint", "4:36.28", "4:34.70", "4:36.28", "2008"],
+      ["Lucia Sancho Martinez", "Alcampo Scorpio 71", "4:47.46", "4:47.46", "4:47.46", "2007"],
+      ["Ainara Llorente Rodriguez", "A.D. Marathon", "4:47.87", "4:46.00", "4:47.87", "2008"],
+      ["Susana Padron Morales", "Sanysec - Club Ourense Atletismo", "4:51.21", "4:51.21", "4:51.21", "2008"],
+      ["Isabel Vilar Anton", "FC Barcelona", "4:56.52", "4:56.52", "4:56.52", "2008"],
+    ],
+    "3.000 m": [
+      ["Patricia Delgado Gonzalez", "A.D. Sprint", "9:45.48", "9:45.48", "9:45.48", "2008"],
+      ["Amanda Roman Vazquez", "Trops-Cueva de Nerja", "9:57.96", "9:52.86", "9:57.96", "2008"],
+      ["Blanca Lopez-Franco Hortells", "Alcampo Scorpio 71", "10:16.03", "10:16.03", "10:16.03", "2009"],
+      ["Jimena Jimenez Valsalobre", "A.D. Marathon", "10:25.24", "10:24.78", "10:25.24", "2010"],
+      ["Natalia Benito Biela", "FC Barcelona", "", "9:54.72", "", "2007"],
+      ["Elena Torres Volkava", "Diputación Valencia C.A.", "", "9:50.29", "", "2009"],
+      ["Irma Veiguela Tizon", "Sanysec - Club Ourense Atletismo", "", "", "", "2009"],
+    ],
+    "60 m vallas (0,84)": [
+      ["Emma Jimenez Garcia", "Diputación Valencia C.A.", "8.51", "8.51", "8.51", "2007"],
+      ["Jana Queralt Morales", "FC Barcelona", "8.66", "8.66", "8.66", "2009"],
+      ["Raquel Lobo Serrano", "Trops-Cueva de Nerja", "8.80", "8.80", "8.80", "2009"],
+      ["Darlenis Maria Garcia Cespedes", "A.D. Sprint", "8.98", "8.98", "8.98", "2009"],
+      ["Nora Martinez Rodriguez", "A.D. Marathon", "9.17", "", "", "2009"],
+      ["Andrea Biescas Gago", "Alcampo Scorpio 71", "9.34", "9.34", "9.34", "2010"],
+      ["Rocio Marin Perez", "Sanysec - Club Ourense Atletismo", "9.36", "9.36", "9.36", "2008"],
+    ],
+    "Altura": [
+      ["Aitana Alonso Simon", "Diputación Valencia C.A.", "1.82", "1.90", "1.90", "2008"],
+      ["Iria Solera Movilla", "Sanysec - Club Ourense Atletismo", "1.75", "1.75", "1.75", "2008"],
+      ["Noa Madrid Martin", "Alcampo Scorpio 71", "1.70", "1.72", "1.72", "2010"],
+      ["Maria Paez Serrano", "Trops-Cueva de Nerja", "1.69", "1.71", "1.69", "2007"],
+      ["Nur Murcia Conde", "A.D. Marathon", "1.67", "1.68", "1.67", "2007"],
+      ["Nerea Granizo Zurita", "A.D. Sprint", "1.60", "1.60", "1.60", "2010"],
+      ["Martina Gratacos Canals", "FC Barcelona", "", "", "", "2009"],
+    ],
+    "Pértiga": [
+      ["Ana Parajua Delgado", "A.D. Marathon", "3.91", "3.91", "3.91", "2007"],
+      ["Noa Martinez Merino", "FC Barcelona", "3.56", "3.86", "3.56", "2007"],
+      ["Julia Requena Cinos", "Diputación Valencia C.A.", "3.45", "3.45", "3.45", "2010"],
+      ["Rebeca Fernandez Guntiñas", "Sanysec - Club Ourense Atletismo", "3.32", "3.32", "3.32", "2009"],
+      ["Paula Arroyo Pueyo", "A.D. Sprint", "3.20", "3.20", "3.20", "2009"],
+      ["Ana Sofia Cruz Cruse", "Trops-Cueva de Nerja", "2.80", "2.80", "2.80", "2009"],
+      ["Carla Agreda Jimenez", "Alcampo Scorpio 71", "2.77", "2.45", "2.44", "2010"],
+    ],
+    "Longitud": [
+      ["Luna Arnas Ferreira", "Diputación Valencia C.A.", "6.27", "6.39", "6.27", "2008"],
+      ["Carla Garcia Ramirez", "A.D. Marathon", "5.88", "5.88", "5.88", "2007"],
+      ["Carlota Nsue Pablos", "Alcampo Scorpio 71", "5.63", "5.92", "5.78", "2008"],
+      ["Clàudia Falgueras Lopez", "FC Barcelona", "5.43", "5.43", "5.43", "2008"],
+      ["Antia Calvo Grela", "Sanysec - Club Ourense Atletismo", "5.24", "5.24", "5.24", "2008"],
+      ["Ana Ortega Fernandez", "Trops-Cueva de Nerja", "5.12", "5.63", "5.12", "2007"],
+      ["Julia Rodriguez Lopez", "A.D. Sprint", "", "4.69", "", "2009"],
+    ],
+    "Triple": [
+      ["Daniela Tena Sanz", "Diputación Valencia C.A.", "12.52", "12.52", "12.52", "2009"],
+      ["Karolina Dadjapsen Ninte Mendes", "A.D. Marathon", "12.46", "12.46", "12.37", "2007"],
+      ["Carla Bueno Ortega", "Alcampo Scorpio 71", "12.40", "12.67", "12.40", "2007"],
+      ["Ana Moyano Sanchez", "A.D. Sprint", "11.90", "11.90", "11.90", "2010"],
+      ["Aicha Khoumi Hmidouch", "FC Barcelona", "11.74", "11.88", "11.74", "2007"],
+      ["Amanda Camila Beltran Herrera", "Trops-Cueva de Nerja", "10.85", "10.85", "10.85", "2008"],
+      ["Lara Vazquez Gonzalez", "Sanysec - Club Ourense Atletismo", "10.54", "10.87", "10.54", "2008"],
+    ],
+    "Peso (4 kg)": [
+      ["Nerea Lopez Lassalle", "FC Barcelona", "13.88", "13.88", "13.88", "2007"],
+      ["Aitana Capeans Rey", "Sanysec - Club Ourense Atletismo", "13.13", "13.13", "13.13", "2009"],
+      ["Maria Isabel Morales Blanquer", "Trops-Cueva de Nerja", "11.80", "12.26", "11.72", "2008"],
+      ["Maria Roates", "Diputación Valencia C.A.", "11.30", "11.71", "11.71", "2009"],
+      ["Naia Rubi Rodriguez", "A.D. Sprint", "10.47", "10.47", "10.47", "2009"],
+      ["Alba Seron Pastor", "Alcampo Scorpio 71", "9.71", "10.73", "9.71", "2007"],
+      ["Nerea Quijada Gilarranz", "A.D. Marathon", "", "", "", "2010"],
+    ],
+  },
+};
+const SUB20_ST_CAL_ID = 'rfea-2026-12-19-campeonato-de-espana-de-short-track-sub-20-por-clubes-trofeo';
+const SUB20_ST_PDF = 'https://atletismorfea.es/calendario/competicion/pdf/69634';
+let insComp = 'sub20st';
+let sub20Sex = 'M';
+let sub20Event = null;
+
+function initInscritosTab(comp){
+  insComp = comp || 'sub20st';
+  const pills = `<div class="euro-cat-bar">
+      <button class="comp-pill ${insComp==='sub20st'?'active':''}" onclick="initInscritosTab('sub20st')">${t('Cto. España Short Track sub-20 por Clubes · 19 dic.')}</button>
+      <button class="comp-pill ${insComp==='euro'?'active':''}" onclick="initInscritosTab('euro')">${t('Europeo de Birmingham · agosto')}</button>
+    </div>`;
+  if(insComp === 'euro'){
+    euroCategory = 'Hombres';
+    euroEvent = null;
+    euroSpainOnly = false;
+    document.getElementById('inscritosContent').innerHTML = pills + renderEuroBrowserShell();
+    selectEuroCategory('Hombres');
+    return;
+  }
+  const n = ['M','F'].reduce((a,s)=>a+Object.values(SUB20_ST_STARTLISTS[s]).reduce((b,v)=>b+v.length,0),0);
+  document.getElementById('inscritosContent').innerHTML = pills + `
+    <div class="euro-browser">
+      <div class="euro-browser-head">
+        <h3>📋 ${t('Campeonato de España de Short Track sub-20 por Clubes')}</h3>
+        <span class="data-note" style="margin:0;">${t('Trofeo Antonio Ferrer · Zaragoza, sábado 19 de diciembre · {n} atletas · fuente:', {n})} <a href="${SUB20_ST_PDF}" target="_blank" rel="noopener">${t('lista oficial de la RFEA (16/12/2026)')}</a></span>
+      </div>
+      <div class="euro-cat-bar" id="sub20SexBar"></div>
+      <div class="euro-event-grid" id="sub20EventGrid"></div>
+      <div id="sub20TableWrap"></div>
+    </div>`;
+  selectSub20Sex('M');
+}
+
+function selectSub20Sex(sex){
+  sub20Sex = sex;
+  sub20Event = null;
+  document.getElementById('sub20SexBar').innerHTML = [['M','Hombres'],['F','Mujeres'],['clubes','Por clubes']].map(([k,l])=>
+    `<button class="euro-cat-btn ${k===sub20Sex?'active':''}" onclick="selectSub20Sex('${k}')">${t(l)}</button>`).join('');
+  if(sex === 'clubes'){
+    document.getElementById('sub20EventGrid').innerHTML = '';
+    renderSub20Clubs();
+    return;
+  }
+  const evs = Object.keys(SUB20_ST_STARTLISTS[sex]);
+  document.getElementById('sub20EventGrid').innerHTML = evs.map(e=>
+    `<button class="euro-event-btn" onclick="selectSub20Event('${e.replace(/'/g,"\\'")}')">${esc(td(e))}</button>`).join('');
+  selectSub20Event(evs[0]);
+}
+
+function selectSub20Event(ev){
+  sub20Event = ev;
+  document.querySelectorAll('#sub20EventGrid .euro-event-btn').forEach(b=>b.classList.toggle('active', b.textContent === td(ev)));
+  const rows = SUB20_ST_STARTLISTS[sub20Sex][ev];
+  document.getElementById('sub20TableWrap').innerHTML = `
+    <div class="euro-table-toolbar"><h4>${esc(td(ev))} — ${t(sub20Sex==='M'?'Hombres':'Mujeres')}</h4></div>
+    <div class="data-note" style="margin-bottom:10px;">${t('{n} inscritos, uno por club, en el orden de la lista de la RFEA. Marca: la de inscripción. MMP y MMT: mejor marca personal y de la temporada, tal como las da la RFEA.', {n: rows.length})}</div>
+    <div class="euro-table-scroll">
+      <table class="euro-table">
+        <thead><tr><th>${t('Atleta')}</th><th>${t('Club')}</th><th>${t('Año')}</th><th>${t('Marca')}</th><th>MMP</th><th>MMT</th></tr></thead>
+        <tbody>
+          ${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="mono">${r[5]||'—'}</td><td class="mono">${r[2]||'—'}</td><td class="mono">${r[3]||'—'}</td><td class="mono">${r[4]||'—'}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderSub20Clubs(){
+  const html = ['M','F'].map(sex=>{
+    const clubs = {};
+    Object.entries(SUB20_ST_STARTLISTS[sex]).forEach(([ev, rows])=>rows.forEach(r=>(clubs[r[1]] = clubs[r[1]] || []).push([ev, r])));
+    return `<h4 style="margin:18px 0 8px;">${t(sex==='M'?'Hombres':'Mujeres')} · ${t('{n} clubes', {n: Object.keys(clubs).length})}</h4>` +
+      Object.keys(clubs).sort((a,b)=>a.localeCompare(b,'es')).map(c=>`
+        <div class="euro-table-scroll" style="margin-bottom:14px;">
+          <table class="euro-table">
+            <thead><tr><th colspan="3">${esc(c)}</th></tr></thead>
+            <tbody>${clubs[c].map(([ev,r])=>`<tr><td>${esc(td(ev))}</td><td>${esc(r[0])}</td><td class="mono">${r[2]||r[3]||'—'}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>`).join('');
+  }).join('');
+  document.getElementById('sub20TableWrap').innerHTML = `<div class="data-note" style="margin:6px 0 4px;">${t('Cada club lleva un atleta por prueba (los relevos 4x400 m no salen aquí).')}</div>` + html;
 }
 
 function backToCalendar(){
