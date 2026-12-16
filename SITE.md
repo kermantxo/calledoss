@@ -54,6 +54,7 @@
 
 ## Recent Changes
 - 09/12/2026: Nombres: «la/las/los» sin «de» delante se escriben con mayúscula (Aarón Las Heras, no «Aarón las Heras»).
+- 16/12/2026: Previa del Cross de Venta de Baños (20/12) en Próximas: los 25 nombres de la noticia de ADOC «Kiptoo y Chepkwemoi repiten como favoritos» (12 hombres y 13 mujeres, en su orden). Solo esos nombres, sin la lista de inscritos.
 - 16/12/2026: Previa del Campeonato de España de Short Track sub-20 por Clubes (Trofeo Antonio Ferrer, Zaragoza, 19/12) en Próximas: los 168 inscritos de la lista oficial de la RFEA y 72 atletas a destacar. Se generó desde el PDF descargado porque la RFEA ha empezado a bloquear al programa automático. El lector de listas de la RFEA ahora entiende licencias que acaban en letra, tablas que comparten página y nombres partidos en dos líneas.
 - 14/12/2026: Ranking histórico: el 1:45.12 de Mariano García en pista cubierta (6/02/2022) fue en New Jersey, no en Nueva York (lo confirmó él).
 - 12/12/2026: Previa del Medio Maratón de Sevilla (13/12, 9:00): los españoles del listado de élite de Atletismo24h (Juan Antonio Pérez, Pablo Sánchez, Fernando Carro…; Marta Galimany, Ikram Rharsalla, María Ureña…), marcados como anunciados en prensa.
