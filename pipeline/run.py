@@ -141,6 +141,10 @@ def paginas():
 def live_tick():
     h, health = Http(min_delay=0.3), Health()
     n = live.tick(h, health)
+    if wa_mundo.hoy_toca():  # En directo: españoles de hoy en competiciones de World Athletics
+        health.run("espanoles_hoy", "World Athletics · españoles que compiten hoy", wa_mundo.espanoles_hoy, h, health,
+                   expect_min=0)
+        n = n or 1
     if n:
         health.save()
     print("directo: %d citas consultadas" % n)

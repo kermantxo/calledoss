@@ -148,12 +148,21 @@ def resultados(http, health=None, budget=150):
 
 # ------------------------------------------------------------------ españoles que compiten hoy
 
+def hoy_toca(minutos=15):
+    """¿Toca rehacer espanoles_hoy.json? (desde el directo: como mucho cada 15 minutos)."""
+    d = load_json(HOY_FILE, {}) or {}
+    if d.get("date") != today().isoformat() or not d.get("generated"):
+        return True
+    gen = dt.datetime.fromisoformat(d["generated"])
+    return dt.datetime.now(gen.tzinfo) - gen >= dt.timedelta(minutes=minutos)
+
+
 def espanoles_hoy(http, health=None, hoy=None, docs=None, guardar=True):
     """hoy/docs/guardar solo para pruebas (p. ej. repetir un día ya pasado de un campeonato)."""
     t = today()
     hoy = hoy or t.isoformat()
     if docs is None:
-        docs = W.competitions(http, "custom", hoy, (t + dt.timedelta(days=400)).isoformat())
+        docs = W.competitions(http, "custom", hoy, hoy)  # las que se disputan hoy (y las empezadas estos días)
     docs = [x for x in docs
             if _fuera(x) and (x.get("ISOStartDate") or "") <= hoy <= (x.get("ISOEndDate") or x.get("ISOStartDate") or "")
             and not CANCELADA.search(x.get("Name") or "")]

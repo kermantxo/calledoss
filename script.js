@@ -3883,8 +3883,48 @@ function renderEspHoy(){
   list.innerHTML = html;
 }
 function cargarEspHoy(){
-  if(hoyISO() < ESP_HOY_DESDE) return;
-  loadData('espanoles_hoy.json').then(d => { WA.hoy = d || {date:''}; renderEspHoy(); });
+  loadData('espanoles_hoy.json').then(d => { WA.hoy = d || {date:''}; renderEspHoy(); renderLiveEsp(); });
+}
+
+// En directo: españoles de hoy en competiciones de World Athletics (fuera de España), con prueba y competición.
+// Dos fuentes oficiales: lo que World Athletics publica del día y, en las de un solo día, la lista de inscritos.
+function espHoyCompeticiones(){
+  const hoy = hoyISO();
+  const out = [];
+  const d = WA.hoy && WA.hoy.date === hoy ? WA.hoy : null;
+  (d && d.competiciones || []).forEach(c => out.push({i:c.i, n:c.n, p:c.p, url:WA_URL(c.i), fuente:'dia',
+    atletas:c.atletas.map(a => ({n:a.n, pruebas:a.pruebas}))}));
+  CALENDAR.filter(ev => ev.date <= hoy && (ev.end_date || ev.date) >= hoy && (!ev.end_date || ev.end_date === ev.date) && esFuera(ev)).forEach(ev => {
+    const pv = PREVIAS.find(p => p.id === ev.id);
+    if(!pv || pv.status !== 'publicados' || !(pv.espanoles || []).length) return;
+    const waId = ((ev.live || []).find(l => l.kind === 'wa') || {}).id;
+    let c = out.find(x => waId && x.i === waId);
+    if(!c){
+      c = {i:waId, n:ev.name, p:ev.place, url: waId ? WA_URL(waId) : ((pv.sources||[])[0] || ''), fuente:'inscritos', atletas:[]};
+      out.push(c);
+    } else if(c.fuente === 'dia') c.fuente = 'ambos';
+    pv.espanoles.forEach(x => {
+      let a = c.atletas.find(y => y.n.toLowerCase() === x.n.toLowerCase());
+      if(!a){ a = {n:x.n, pruebas:[]}; c.atletas.push(a); }
+      if(!a.pruebas.some(p => p.ev === x.ev)) a.pruebas.push({ev:x.ev, r:''});
+    });
+  });
+  return out.filter(c => c.atletas.length);
+}
+function espCard(c){
+  return `<a class="esp-hoy-card" href="${esc(c.url)}" target="_blank" rel="noopener">
+    <span class="esp-hoy-comp">${esc(c.n)}</span>
+    <span class="esp-hoy-place">📍 ${esc(c.p || '')}</span>
+    ${c.atletas.map(a => `<span class="esp-hoy-ath"><b>${esc(a.n)}</b> ${espPruebas(a.pruebas)}</span>`).join('')}
+    <span class="esp-hoy-place">${c.fuente === 'dia' ? t('Según los datos oficiales del día de World Athletics') : c.fuente === 'ambos' ? t('Según la lista oficial de inscritos y los datos del día de World Athletics') : t('Según la lista oficial de inscritos')}</span>
+  </a>`;
+}
+function renderLiveEsp(){
+  const box = document.getElementById('liveEsp');
+  if(!box) return;
+  const comps = espHoyCompeticiones();
+  box.hidden = !comps.length;
+  if(comps.length) document.getElementById('liveEspList').innerHTML = `<div class="esp-hoy-grid">${comps.map(espCard).join('')}</div>`;
 }
 
 function renderCalendar(){
@@ -4308,6 +4348,7 @@ function livePodios(r){
 }
 
 function renderLive(){
+  renderLiveEsp();
   const grid = document.getElementById('liveGrid');
   const upd = document.getElementById('liveUpdated');
   // las competiciones de hoy: desde su hora de salida hasta las 00:00 (las terminadas siguen, con sus resultados)

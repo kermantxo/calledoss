@@ -8,6 +8,10 @@
 window.CALLEDOSS_EN = {
  "title_re": "^(?:[IVXLCDM]+|\\d+[ªº])\\s|«(?:CP|Ciudad|Villa|Memorial|Trofeo|Gran Premi[o]?|Urbana|Popular|Solidaria|San|Santa|Virgen|Cross|Trail|Legua|Subida)»|[\"“”']",
  "ui": {
+  "Según la lista oficial de inscritos y los datos del día de World Athletics": "From the official entry list and the World Athletics data for the day",
+  "Españoles hoy en World Athletics": "Spaniards today in World Athletics competitions",
+  "Según los datos oficiales del día de World Athletics": "From the official World Athletics data for the day",
+  "Según la lista oficial de inscritos": "From the official entry list",
   "participación española pendiente de confirmar": "Spanish participation to be confirmed",
   "1 español inscrito": "1 Spaniard entered",
   "{n} españoles inscritos": "{n} Spaniards entered",

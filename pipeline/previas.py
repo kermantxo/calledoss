@@ -27,7 +27,7 @@ from .common import load_json, norm, save_json, today, iso_now, clean
 from .highlights import FIELD, _mark_value
 from .names import FEMALE, MALE, PARTICLES, _strip, clean_name, sex_from_first_name
 from .parsers import pdf_columns, pdf_results
-from .sources import rfealive, timers, worldathletics
+from .sources import organizador, rfealive, timers, worldathletics
 
 DAYS_AHEAD = 45
 PER_SEX = 6
@@ -516,6 +516,15 @@ def find_entries(http, it):
                         return rows, [worldathletics.results_url(lv["id"])]
                 except Exception:
                     pass
+                # si no, se busca la lista de inscritos en la web del organizador (la que da World Athletics)
+                if links.get("web"):
+                    try:
+                        rows, u = organizador.find(http, links["web"])
+                        if rows:
+                            return rows, [u]
+                    except Exception:
+                        pass
+                break
     for lv in it.get("live") or []:
         if lv.get("kind") == "rfealive":
             base = lv.get("base") or rfealive.BASE  # rfealive.info o rfealive.me (federaciones autonómicas)
