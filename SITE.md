@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 17/12/2026: Sección Porras oculta hasta nueva porra: fuera del menú (español e inglés, también en Cookies y Privacidad) y de «Todas las secciones» de la portada. Las páginas /porras, /porra y /porra-europeo siguen existiendo si alguien tiene el enlace. Para volver a mostrarla: recuperar las líneas de «Porras» de index.html, cookies.html, privacidad.html y en/cookies.html del cambio anterior a «Ocultar la sección Porras» (5f6acaea) y ejecutar `python3 paginas.py`.
 - 09/12/2026: Nombres: «la/las/los» sin «de» delante se escriben con mayúscula (Aarón Las Heras, no «Aarón las Heras»).
 - 16/12/2026: Previa del Cross de Venta de Baños (20/12) en Próximas: los 25 nombres de la noticia de ADOC «Kiptoo y Chepkwemoi repiten como favoritos» (12 hombres y 13 mujeres, en su orden). Solo esos nombres, sin la lista de inscritos.
 - 16/12/2026: Previa del Campeonato de España de Short Track sub-20 por Clubes (Trofeo Antonio Ferrer, Zaragoza, 19/12) en Próximas: los 168 inscritos de la lista oficial de la RFEA y 72 atletas a destacar. Se generó desde el PDF descargado porque la RFEA ha empezado a bloquear al programa automático. El lector de listas de la RFEA ahora entiende licencias que acaban en letra, tablas que comparten página y nombres partidos en dos líneas.
