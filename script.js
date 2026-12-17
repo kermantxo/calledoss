@@ -4416,6 +4416,32 @@ function proximasRango(){
 
 // Competición internacional sin españoles destacados en su lista (p. ej. Juegos Asiáticos):
 // en Próximas no se muestran los inscritos, solo el horario / programa
+// Competición fuera de España: en Próximas, todos los españoles inscritos (nombre y prueba)
+// (solo competiciones de World Athletics fuera de España; las demás siguen con sus destacados)
+function esFuera(ev){
+  const deWA = /^wa-/.test(ev.id || '') || (ev.sources || []).includes('World Athletics') || (ev.live || []).some(l => l.kind === 'wa');
+  return deWA && (!!ev.intl || getCCAA(ev.place) === 'Internacional');
+}
+function espInscritosEtiqueta(pv){
+  if(!pv || pv.status !== 'publicados' || !pv.espanoles) return '📋 ' + t('participación española pendiente de confirmar');
+  const n = new Set(pv.espanoles.map(x => x.n)).size;
+  if(n) return '🇪🇸 ' + (n === 1 ? t('1 español inscrito') : t('{n} españoles inscritos', {n}));
+  return pv.con_nat ? t('ningún español inscrito') : '📋 ' + t('participación española pendiente de confirmar');
+}
+function espInscritosBody(pv, ev){
+  const lugar = `<div class="data-note">📍 <b>${esc(ev.place || t('Lugar por confirmar'))}</b> — ${fechaLarga(ev.date, ev.end_date)}</div>`;
+  if(!pv || pv.status !== 'publicados' || !pv.espanoles)
+    return lugar + `<div class="empty-state"><h3>${t('Inscritos no publicados aún')}</h3>${t('Participación española pendiente de confirmar. Se revisa cada día: en cuanto haya una lista oficial de inscritos, aquí aparecerán los españoles y su prueba.')}</div>`;
+  const fuente = (pv.sources||[]).length ? `<br><a href="${esc(pv.sources[0])}" target="_blank" rel="noopener">${t('Ver la lista de inscritos original')}</a>` : '';
+  if(!pv.espanoles.length)
+    return lugar + `<div class="empty-state"><h3>${pv.con_nat ? t('Ningún español inscrito') : t('Participación española pendiente de confirmar')}</h3>${pv.con_nat ? t('En la lista oficial de inscritos no aparece ningún atleta con nacionalidad española.') : t('La lista de inscritos no indica la nacionalidad de los atletas.')}${fuente}</div>`;
+  const porPrueba = {};
+  pv.espanoles.forEach(x => (porPrueba[x.ev] = porPrueba[x.ev] || []).push(x.n));
+  return lugar + `<div class="data-note">🇪🇸 <b>${t('Españoles inscritos')}</b> · ${t('según la lista oficial de inscritos')} · ${t('actualizado')} ${pv.updated ? fechaCorta(pv.updated.slice(0,10)) + ' ' + horaDe(pv.updated) : ''}${fuente}</div>
+    <div class="esp-list">${Object.entries(porPrueba).map(([ev, ns]) => `
+      <div class="esp-row"><b>${esc(td(ev))}</b><span>${ns.map(esc).join('<br>')}</span></div>`).join('')}</div>`;
+}
+
 function esIntlSinEspanoles(ev, pv){
   if(ev.type !== 'Internacional' && getFuenteCalendario(ev.id) !== 'World Athletics') return false;
   const nEsp = pv && pv.status === 'publicados'
@@ -4488,7 +4514,8 @@ function renderCompAccordion(){
       ? (pvL.events||[]).reduce((n,e)=> n + espDest(e.M).length + espDest(e.F).length + espDest(e.otros).length, 0) : 0;
     const nElite = pvL && pvL.status === 'publicados'
       ? (pvL.events||[]).reduce((n,e)=> n + [...(e.M||[]), ...(e.F||[]), ...(e.otros||[])].filter(a => a.elite_anunciada && a.nat && a.nat !== 'ESP').length, 0) : 0;
-    const etiqueta = esIntlSinEspanoles(ev, pvL) && !nElite
+    const etiqueta = esFuera(ev) ? espInscritosEtiqueta(pvL)
+      : esIntlSinEspanoles(ev, pvL) && !nElite
       ? (ev.schedule && ev.schedule.length ? '🕒 ' + t('programa prueba a prueba') : '')
       : pvL && pvL.status === 'publicados'
       ? (nDest + nElite ? `⭐ ${nDest + nElite === 1 ? t('1 atleta a destacar') : t('{n} atletas a destacar', {n: nDest + nElite})}` : `📋 ${t('{n} inscritos', {n: pvL.n_inscritos})}`)
@@ -4501,7 +4528,7 @@ function renderCompAccordion(){
         ${renderAutoInfo(ev, {noDest: !!pv, noPrevia: true, noTimes: !!(ev.schedule && ev.schedule.length)}) || `<div class="data-note">📍 <b>${esc(ev.place||t('Lugar por confirmar'))}</b> — ${fechaLarga(ev.date, ev.end_date)}</div>`}
         ${ev.date <= hoy && hoy <= (ev.end_date || ev.date) ? `<div class="data-note">🔴 <b>${t('Es hoy.')}</b> <button class="comp-pill active" onclick="event.stopPropagation();handleNavClick('directo')">${t('Ver en directo →')}</button></div>` : ''}
         ${horarioBlock(ev)}
-        ${esIntlSinEspanoles(ev, pv) && !nElite ? '' : previaBody(pv)}
+        ${esFuera(ev) ? espInscritosBody(pv, ev) : esIntlSinEspanoles(ev, pv) && !nElite ? '' : previaBody(pv)}
         ${comp && comp.events.length ? `<div class="roster-grid">${renderEventBlocks(comp.id, comp.events)}</div>` : ''}
         <button class="comp-pill" style="margin-top:10px;" onclick="showCompetitionDetail('${ev.id}')">${t('Ver ficha completa →')}</button>
       </div>`;

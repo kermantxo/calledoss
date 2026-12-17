@@ -27,7 +27,7 @@ from .common import load_json, norm, save_json, today, iso_now, clean
 from .highlights import FIELD, _mark_value
 from .names import FEMALE, MALE, PARTICLES, _strip, clean_name, sex_from_first_name
 from .parsers import pdf_columns, pdf_results
-from .sources import rfealive, timers
+from .sources import rfealive, timers, worldathletics
 
 DAYS_AHEAD = 45
 PER_SEX = 6
@@ -458,10 +458,64 @@ def _old_year(url, date):
     return bool(years) and max(years) < int(date[:4])
 
 
+_PAIS = re.compile(r"\(([A-Z]{3})\)\s*$")
+
+
+def es_internacional(it):
+    """Competición fuera de España (o internacional según su calendario)."""
+    m = _PAIS.search(re.sub(r"\s*-\s*\(", " (", it.get("place") or ""))
+    return bool(it.get("intl") or (m and m.group(1) != "ESP") or it.get("type") == "Internacional")
+
+
+def from_wa(http, comp_id):
+    """Lista de salida (o resultados del día) publicada por World Athletics, con nacionalidad."""
+    first = worldathletics.view(http, comp_id, 1)
+    if not first:
+        return []
+    rows = []
+    for dd in first.get("dayOptions") or [{"value": "1"}]:
+        v = first if str(dd.get("value")) == "1" else worldathletics.view(http, comp_id, dd["value"])
+        for ev, _, _, filas in worldathletics.races(v or {}):
+            sx = "M" if ev.endswith("Hombres") else "F" if ev.endswith("Mujeres") else ""
+            for r in filas:
+                n = "Relevo de España" if r["name"].lower() in ("spain", "españa") else r["name"]
+                if n:
+                    rows.append({"event": ev, "name": n, "sex": sx, "nat": r["nat"], "club": "", "cat": "", "text": n})
+    return rows
+
+
+def espanoles_inscritos(rows):
+    """Todos los españoles (nacionalidad ESP) de la lista con su prueba, hombres primero.
+    con_nat: la lista dice la nacionalidad (si no, no se puede saber quién es español)."""
+    con_nat = any(r.get("nat") for r in rows)
+    out, seen = [], set()
+    for r in rows:
+        if r.get("nat") != "ESP":
+            continue
+        n = r["name"] if r.get("name") == "Relevo de España" else clean_name(r.get("name", ""))[0]
+        ev = clean(r.get("event")) or "Carrera"
+        if not n or (n, ev) in seen:
+            continue
+        seen.add((n, ev))
+        out.append({"n": n, "ev": ev, "sx": r.get("sex", "")})
+    out.sort(key=lambda x: ({"M": 0, "F": 1}.get(x["sx"], 2), x["ev"], x["n"]))
+    return out[:300], con_nat
+
+
 def find_entries(http, it):
     """Devuelve (filas, fuentes) de la lista de inscritos de una cita, o ([], []) si no hay."""
     links = it.get("links") or {}
     tried = []
+    # fuera de España: la lista de salida de World Athletics, si la publica (trae la nacionalidad)
+    if es_internacional(it):
+        for lv in it.get("live") or []:
+            if lv.get("kind") == "wa":
+                try:
+                    rows = from_wa(http, lv["id"])
+                    if rows:
+                        return rows, [worldathletics.results_url(lv["id"])]
+                except Exception:
+                    pass
     for lv in it.get("live") or []:
         if lv.get("kind") == "rfealive":
             base = lv.get("base") or rfealive.BASE  # rfealive.info o rfealive.me (federaciones autonómicas)
@@ -808,7 +862,7 @@ def run(http, health, items):
         if not rows:
             old = prev_by.get(it["id"])
             if old and old.get("status") == "publicados":
-                entry.update({k: old[k] for k in ("status", "events", "n_inscritos", "sources", "changes", "updated") if k in old})
+                entry.update({k: old[k] for k in ("status", "events", "n_inscritos", "sources", "changes", "updated", "espanoles", "con_nat") if k in old})
                 entry["stale"] = True  # la fuente no respondió hoy: se mantiene lo último que se vio
             else:
                 entry["status"] = "no_publicados"
@@ -837,6 +891,9 @@ def run(http, health, items):
                        "altas_destacadas": [n for n in added if n in dest_now][:10],
                        "bajas_destacadas": [n for n in removed if A.lookup(ath, n)][:10]}
         old = prev_by.get(it["id"]) or {}
+        if es_internacional(it) and any(lv.get("kind") == "wa" for lv in it.get("live") or []):
+            # competición de World Athletics fuera de España: todos los españoles inscritos, con su prueba
+            entry["espanoles"], entry["con_nat"] = espanoles_inscritos(rows)
         entry.update({"status": "publicados", "sources": srcs, "n_inscritos": len(now_names), "events": events,
                       "changes": changes or ({} if reset else old.get("changes", {})),
                       "updated": iso_now() if set(now_names) != before else old.get("updated", iso_now())})

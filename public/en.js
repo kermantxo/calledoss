@@ -8,6 +8,17 @@
 window.CALLEDOSS_EN = {
  "title_re": "^(?:[IVXLCDM]+|\\d+[ªº])\\s|«(?:CP|Ciudad|Villa|Memorial|Trofeo|Gran Premi[o]?|Urbana|Popular|Solidaria|San|Santa|Virgen|Cross|Trail|Legua|Subida)»|[\"“”']",
  "ui": {
+  "participación española pendiente de confirmar": "Spanish participation to be confirmed",
+  "1 español inscrito": "1 Spaniard entered",
+  "{n} españoles inscritos": "{n} Spaniards entered",
+  "ningún español inscrito": "no Spaniards entered",
+  "Participación española pendiente de confirmar. Se revisa cada día: en cuanto haya una lista oficial de inscritos, aquí aparecerán los españoles y su prueba.": "Spanish participation to be confirmed. Checked every day: as soon as there is an official entry list, the Spanish athletes and their events will appear here.",
+  "Ningún español inscrito": "No Spaniards entered",
+  "Participación española pendiente de confirmar": "Spanish participation to be confirmed",
+  "En la lista oficial de inscritos no aparece ningún atleta con nacionalidad española.": "No athlete with Spanish nationality appears in the official entry list.",
+  "La lista de inscritos no indica la nacionalidad de los atletas.": "The entry list does not show the athletes' nationality.",
+  "Españoles inscritos": "Spanish entries",
+  "según la lista oficial de inscritos": "from the official entry list",
   "Españoles que compiten hoy": "Spaniards competing today",
   "Revisando": "Checking",
   "Sin clasificación": "No standings",
