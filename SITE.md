@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 18/12/2026: **Inscritos del fin de semana (19-20/12).** Cross de Venta de Baños: lista oficial de élite de su Instagram (29 atletas, sustituye a la de ADOC). Iurreta 10K: los 8 de élite de la nota oficial del Ayuntamiento. Media Maratón Los Palacios: Houssame Benabbou (único anunciado por la organización). Todo en `pipeline/extra_entries.json`.
 - 18/12/2026: **V Trofeu Nadal (Castellón, 19/12): lista completa.** Los 211 inscritos de la lista definitiva oficial del club organizador, prueba a prueba con sus marcas. Nueva opción `lista_completa` en `pipeline/extra_entries.json`: la previa muestra «Inscritos · lista oficial completa» en vez de «Atletas a destacar».
 - 17/12/2026: **Calendario muestra la previa completa.** Al abrir una carrera en Calendario salen ya los atletas destacados / inscritos (lo mismo que en Próximas), en vez del aviso «Previa disponible en Próximas».
 - 17/12/2026: **San Silvestre de León (27/12): inscritos anunciados.** Del Instagram oficial de la carrera: Fernando Carro, Mariano García y Marta García (en `pipeline/extra_entries.json`).

@@ -5377,8 +5377,9 @@
   ]
  },
  "rfea-2026-12-20-xlvi-cross-internacional-de-venta-de-banos": {
-  "_fuente": "Noticia de ADOC «Kiptoo y Chepkwemoi repiten como favoritos en Venta de Baños» (16/12/2026), pasada por Kerman el 16/12/2026. Solo los nombres de la noticia, en su orden; 'bib' es ese orden, no el dorsal. Tildes puestas como en la web (Mesfin, Óscar, Ángela, María, Azucena Díaz, Beatriz Ríos, Rubén). «Chepwemoi» en el texto: Dorcus Chepkwemoi, como en el titular y en los resultados oficiales de Aranda. Kiptoo y Chepkwemoi sin nacionalidad: la noticia no la da de cada uno. Chicas a las 12:30 y chicos a las 13:20, 9.300 m las dos.",
+  "_fuente": "Listado oficial ÉLITE del Instagram del cross (@crossventadebanos, 17/12/2026): 14 hombres y 15 mujeres, en su orden ('bib' = ese orden). Sustituye a la noticia de ADOC del 16/12 (ADOC decía «Rubén Quijada»; la organización, Alejandro Quijada). Chicas 12:30 y chicos 13:20, 9.300 m.",
   "fuente": [
+   "https://www.instagram.com/crossventadebanos/p/DhCxxcWDhzc/",
    "https://www.adocasociacion.es/Noticia/734/Kiptoo-y-Chepkwemoi-repiten-como-favoritos-en-Venta-de-Banos"
   ],
   "solo_anunciados": true,
@@ -5387,8 +5388,9 @@
    {
     "name": "Brian Kiptoo",
     "sex": "M",
+    "nat": "KEN",
     "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC como favorito: ganó en Venta de Baños el año pasado y fue segundo en Amurrio",
+    "note": "En la lista oficial de élite de la organización: vigente ganador en Venta de Baños",
     "bib": 1
    },
    {
@@ -5396,63 +5398,63 @@
     "sex": "M",
     "nat": "USA",
     "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC: 9.º en la final de 5.000 m de los Juegos de París 2024",
+    "note": "En la lista oficial de élite de la organización: finalista olímpico y bicampeón NCAA",
     "bib": 2
+   },
+   {
+    "name": "Luca Alfieri",
+    "sex": "M",
+    "nat": "ITA",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 3
+   },
+   {
+    "name": "Abdurrahman Gediklioglu",
+    "sex": "M",
+    "nat": "TUR",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 4
+   },
+   {
+    "name": "Ricardo Pedrás",
+    "sex": "M",
+    "nat": "POR",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 5
    },
    {
     "name": "Aarón Las Heras",
     "sex": "M",
     "nat": "ESP",
     "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
-    "bib": 3
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 6
+   },
+   {
+    "name": "Alejandro Quijada",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 7
    },
    {
     "name": "David Bascuñana",
     "sex": "M",
     "nat": "ESP",
     "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
-    "bib": 4
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 8
    },
    {
     "name": "Ramón Rodríguez",
     "sex": "M",
     "nat": "ESP",
     "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC: ganó el cross de Alcalá el domingo pasado",
-    "bib": 5
-   },
-   {
-    "name": "Mesfin Escamilla",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
-    "bib": 6
-   },
-   {
-    "name": "Vicente Viciosa",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
-    "bib": 7
-   },
-   {
-    "name": "Óscar Gaitán",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
-    "bib": 8
-   },
-   {
-    "name": "Rubén Quijada",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
+    "note": "En la lista oficial de élite de la organización · ADOC: ganó el cross de Alcalá el domingo pasado",
     "bib": 9
    },
    {
@@ -5460,127 +5462,160 @@
     "sex": "M",
     "nat": "ESP",
     "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
+    "note": "En la lista oficial de élite de la organización",
     "bib": 10
    },
    {
-    "name": "Abdurrahman Gediklioglu",
+    "name": "Mesfin Escamilla",
     "sex": "M",
-    "nat": "TUR",
+    "nat": "ESP",
     "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
+    "note": "En la lista oficial de élite de la organización",
     "bib": 11
    },
    {
-    "name": "Luca Alfieri",
+    "name": "Pedro Viciosa",
     "sex": "M",
-    "nat": "ITA",
+    "nat": "ESP",
     "event": "Cross absoluto masculino (9,3 km)",
-    "note": "Anunciado por ADOC",
+    "note": "En la lista oficial de élite de la organización",
     "bib": 12
+   },
+   {
+    "name": "Vicente Viciosa",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 13
+   },
+   {
+    "name": "Óscar Gaitán",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Cross absoluto masculino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 14
    },
    {
     "name": "Dorcus Chepkwemoi",
     "sex": "F",
+    "nat": "KEN",
     "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC como favorita: ganó en Venta de Baños el año pasado y en Aranda de Duero esta temporada",
-    "bib": 1
-   },
-   {
-    "name": "Ángela Viciosa",
-    "sex": "F",
-    "nat": "ESP",
-    "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 2
-   },
-   {
-    "name": "Marta Serrano",
-    "sex": "F",
-    "nat": "ESP",
-    "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 3
-   },
-   {
-    "name": "Carla Arce",
-    "sex": "F",
-    "nat": "ESP",
-    "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC: ganó en Cantimpalos el día 8",
-    "bib": 4
-   },
-   {
-    "name": "Cristina Ruiz",
-    "sex": "F",
-    "nat": "ESP",
-    "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 5
-   },
-   {
-    "name": "María Viciosa",
-    "sex": "F",
-    "nat": "ESP",
-    "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 6
-   },
-   {
-    "name": "Laura Priego",
-    "sex": "F",
-    "nat": "ESP",
-    "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 7
-   },
-   {
-    "name": "Azucena Díaz",
-    "sex": "F",
-    "nat": "ESP",
-    "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 8
+    "note": "En la lista oficial de élite de la organización: vigente ganadora en Venta de Baños",
+    "bib": 15
    },
    {
     "name": "Veerle Baker",
     "sex": "F",
     "nat": "NED",
     "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 9
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 16
    },
    {
     "name": "Ana Marinho",
     "sex": "F",
     "nat": "POR",
     "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 10
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 17
    },
    {
     "name": "Beatriz Ríos",
     "sex": "F",
     "nat": "POR",
     "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 11
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 18
+   },
+   {
+    "name": "Clara Macarena Baiocchi",
+    "sex": "F",
+    "nat": "ARG",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 19
    },
    {
     "name": "Angharad Davies",
     "sex": "F",
     "nat": "GBR",
     "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 12
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 20
    },
    {
-    "name": "Clara Baiocchi",
+    "name": "Marta Serrano",
     "sex": "F",
-    "nat": "ARG",
+    "nat": "ESP",
     "event": "Cross absoluto femenino (9,3 km)",
-    "note": "Anunciada por ADOC",
-    "bib": 13
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 21
+   },
+   {
+    "name": "Ángela Viciosa",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 22
+   },
+   {
+    "name": "Cristina Ruiz",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 23
+   },
+   {
+    "name": "Carla Arce",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización · ADOC: ganó en Cantimpalos el día 8",
+    "bib": 24
+   },
+   {
+    "name": "Azucena Díaz",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 25
+   },
+   {
+    "name": "Laura Priego",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 26
+   },
+   {
+    "name": "Claudia Corral",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización: 3.ª en 2025",
+    "bib": 27
+   },
+   {
+    "name": "María Viciosa",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 28
+   },
+   {
+    "name": "Andrea Romero",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Cross absoluto femenino (9,3 km)",
+    "note": "En la lista oficial de élite de la organización",
+    "bib": 29
    }
   ]
  },
@@ -7316,6 +7351,98 @@
     "club": "Facsa - Playas de Castellón",
     "note": "Mejor marca personal: 15:58.86",
     "bib": 211
+   }
+  ]
+ },
+ "rfea-2026-12-20-lxii-urbana-internacional-iurreta-10k": {
+  "_fuente": "Nota oficial del Ayuntamiento de Iurreta (16/12/2026), que presentó la carrera con el club organizador Bidezabal AT; también en su Instagram @iurretaudala. Solo la élite que nombra. 'bib' = ese orden, hombres primero. Salida conjunta 10K y 5K a las 12:00.",
+  "fuente": [
+   "https://www.iurreta.eus/es-ES/Noticias/Paginas/20261216-la-elite-del-atletismo-se-dara-cita-en-iurreta-el-20-de-diciembre-en-su-xlii-urbana.aspx",
+   "https://www.instagram.com/iurretaudala/p/DhBCthHCF7I/"
+  ],
+  "solo_anunciados": true,
+  "max_por_sexo": 30,
+  "atletas": [
+   {
+    "name": "Fernando Carro",
+    "sex": "M",
+    "club": "Nike Running",
+    "event": "10K masculino",
+    "note": "Anunciado por la organización: plusmarquista español de 3.000 m obstáculos (8:05,69) y subcampeón de Europa",
+    "bib": 1
+   },
+   {
+    "name": "Juan Antonio Pérez",
+    "sex": "M",
+    "club": "Independiente · Joma",
+    "event": "10K masculino",
+    "note": "Anunciado por la organización: tres veces campeón de España de 10.000 m",
+    "bib": 2
+   },
+   {
+    "name": "Daniel Mateo",
+    "sex": "M",
+    "club": "Independiente",
+    "event": "10K masculino",
+    "note": "Anunciado por la organización: 10.º en el maratón del Mundial de Doha y olímpico en Tokio",
+    "bib": 3
+   },
+   {
+    "name": "Yahya Aouina El Karboubi",
+    "sex": "M",
+    "club": "Trops-Cuevas Nerja",
+    "event": "10K masculino",
+    "note": "Anunciado por la organización: campeón de España de cross en 2025",
+    "bib": 4
+   },
+   {
+    "name": "Pablo Sánchez",
+    "sex": "M",
+    "club": "Vicky Foods Athletics",
+    "event": "10K masculino",
+    "note": "Anunciado por la organización: campeón de España de 5 km en ruta en 2025",
+    "bib": 5
+   },
+   {
+    "name": "Fátima Azzahraa Ouhaddou",
+    "sex": "F",
+    "club": "Asics Running",
+    "event": "10K femenino",
+    "note": "Anunciada por la organización: vigente campeona de Europa de maratón (2025)",
+    "bib": 6
+   },
+   {
+    "name": "Lidia Campo",
+    "sex": "F",
+    "club": "Hoka",
+    "event": "10K femenino",
+    "note": "Anunciada por la organización: campeona de España de 10 km en ruta en 2024",
+    "bib": 7
+   },
+   {
+    "name": "Andrea Buenavida",
+    "sex": "F",
+    "club": "Bidezabal Atletismo Taldea",
+    "event": "10K femenino",
+    "note": "Anunciada por la organización: bronce por equipos en el Europeo de cross sub-23 (Belgrado, 13/12)",
+    "bib": 8
+   }
+  ]
+ },
+ "rfea-2026-12-20-47-edicion-media-maraton-sevilla-los-palacios": {
+  "_fuente": "Instagram oficial de la carrera (@mediamaratonlospalacios), reel del 2/12/2026: «Houssame Benabbou estará en la linea de salida». Es el único atleta que anuncia la organización. La lista de inscritos (Cruzando la Meta) no es pública.",
+  "fuente": [
+   "https://www.instagram.com/mediamaratonlospalacios/reel/DgcENKUoI6F/"
+  ],
+  "solo_anunciados": true,
+  "max_por_sexo": 30,
+  "atletas": [
+   {
+    "name": "Houssame Benabbou",
+    "sex": "M",
+    "event": "Media maratón masculino",
+    "note": "Anunciado por la organización: «estará en la línea de salida»",
+    "bib": 1
    }
   ]
  }
