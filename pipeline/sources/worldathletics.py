@@ -1,18 +1,21 @@
 """World Athletics — worldathletics.org
 
-La web es Next.js: cada página lleva sus datos en <script id="__NEXT_DATA__">.
-* Calendario: /competition/calendar-results?startDate=..&endDate=..&offset=N (100 por página).
-* Resultados: /competition/calendar-results/results/<id>?day=N
-Si la página dejara de traer datos, se usa como respaldo la API GraphQL que usa la
-propia web (su clave se busca automáticamente en los scripts públicos de la página).
+Desde diciembre de 2026 la web es nueva (Next.js con «app router») y ya no trae __NEXT_DATA__:
+* Calendario: la API pública que usa su propio buscador, /en/api/competitions (100 por página).
+  - toggle=custom&from&to: lo que empieza desde hace ~5 días en adelante (el pasado lo recorta).
+  - toggle=results&from&to: lo ya disputado que tiene resultados publicados.
+* Resultados de un día: la «acción de servidor» getCompetitionResultsView(id, día) de la página
+  /en/competitions/calendar-results/results/<id>. Su código interno cambia cuando WA publica una
+  versión nueva de la web: se busca solo en los scripts públicos de la página (y se guarda).
 """
 import json
 import re
 
-from ..common import clean, today
+from ..common import clean, load_json, save_json, today
 
 BASE = "https://worldathletics.org"
-CAL = BASE + "/competition/calendar-results"
+CAL = "https://www.worldathletics.org/en/competitions/calendar-results"
+API = "https://www.worldathletics.org/en/api/competitions"
 
 # Categorías de World Athletics que siempre nos interesan (OW = JJOO/Mundiales,
 # DF = final Diamond League, GW/GL = Diamond League y Continental Tour Gold, A = área).
@@ -30,115 +33,207 @@ DISCIPLINE_ES = {
 }
 
 
-def _next_data(html):
-    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
-    if not m:
-        raise RuntimeError("La página de World Athletics ya no trae __NEXT_DATA__")
-    return json.loads(m.group(1))["props"]["pageProps"]
+# ------------------------------------------------------------------ calendario (API)
+
+_CACHE = {}
 
 
-def _relevant(ev):
-    if (ev.get("venue") or "").endswith("(ESP)"):
+def competitions(http, toggle="custom", frm=None, to=None, max_pages=150):
+    """Todas las competiciones de la API del calendario (documentos tal cual los da WA)."""
+    key = (toggle, frm, to)
+    if key in _CACHE:
+        return _CACHE[key]
+    out, seen, skip, count = [], set(), 0, None
+    for _ in range(max_pages):
+        params = {"toggle": toggle, "today": today().isoformat(), "top": 100, "skip": skip}
+        if frm:
+            params["from"] = frm
+        if to:
+            params["to"] = to
+        d = http.get(API, params=params, headers={"Accept": "application/json"}).json()
+        docs = d.get("documents") or []
+        count = d.get("count") or 0
+        for x in docs:
+            if x.get("Id") not in seen:
+                seen.add(x.get("Id"))
+                out.append(x)
+        skip += 100
+        if not docs or skip >= count:
+            break
+    if count and len(out) < count * 0.95:
+        raise RuntimeError("World Athletics dio %d de %d competiciones" % (len(out), count))
+    _CACHE[key] = out
+    return out
+
+
+def results_url(cid):
+    return "%s/results/%s" % (CAL, cid)
+
+
+def _groups(doc):
+    return [g.get("Name") or "" for g in doc.get("CompetitionGroups") or []]
+
+
+def _relevant(doc):
+    if ((doc.get("Venue") or {}).get("CountryCode") or "") == "ESP":
         return True
-    if (ev.get("rankingCategory") or "") in TOP_CATEGORIES:
+    if ((doc.get("RankingCategory") or {}).get("Label") or "") in TOP_CATEGORIES:
         return True
-    grp = (ev.get("competitionGroup") or "").lower() + " " + (ev.get("name") or "").lower()
+    grp = " ".join(_groups(doc)).lower() + " " + (doc.get("Name") or "").lower()
     return any(g in grp for g in TOP_GROUPS)
 
 
-def _to_item(ev):
-    disc = (ev.get("disciplines") or "").split(",")[0].strip()
-    venue = clean(ev.get("venue"))
-    spain = venue.endswith("(ESP)")
-    place = venue
-    if spain:
-        place = re.sub(r"\s*\(ESP\)$", "", venue)
+def _to_item(doc):
+    cats = [c.get("Label") for c in doc.get("CompetitionDisciplineCategories") or []]
+    disc = cats[0] if cats else ""
+    venue = clean((doc.get("Venue") or {}).get("DisplayName"))
+    spain = ((doc.get("Venue") or {}).get("CountryCode") or "") == "ESP"
+    place = re.sub(r"\s*\(ESP\)$", "", venue) if spain else venue
+    links = {"info": results_url(doc["Id"])}
+    if doc.get("WebsiteUrl"):
+        links["web"] = doc["WebsiteUrl"]
     return {
-        "id": "wa-%s" % ev["id"],
-        "name": clean(ev.get("name")),
-        "date": ev.get("startDate"),
-        "end_date": ev.get("endDate") if ev.get("endDate") != ev.get("startDate") else None,
+        "id": "wa-%s" % doc["Id"],
+        "name": clean(doc.get("Name")),
+        "date": doc.get("ISOStartDate"),
+        "end_date": doc.get("ISOEndDate") if doc.get("ISOEndDate") != doc.get("ISOStartDate") else None,
         "place": place,
         "type": DISCIPLINE_ES.get(disc, disc or "Internacional") if spain else "Internacional",
-        "cat": "WA · %s" % (ev.get("rankingCategory") or "—"),
+        "cat": "WA · %s" % ((doc.get("RankingCategory") or {}).get("Label") or "—"),
         "intl": not spain,
         "source": "World Athletics",
-        "links": {"info": "%s/results/%s" % (CAL, ev["id"])},
-        "live": [{"kind": "wa", "id": ev["id"]}],
-        "_wa": {"hasResults": ev.get("hasResults"), "hasStartlist": ev.get("hasStartlist"),
-                "group": ev.get("competitionGroup")},
+        "links": links,
+        "live": [{"kind": "wa", "id": int(doc["Id"])}],
     }
 
 
-def calendar(http, start=None, end=None, max_pages=15):
+def calendar(http, start=None, end=None, past=False):
+    """Competiciones de World Athletics que nos interesan (en España, o de categoría alta).
+
+    Como antes del cambio de web: lo que viene (desde hace unos días). Con past=True también lo
+    ya disputado con resultados (lo usa la búsqueda de resultados atrasados)."""
+    import datetime as dt
     t = today()
     start = start or t.replace(month=1, day=1).isoformat()
     end = end or t.replace(year=t.year + (1 if t.month >= 10 else 0), month=12, day=31).isoformat()
-    out, offset = [], 0
-    for _ in range(max_pages):
-        url = "%s?startDate=%s&endDate=%s&offset=%d&isSearchReset=true" % (CAL, start, end, offset)
-        pp = _next_data(http.get(url).text)
-        block = pp.get("initialEvents") or {}
-        res = block.get("results") or []
-        out.extend(res)
-        hits = block.get("hits") or 0
-        offset += 100
-        if not res or offset >= hits:
-            break
-    if not out:
-        out = _graphql_calendar(http, start, end)
-    return [_to_item(e) for e in out if _relevant(e)]
+    docs = {}
+    if past and start <= t.isoformat():
+        for x in competitions(http, "results", start, min(end, t.isoformat())):
+            docs[x["Id"]] = x
+    if end >= (t - dt.timedelta(days=5)).isoformat():
+        for x in competitions(http, "custom", t.isoformat(), end):
+            docs[x["Id"]] = x
+    return [_to_item(x) for x in sorted(docs.values(), key=lambda x: x.get("ISOStartDate") or "")
+            if _relevant(x) and start <= (x.get("ISOStartDate") or "") <= end]
 
 
-# ------------------------------------------------------------------ resultados
+# ------------------------------------------------------------------ resultados (acción de servidor)
+
+ACTION_NAME = "getCompetitionResultsView"
+_ACTION = {}
+
+
+def _find_action(http, comp_id):
+    """Busca el código de la acción getCompetitionResultsView en los scripts públicos de la página."""
+    html = http.get(results_url(comp_id)).text
+    for js in sorted(set(re.findall(r'/en/_next/static/chunks/[A-Za-z0-9_.-]+\.js', html))):
+        try:
+            code = http.get("https://www.worldathletics.org" + js, timeout=30).text
+        except Exception:
+            continue
+        m = re.search(r'createServerReference\)?\("([0-9a-f]{30,})"[^;]{0,200}?"' + ACTION_NAME + '"', code)
+        if m:
+            return m.group(1)
+    raise RuntimeError("No encuentro la acción %s en la web de World Athletics" % ACTION_NAME)
+
+
+def view(http, comp_id, day=1):
+    """Resultados de un día tal como los pinta la web: {header, dayOptions, selectedDay, groups...}."""
+    if "id" not in _ACTION:
+        _ACTION["id"] = (load_json("state/wa_action.json", {}) or {}).get("id") or _find_action(http, comp_id)
+    for intento in range(2):
+        r = http.post(results_url(comp_id), data=json.dumps([int(comp_id), int(day)]),
+                      headers={"Next-Action": _ACTION["id"], "Content-Type": "text/plain;charset=UTF-8",
+                               "Accept": "text/x-component"}, retries=1)
+        for line in r.content.decode("utf-8", "replace").split("\n"):  # no splitlines: los nombres pueden traer separadores Unicode
+            if line.startswith("1:"):
+                v = json.loads(line[2:])
+                if isinstance(v, dict) and "groups" in v:
+                    save_json("state/wa_action.json", {"id": _ACTION["id"]}, compact=True)
+                    return v
+                if v is None:
+                    return None  # la competición no tiene resultados ese día
+        if intento == 0:  # la web cambió de versión: código nuevo
+            _ACTION["id"] = _find_action(http, comp_id)
+    raise RuntimeError("World Athletics no devolvió resultados de %s (día %s)" % (comp_id, day))
+
+
+_MON = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
+
+
+def day_date(label):
+    """'06 DEC 2026' -> '2026-12-06'."""
+    m = re.match(r"(\d{1,2}) ([A-Z]{3}) (\d{4})", label or "")
+    return "%s-%02d-%02d" % (m.group(3), _MON.get(m.group(2), 1), int(m.group(1))) if m else None
+
+
+def races(v):
+    """Cada carrera de un día: (prueba en castellano, ronda en castellano, es_final, filas)."""
+    for g in (v or {}).get("groups") or []:
+        for d in g.get("disciplines") or []:
+            for race in d.get("races") or []:
+                label = (race.get("roundLabel") or "").title()
+                if race.get("heatNumber"):  # «Round 1 - Heat» + 3 -> «Round 1 - Heat 3»
+                    label = (label if re.search(r"heat$", label, re.I) else label + " Heat") + " %s" % race["heatNumber"]
+                is_final = bool(re.search(r"\bfinal\b", label, re.I)) and not re.search(r"semi|qualification", label, re.I)
+                rows = []
+                for r in race.get("rows") or []:
+                    a = r.get("athlete") or {}
+                    name = " ".join(x for x in [a.get("firstName") or "", a.get("lastName") or ""] if x).strip()
+                    nat = a.get("nationalityCode") or r.get("nationalityCode") or r.get("countryCode") or ""
+                    if not name:  # relevos: el equipo
+                        team = r.get("team") or {}
+                        name = (team.get("name") if isinstance(team, dict) else team) or r.get("teamName") or nat
+                        nat = nat or (team.get("countryCode") if isinstance(team, dict) else "") or ""
+                    recs = r.get("records") or []
+                    recs = " ".join(x if isinstance(x, str) else (x.get("label") or x.get("code") or "") for x in recs)
+                    rows.append({
+                        "pos": str(r.get("rank") or "").rstrip("."),
+                        "name": _nice_name(name),
+                        "nat": nat,
+                        "mark": r.get("result") or "",
+                        "wind": r.get("wind") or "",
+                        "note": " ".join(x for x in [recs, "Q" if r.get("qualified") else ""] if x),
+                    })
+                yield _event_es(race.get("disciplineName") or ""), _round_es(label), is_final, rows
+
 
 def results(http, comp_id, only_day=None):
     """Todos los días de resultados de una competición.
 
     Devuelve las pruebas con: podio de cada final + todos los españoles (ESP) de cualquier ronda.
     """
-    first = _next_data(http.get("%s/results/%s" % (CAL, comp_id)).text).get("calendarEventsResults")
+    first = view(http, comp_id, 1)
     if not first:
         return None
-    days = [d["day"] for d in ((first.get("options") or {}).get("days") or [])] or [None]
+    days = [int(d["value"]) for d in first.get("dayOptions") or [] if str(d.get("value", "")).isdigit()] or [1]
     if only_day is not None and only_day in days:
         days = [only_day]  # modo directo: solo el día en curso
-    comp = first.get("competition") or {}
     events = {}
     for day in days:
-        data = first if day in (None, 1) else (  # la página sin ?day es el día 1
-            _next_data(http.get("%s/results/%s?day=%s" % (CAL, comp_id, day)).text).get("calendarEventsResults") or {})
-        for block in data.get("eventTitles") or []:
-            for ev in block.get("events") or []:
-                name = _event_es(ev.get("event") or "")
-                e = events.setdefault(name, {"name": name, "rounds": []})
-                for race in ev.get("races") or []:
-                    rows = []
-                    for r in race.get("results") or []:
-                        comp_ = r.get("competitor") or {}
-                        rows.append({
-                            "pos": (r.get("place") or "").rstrip("."),
-                            "name": _nice_name(comp_.get("name") or ""),
-                            "nat": r.get("nationality") or "",
-                            "mark": r.get("mark") or "",
-                            "wind": r.get("wind") or "",
-                            "note": " ".join(x for x in [r.get("records") or "", "Q" if r.get("qualified") else ""] if x),
-                        })
-                    rname = race.get("race") or ""
-                    is_final = bool(re.search(r"\bfinal\b", rname, re.I)) and not re.search(r"semi|qualification", rname, re.I)
-                    keep = [x for x in rows if x["nat"] == "ESP"]
-                    if is_final:
-                        top = rows[:3]
-                        keep = top + [x for x in keep if x not in top]
-                    if keep:
-                        e["rounds"].append({"round": _round_es(rname), "final": is_final, "rows": keep})
+        data = first if day == 1 else (view(http, comp_id, day) or {})
+        for name, rnd, is_final, rows in races(data):
+            e = events.setdefault(name, {"name": name, "rounds": []})
+            keep = [x for x in rows if x["nat"] == "ESP"]
+            if is_final:
+                top = rows[:3]
+                keep = top + [x for x in keep if x not in top]
+            if keep:
+                e["rounds"].append({"round": rnd, "final": is_final, "rows": keep})
     evs = [e for e in events.values() if e["rounds"]]
-    return {"competition": {"name": comp.get("name"), "venue": comp.get("venue"),
-                            "start": comp.get("startDate"), "end": comp.get("endDate")},
+    h = first.get("header") or {}
+    return {"competition": {"name": h.get("name"), "venue": h.get("venue"), "start": None, "end": None},
             "events": evs}
-
-
-_MON = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
 
 
 def program(http, comp_id):
@@ -146,28 +241,20 @@ def program(http, comp_id):
 
     World Athletics no publica la hora de cada prueba en estas competiciones (t queda vacío),
     pero sí qué pruebas y rondas hay cada día y cuáles tienen ya resultados."""
-    import datetime as dt
-    first = _next_data(http.get("%s/results/%s" % (CAL, comp_id)).text).get("calendarEventsResults") or {}
-    days = (first.get("options") or {}).get("days") or []
+    first = view(http, comp_id, 1) or {}
     out = []
-    for dd in days:
-        m = re.match(r"(\d{1,2}) ([A-Z]{3}) (\d{4})", dd.get("date") or "")
-        if not m:
+    for dd in first.get("dayOptions") or []:
+        date = day_date(dd.get("label"))
+        if not date:
             continue
-        date = dt.date(int(m.group(3)), _MON.get(m.group(2), 1), int(m.group(1))).isoformat()
-        data = first if dd.get("day") in (None, 1) else (
-            _next_data(http.get("%s/results/%s?day=%s" % (CAL, comp_id, dd["day"])).text).get("calendarEventsResults") or {})
+        data = first if str(dd.get("value")) == "1" else (view(http, comp_id, dd["value"]) or {})
         seen = set()
-        for block in data.get("eventTitles") or []:
-            for ev in block.get("events") or []:
-                name = _event_es(ev.get("event") or "")
-                for race in ev.get("races") or []:
-                    rnd = _round_es(race.get("race") or "")
-                    key = (name, rnd)
-                    if key in seen:
-                        continue  # varias series de la misma ronda: una sola línea
-                    seen.add(key)
-                    out.append({"d": date, "t": "", "e": name, "r": rnd, "done": bool(race.get("results"))})
+        for name, rnd, _, rows in races(data):
+            rnd = re.sub(r"\s*-?\s*serie \d+$", "", rnd)
+            if (name, rnd) in seen:
+                continue  # varias series de la misma ronda: una sola línea
+            seen.add((name, rnd))
+            out.append({"d": date, "t": "", "e": name, "r": rnd, "done": any(r["mark"] for r in rows)})
     return out
 
 
@@ -197,6 +284,8 @@ def _event_es(name):
             name = re.sub(pat, rep, name)
             suffix = suf
             break
+    # la web nueva escribe «60 metres», «Long jump»: mayúscula inicial como en la antigua
+    name = " ".join(w[:1].upper() + w[1:] for w in name.split())
     for en, es in sorted(EVENT_ES.items(), key=lambda kv: -len(kv[0])):
         name = name.replace(en, es)
     name = re.sub(r"(\d),(\d{3})", r"\1.\2", name)
@@ -212,44 +301,3 @@ def _round_es(r):
     for en, es in ROUND_ES:
         r = r.replace(en, es)
     return r
-
-
-# ------------------------------------------------------------------ respaldo GraphQL
-
-def _graphql_endpoint_and_keys(http):
-    html = http.get(CAL).text
-    endpoint, keys = None, []
-    for js in sorted(set(re.findall(r'/_next/static/[^"]+\.js', html))):
-        try:
-            code = http.get(BASE + js, timeout=30).text
-        except Exception:
-            continue
-        endpoint = endpoint or (re.findall(r"https://graphql[^\"'` ]+/graphql", code) or [None])[0]
-        keys += [k for k in re.findall(r"da2-[a-z0-9]{26}", code) if k not in keys]
-    return endpoint, keys
-
-
-def _graphql_calendar(http, start, end):
-    endpoint, keys = _graphql_endpoint_and_keys(http)
-    if not endpoint or not keys:
-        raise RuntimeError("No encuentro la API de World Athletics (ni página ni clave)")
-    q = ("query getCalendarEvents($startDate: String, $endDate: String, $limit: Int, $offset: Int) {"
-         " getCalendarEvents(startDate: $startDate, endDate: $endDate, regionType: \"world\", limit: $limit,"
-         " offset: $offset, hideCompetitionsWithNoResults: false, showOptionsWithNoHits: false) {"
-         " hits results { id name venue area rankingCategory disciplines competitionGroup startDate endDate"
-         " hasResults hasStartlist } } }")
-    for key in keys:
-        out, offset = [], 0
-        try:
-            while True:
-                r = http.post(endpoint, json={"query": q, "variables": {"startDate": start, "endDate": end,
-                                                                          "limit": 200, "offset": offset}},
-                              headers={"x-api-key": key, "origin": BASE}, retries=0)
-                block = r.json()["data"]["getCalendarEvents"]
-                out += block["results"]
-                offset += 200
-                if offset >= block["hits"] or not block["results"]:
-                    return out
-        except Exception:
-            continue
-    raise RuntimeError("Ninguna clave de la API de World Athletics funciona")

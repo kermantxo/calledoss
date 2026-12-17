@@ -3739,6 +3739,154 @@ const ALERTAS = [
 ];
 function alertaDe(ev){ return ALERTAS.find(a => !a.aviso && a.date === ev.date && a.match.test(ev.name + ' ' + (ev.place || ''))); }
 
+/* ============================================================
+   WORLD ATHLETICS AL COMPLETO (ficheros de la rama datos, se rehacen solos)
+   - wa_calendario.json: todo su calendario fuera de España. Sale en Calendario al elegir
+     Localidad «Internacional» o Calendario «World Athletics», sin repetir lo que ya está.
+   - wa_resultados.json: lo disputado este año, con sus españoles (o ninguno). Igual en Resultados.
+   - espanoles_hoy.json: españoles que compiten hoy fuera de España (portada, desde el 1/1/2027).
+   Las competiciones de World Athletics van en azul (clase is-wa) para distinguirlas.
+   ============================================================ */
+const WA_URL = id => `https://worldathletics.org/en/competitions/calendar-results/results/${id}`;
+const WA = {cal:null, res:null, hoy:null, pidiendo:{}, cache:{}};
+const ESP_HOY_DESDE = '2027-01-01';
+
+function waCargar(clave, fichero, alAcabar){
+  if(WA[clave] || WA.pidiendo[clave]) return;
+  WA.pidiendo[clave] = true;
+  loadData(fichero).then(d => {
+    WA[clave] = d && d.items ? d : {items:[]};
+    WA.pidiendo[clave] = false;
+    alAcabar();
+  });
+}
+function waQuiere(localidad, fuente){ return localidad === 'Internacional' || fuente === 'World Athletics'; }
+function esDeWA(ev){ return !!ev.waExtra || getFuenteCalendario(ev.id) === 'World Athletics'; }
+
+// «Estadio, Rabat (MAR)» -> {c:'rabat', p:'MAR'}
+function waLugar(place){
+  const m = String(place || '').replace(/\s*-\s*\(/, ' (').match(/([^,]+?)\s*\(([A-Z]{3})\)\s*$/);
+  return m ? {c: normalizarLocalidad(m[1]).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), p: m[2]} : null;
+}
+
+// Competición de World Athletics en el formato del calendario
+function waEvento(x){
+  return {id:'wa-' + x.i, waId:x.i, date:x.d, end_date:x.e || null, name:x.n, place:x.p || '', type:'Internacional',
+          cat:'World Athletics', source:'World Athletics', waExtra:true, cancelada:!!x.x, dl:x.g === 'DL',
+          esp:x.esp, estado:x.s || ''};
+}
+
+// Las que ya están en nuestro calendario (mismo número de WA, o mismas fechas y mismo nombre o ciudad) no se repiten
+function waSinRepetir(clave, items, base){
+  const k = clave + ':' + items.length + ':' + base.length;
+  if(WA.cache[k]) return WA.cache[k];
+  const ids = new Set();
+  const waIdsDe = c => [...[c.id, ...(c.alias || [])].map(id => /^wa-(\d+)$/.exec(id || '')).filter(Boolean).map(m => +m[1]),
+                        ...(c.live || []).filter(l => l.kind === 'wa').map(l => +l.id)];
+  base.forEach(c => waIdsDe(c).forEach(i => ids.add(i)));
+  // lo que ya es de World Athletics solo se reconoce por su número; el resto (RFEA, fichas a mano), por fecha y nombre o ciudad
+  const intl = base.filter(c => !waIdsDe(c).length && (c.intl || c.type === 'Internacional' || getCCAA(c.place) === 'Internacional'))
+                   .map(c => ({c, l: waLugar(c.place)}));
+  const out = items.map(waEvento).filter(ev => {
+    if(ids.has(ev.waId)) return false;
+    const l = waLugar(ev.place);
+    return !intl.some(({c, l: lc}) => seSolapan(c, ev) && (
+      nombreParecido(c.name, ev.name) ||
+      (l && lc && l.p === lc.p && (l.c === lc.c || (ev.dl && /diamond/i.test(c.name))))));
+  });
+  WA.cache[k] = out;
+  return out;
+}
+
+// Tarjeta del calendario para una competición de World Athletics (lleva a su página oficial)
+function waCard(ev, todayStr){
+  const [y,m,d] = ev.date.split('-');
+  const isPast = (ev.end_date || ev.date) < todayStr;
+  const isToday = ev.date <= todayStr && todayStr <= (ev.end_date || ev.date);
+  const wd = new Date(ev.date + 'T12:00:00').toLocaleDateString(LOCALE, {weekday:'short'}).replace('.', '');
+  return `<a class="cal-card is-wa ${isPast ? 'is-past' : ''} ${isToday ? 'is-today' : ''} ${ev.cancelada ? 'is-cancelled' : ''}" href="${WA_URL(ev.waId)}" target="_blank" rel="noopener">
+    <span class="cal-when"><span class="wd">${esc(wd)}</span><span class="dd">${d}</span><span class="mm">${MESES[parseInt(m,10)-1].slice(0,3)}</span></span>
+    <span class="cal-info">
+      <h4>${esc(ev.name)}</h4>
+      <span class="cal-facts">
+        ${ev.place ? `<span>📍 ${esc(ev.place)}</span>` : ''}
+        ${ev.end_date && ev.end_date !== ev.date ? `<span>${t('hasta el {fecha}', {fecha: fechaCorta(ev.end_date)})}</span>` : ''}
+      </span>
+      ${ev.cancelada ? `<span class="cancel-tag">${t('Cancelada')}</span>` : ''}
+      <span class="type-tag wa-tag"><span class="dot"></span>World Athletics ↗</span>
+    </span>
+  </a>`;
+}
+
+// Resultados: fila de una competición de World Athletics con sus españoles
+function waResBadge(ev){
+  if(ev.estado === 'p') return `<div class="tag nac">${t('Revisando')}</div>`;
+  if(ev.estado === 'v' || !ev.esp) return `<div class="tag nac">${t('Sin clasificación')}</div>`;
+  const n = new Set(ev.esp.map(x => x.n)).size;
+  return n ? `<div class="tag wa">🇪🇸 ${n === 1 ? t('1 español') : t('{n} españoles', {n})}</div>`
+           : `<div class="tag nac">${t('Sin españoles')}</div>`;
+}
+function waResBody(ev){
+  const link = `<div class="data-note">🔗 <a href="${WA_URL(ev.waId)}" target="_blank" rel="noopener">${t('Resultados oficiales en World Athletics')}</a></div>`;
+  const lugar = `<div class="data-note">📍 <b>${esc(ev.place || '—')}</b> — ${fechaLarga(ev.date, ev.end_date)}</div>`;
+  if(ev.estado === 'p') return lugar + `<div class="empty-state"><h3>${t('Revisando resultados')}</h3>${t('World Athletics ya ha publicado los resultados. Se están leyendo para buscar a los españoles; aparecerán aquí en unas horas.')}</div>` + link;
+  if(ev.estado === 'v' || !ev.esp) return lugar + `<div class="empty-state"><h3>${t('Sin clasificación')}</h3>${t('World Athletics no ha publicado la clasificación completa de esta competición.')}</div>` + link;
+  if(!ev.esp.length) return lugar + `<div class="empty-state"><h3>${t('No compitió ningún español')}</h3>${t('Ningún atleta con nacionalidad española aparece en los resultados oficiales.')}</div>` + link;
+  const porAtleta = {};
+  ev.esp.forEach(x => (porAtleta[x.n] = porAtleta[x.n] || []).push(x));
+  return lugar + `<div class="esp-list">` + Object.entries(porAtleta).map(([n, rs]) => `
+    <div class="esp-row"><b>${esc(n)}</b>
+      <span>${rs.map(r => `${esc(td(r.ev))}${r.r && !/^final$/i.test(r.r) ? ' · ' + esc(td(r.r)) : ''}${r.pos ? ' · ' + esc(r.pos) + 'º' : ''}${r.m ? ' · ' + esc(r.m) : ''}${r.d && ev.end_date ? ' (' + fechaCorta(r.d) + ')' : ''}`).join('<br>')}</span>
+    </div>`).join('') + `</div>` + link;
+}
+
+// «60m vallas Hombres: Final, Semifinal, Ronda 1» (cada prueba una vez; sin el número de serie)
+function espPruebas(pruebas){
+  const por = {};
+  pruebas.forEach(p => {
+    const r = String(p.r || '').replace(/\s*-?\s*serie\s*\d+$/i, '').replace(/\s*-\s*$/, '').trim();
+    const l = (por[p.ev] = por[p.ev] || []);
+    if(r && !l.includes(r)) l.push(r);
+  });
+  return Object.entries(por).map(([ev, rs]) => esc(td(ev)) + (rs.length ? ': ' + rs.map(r => esc(td(r))).join(', ') : '')).join('<br>');
+}
+
+// Portada: «Españoles que compiten hoy» (desde el 1 de enero de 2027)
+function renderEspHoy(){
+  const box = document.getElementById('espHoy');
+  if(!box) return;
+  const hoy = hoyISO();
+  if(hoy < ESP_HOY_DESDE){ box.hidden = true; return; }
+  box.hidden = false;
+  const list = document.getElementById('espHoyList');
+  const d = WA.hoy && WA.hoy.date === hoy ? WA.hoy : null;
+  if(!WA.hoy){ list.innerHTML = `<div class="data-note">${t('Cargando…')}</div>`; return; }
+  if(!d){ list.innerHTML = `<div class="data-note">⏳ ${t('Participación pendiente de confirmar: todavía no hay datos oficiales de hoy.')}</div>`; return; }
+  const con = d.competiciones || [], pend = d.pendientes || [];
+  let html = '';
+  if(con.length){
+    html += `<div class="esp-hoy-grid">` + con.map(c => `
+      <a class="esp-hoy-card" href="${WA_URL(c.i)}" target="_blank" rel="noopener">
+        <span class="esp-hoy-comp">${esc(c.n)}</span>
+        <span class="esp-hoy-place">📍 ${esc(c.p || '')}</span>
+        ${c.atletas.map(a => `<span class="esp-hoy-ath"><b>${esc(a.n)}</b> ${espPruebas(a.pruebas)}</span>`).join('')}
+      </a>`).join('') + `</div>`;
+  }
+  if(pend.length){
+    const nombres = pend.slice(0, 4).map(c => esc(c.n)).join(', ') + (pend.length > 4 ? ' ' + t('y {n} más', {n: pend.length - 4}) : '');
+    html += `<div class="data-note">⏳ ${pend.length === 1 ? t('Participación pendiente de confirmar en 1 competición internacional de hoy:') : t('Participación pendiente de confirmar en {n} competiciones internacionales de hoy:', {n: pend.length})} ${nombres}.</div>`;
+  }
+  if(!con.length && !pend.length){
+    html = `<div class="data-note">${d.sin_espanoles ? t('Ningún español aparece en los datos oficiales publicados hoy.') : t('Hoy no hay competiciones internacionales en el calendario de World Athletics.')}</div>`;
+  }
+  html += `<div class="data-note">${t('Solo se muestran participaciones confirmadas por los datos oficiales de World Athletics del día.')}</div>`;
+  list.innerHTML = html;
+}
+function cargarEspHoy(){
+  if(hoyISO() < ESP_HOY_DESDE) return;
+  loadData('espanoles_hoy.json').then(d => { WA.hoy = d || {date:''}; renderEspHoy(); });
+}
+
 function renderCalendar(){
   const month = document.getElementById('calMonth').value;
   const type = document.getElementById('calType').value;
@@ -3748,16 +3896,24 @@ function renderCalendar(){
 
   const todayStr = new Date().toISOString().slice(0,10); // fecha actual real del sistema
 
-  const filtered = CALENDAR.filter(ev=>{
+  // con Localidad «Internacional» o Calendario «World Athletics»: también todo el calendario de World Athletics
+  const conWA = waQuiere(localidad, fuente);
+  if(conWA && !WA.cal) waCargar('cal', 'wa_calendario.json', renderCalendar);
+  const pool = conWA && WA.cal ? CALENDAR.concat(waSinRepetir('cal', WA.cal.items, CALENDAR)) : CALENDAR;
+  const filtered = pool.filter(ev=>{
     const evMonth = MESES[parseInt(ev.date.split('-')[1],10)-1];
     if(month && evMonth !== month) return false;
     if(localidad && getCCAA(ev.place) !== localidad) return false;
-    if(fuente && getFuenteCalendario(ev.id) !== fuente) return false;
-    if(!showPast && ((ev.end_date || ev.date) < todayStr || yaTerminada(ev))) return false;
+    if(fuente && (ev.waExtra ? 'World Athletics' : getFuenteCalendario(ev.id)) !== fuente) return false;
+    if(!showPast && ((ev.end_date || ev.date) < todayStr || (!ev.waExtra && yaTerminada(ev)))) return false;
     return true;
-  }).sort((a,b)=> a.date.localeCompare(b.date));
+  }).sort((a,b)=> a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
 
   const list = document.getElementById('calList');
+  if(conWA && !WA.cal && filtered.length === 0){
+    list.innerHTML = `<div class="data-note">${t('Cargando el calendario de World Athletics…')}</div>`;
+    return;
+  }
   if(filtered.length === 0){
     list.innerHTML = `<div class="empty-state"><h3>${t('Sin competiciones')}</h3>${t('No hay eventos que coincidan con estos filtros.')}</div>`;
     return;
@@ -3767,7 +3923,7 @@ function renderCalendar(){
     const [y,m] = ev.date.split('-');
     const head = (y+m) !== lastMonth ? `<h2 class="cal-month">${MESES[parseInt(m,10)-1]} <small>${y}</small></h2>` : '';
     lastMonth = y+m;
-    return head + calCard(ev, todayStr);
+    return head + (ev.waExtra ? waCard(ev, todayStr) : calCard(ev, todayStr));
   }).join('');
 }
 
@@ -3780,7 +3936,7 @@ function calCard(ev, todayStr){
   const w = getWatchInfo(ev.id);
   const tv = w && w.channel && !/No hay streaming/i.test(w.channel) ? td(w.channel.replace(/<[^>]+>/g, '')) : '';
   const alerta = alertaDe(ev);
-  return `<button class="cal-card ${isPast ? 'is-past' : ''} ${isToday ? 'is-today' : ''} ${alerta ? 'is-cancelled' : ''}" onclick="showCompetitionDetail('${ev.id}')">
+  return `<button class="cal-card ${isPast ? 'is-past' : ''} ${isToday ? 'is-today' : ''} ${alerta ? 'is-cancelled' : ''} ${esDeWA(ev) ? 'is-wa' : ''}" onclick="showCompetitionDetail('${ev.id}')">
     <span class="cal-when"><span class="wd">${esc(wd)}</span><span class="dd">${d}</span><span class="mm">${MESES[parseInt(m,10)-1].slice(0,3)}</span></span>
     <span class="cal-info">
       <h4>${esc(ev.name)}</h4>
@@ -4464,12 +4620,21 @@ function renderResultsSeason(){
   const fuente = document.getElementById('resFuente').value;
   const q = (document.getElementById('resSearch').value || '').trim().toLowerCase();
 
-  const filtered = resPastEvents().filter(ev=>{
+  // con Localidad «Internacional» o Calendario «World Athletics»: también todo lo disputado en World Athletics
+  const conWA = waQuiere(localidad, fuente);
+  if(conWA && !WA.res) waCargar('res', 'wa_resultados.json', renderResultsSeason);
+  let pasadas = resPastEvents();
+  if(conWA && WA.res){
+    const hoy = resToday();
+    pasadas = pasadas.concat(waSinRepetir('res', WA.res.items, pasadas.concat(CALENDAR)).filter(ev => ev.date <= hoy))
+                     .sort((a,b)=> a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  }
+  const filtered = pasadas.filter(ev=>{
     const evMonth = MESES[parseInt(ev.date.split('-')[1],10)-1];
     if(month && evMonth !== month) return false;
     if(type && ev.type !== type) return false;
     if(localidad && getCCAA(ev.place) !== localidad) return false;
-    if(fuente && getFuenteCalendario(ev.id) !== fuente) return false;
+    if(fuente && (ev.waExtra ? 'World Athletics' : getFuenteCalendario(ev.id)) !== fuente) return false;
     if(q && !(ev.name.toLowerCase().includes(q) || ev.place.toLowerCase().includes(q))) return false;
     return true;
   });
@@ -4477,6 +4642,11 @@ function renderResultsSeason(){
   const count = document.getElementById('resCount');
   const list = document.getElementById('resList');
 
+  if(conWA && !WA.res && filtered.length === 0){
+    count.style.display = 'none';
+    list.innerHTML = `<div class="data-note">${t('Cargando los resultados de World Athletics…')}</div>`;
+    return;
+  }
   if(filtered.length === 0){
     count.style.display = 'none';
     list.innerHTML = `<div class="empty-state"><h3>${t('Sin resultados')}</h3>${t('Ninguna competición disputada coincide con estos filtros.')}</div>`;
@@ -4484,7 +4654,7 @@ function renderResultsSeason(){
   }
 
   count.style.display = '';
-  const conRes = filtered.filter(ev => resultFor(ev.id) || COMPETITIONS.some(c=>c.id===ev.id && c.events.length)).length;
+  const conRes = filtered.filter(ev => (ev.waExtra && ev.esp) || resultFor(ev.id) || COMPETITIONS.some(c=>c.id===ev.id && c.events.length)).length;
   count.innerHTML = `🏁 ${t('<b>{n}</b> competiciones disputadas este año con los filtros activos · <b>{r}</b> con resultados.', {n: filtered.length, r: conRes})}`;
 
   let lastMonth = null;
@@ -4492,6 +4662,23 @@ function renderResultsSeason(){
     const [y,m,d] = ev.date.split('-');
     const head = (y+m) !== lastMonth ? `<h2 class="cal-month">${MESES[parseInt(m,10)-1]} <small>${y}</small></h2>` : '';
     lastMonth = y+m;
+    if(ev.waExtra){
+      const abierta = openResultRow === ev.id;
+      return head + `
+    <div class="comp-accordion-item">
+      <div class="cal-row is-wa" style="cursor:pointer;" data-res-id="${ev.id}">
+        <div class="cal-date"><span class="day">${d}</span>${MESES[parseInt(m,10)-1].slice(0,3).toUpperCase()} ${y}</div>
+        <div>
+          <div class="cal-name">${esc(ev.name)}</div>
+          <div class="cal-place">${esc(ev.place)} · World Athletics</div>
+        </div>
+        <div class="cal-place">${esc(typeLabel(ev.type))}</div>
+        ${waResBadge(ev)}
+        <div class="cal-arrow">${abierta?'↑':'→'}</div>
+      </div>
+      ${abierta ? `<div class="comp-accordion-body">${waResBody(ev)}</div>` : ''}
+    </div>`;
+    }
     const isIntl = ev.type === "Internacional";
     const comp = COMPETITIONS.find(c=>c.id===ev.id);
     const auto = resultFor(ev.id);
@@ -4515,7 +4702,7 @@ function renderResultsSeason(){
       </div>`;
     return head + `
     <div class="comp-accordion-item">
-      <div class="cal-row" style="cursor:pointer;" data-res-id="${ev.id}">
+      <div class="cal-row ${esDeWA(ev) ? 'is-wa' : ''}" style="cursor:pointer;" data-res-id="${ev.id}">
         <div class="cal-date"><span class="day">${d}</span>${MESES[parseInt(m,10)-1].slice(0,3).toUpperCase()} ${y}</div>
         <div>
           <div class="cal-name">${esc(ev.name)}</div>
@@ -5011,6 +5198,8 @@ async function refreshLive(){
   fillCuratedResults();
   if(live) LIVE_DATA = live;
   renderAll();
+  cargarEspHoy();   // portada: españoles que compiten hoy (desde el 1/1/2027)
+  setInterval(()=>{ if(!document.hidden) cargarEspHoy(); }, 10 * 60 * 1000);
   setInterval(()=>{ if(!document.hidden) refreshLive(); }, LIVE_REFRESH_MS);
   // cada 15 s se mira el reloj: una competición entra en En directo justo a su hora de salida
   setInterval(()=>{ if(!document.hidden){ renderLive(); refreshTicker(); } }, 15 * 1000);

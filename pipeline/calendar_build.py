@@ -347,7 +347,11 @@ def build(http, health):
     lists.append(health.run("avaibook", "AvaiBook (Runvasport)", timers.avaibook_events, http, expect_min=1) or
                  _previous("AvaiBook (Runvasport)"))
     lists.append(health.run("avaibook_upcoming", "Runvasport · próximas", timers.avaibook_upcoming, http, expect_min=0) or [])
+    antes = {x["id"] for x in (load_json("calendar.json", {}) or {}).get("items", [])}
     items = merge(lists)
+    # World Athletics también lista muchas pruebas en España: el calendario nacional no crece por ellas
+    # (solo se quedan si ya estaban o si son la misma cita que otra fuente; las de fuera, todas las «de nivel»)
+    items[:] = [x for x in items if x.get("intl") or x.get("sources") != ["World Athletics"] or x["id"] in antes]
     health.run("rfea_detail", "RFEA · fichas de competición", enrich_rfea, http, items, health, expect_min=0)
     health.run("rfealive", "RFEA Live · horarios", add_times, http, items, health, expect_min=0)
     health.run("adoc", "ADOC · pruebas asociadas", tag_adoc, http, items, expect_min=5)

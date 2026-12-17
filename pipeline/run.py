@@ -13,7 +13,7 @@ import os
 import sys
 import time
 
-from . import backfill, calendar_build, highlights, live, podcast, porra, previas, ranking, results, static_pages
+from . import backfill, calendar_build, highlights, live, podcast, porra, previas, ranking, results, static_pages, wa_mundo
 from .common import Health, Http, load_json, save_json, iso_now
 
 
@@ -31,8 +31,18 @@ def daily():
     health.run("ranking", "Ranking RFEA (aire libre y pista cubierta)", ranking.run, h, health, expect_min=20)
     health.run("podcast", "Pódcast (último programa en Spotify)", podcast.run, h, health)
     health.run("porra", "Porra Valencia (entry list y podio español)", porra.run, h, health, expect_min=0)
+    _wa_mundo(h, health, budget=400)
     live.plan(items)
     health.save()
+
+
+def _wa_mundo(h, health, budget):
+    """World Athletics fuera de España: calendario completo, resultados con españoles y españoles de hoy."""
+    health.run("wa_mundo_cal", "World Athletics · calendario completo", wa_mundo.calendario, h, health, expect_min=500)
+    health.run("wa_resultados", "World Athletics · resultados con españoles", wa_mundo.resultados, h, health,
+               budget=budget, expect_min=0)
+    health.run("espanoles_hoy", "World Athletics · españoles que compiten hoy", wa_mundo.espanoles_hoy, h, health,
+               expect_min=0)
 
 
 def ranking_only():
@@ -45,6 +55,7 @@ def results_only():
     h, health = Http(), Health()
     items = _items()
     health.run("results", "Resultados (todas las fuentes)", results.sweep, h, items, health, expect_min=0)
+    _wa_mundo(h, health, budget=120)
     health.run("podcast", "Pódcast (último programa en Spotify)", podcast.run, h, health)
     health.run("porra", "Porra Valencia (entry list y podio español)", porra.run, h, health, expect_min=0)
     health.save()

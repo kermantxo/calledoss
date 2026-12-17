@@ -447,7 +447,7 @@ class Finder:
     def wa_year(self):
         if getattr(self, "_wa", None) is None:
             try:
-                self._wa = worldathletics.calendar(self.http, start=START, end=today().isoformat())
+                self._wa = worldathletics.calendar(self.http, start=START, end=today().isoformat(), past=True)
             except Exception:
                 self._wa = []
         return self._wa

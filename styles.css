@@ -1312,3 +1312,29 @@ a.home-card{text-decoration:none;color:inherit;}
 .clas-porra{padding:0 14px 14px 60px;display:grid;gap:8px;font-size:15px;line-height:1.4;}
 .clas-med{display:block;color:var(--gray);font-size:14px;}
 @media (max-width:480px){ .clas-porra{padding-left:14px;} }
+
+/* ---------- WORLD ATHLETICS: sus competiciones van en azul ---------- */
+:root{--wa:#24508F; --wa-tint:#E5ECF6;}
+a.cal-card{text-decoration:none;color:inherit;}
+.cal-card.is-wa .cal-when{background:var(--wa);}
+.cal-card.is-wa.is-past .cal-when{background:var(--gray-dim);}
+.cal-card.is-wa.is-today{outline-color:var(--wa);}
+.wa-tag{--c:var(--wa);color:var(--wa);}
+.cal-row.is-wa{box-shadow:inset 4px 0 0 var(--wa);}
+.cal-row.is-wa .cal-date{color:var(--wa);}
+.tag.wa{color:var(--wa);border-color:#b9c8e0;background:var(--wa-tint);}
+.esp-list{display:grid;gap:8px;margin:10px 0;}
+.esp-row{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:12px;padding:10px 12px;background:var(--wa-tint);border-radius:var(--radius);font-size:15px;line-height:1.35;}
+.esp-row b{color:var(--ink);}
+@media (max-width:600px){ .esp-row{grid-template-columns:1fr;gap:4px;} }
+
+/* Portada: españoles que compiten hoy */
+.esp-hoy{margin-bottom:8px;}
+.esp-hoy[hidden]{display:none;}
+.esp-hoy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:12px;}
+.esp-hoy-card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-top:6px solid var(--wa);text-decoration:none;color:inherit;}
+.esp-hoy-card:hover{transform:translateY(-2px);}
+.esp-hoy-comp{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.03em;line-height:1;color:var(--ink);}
+.esp-hoy-place{color:var(--gray);font-size:14px;}
+.esp-hoy-ath{font-size:15px;line-height:1.35;}
+.esp-hoy-ath b{display:block;color:var(--wa);}
