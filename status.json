@@ -54,9 +54,9 @@
   },
   "rfealive": {
    "label": "RFEA Live · horarios",
-   "last_run": "2026-12-17T21:21:02+01:00",
+   "last_run": "2026-12-17T21:47:23+01:00",
    "ok": true,
-   "last_ok": "2026-12-17T21:22:02+01:00",
+   "last_ok": "2026-12-17T21:48:12+01:00",
    "fails_in_a_row": 0,
    "last_count": 93
   },
@@ -106,9 +106,9 @@
   },
   "previas": {
    "label": "Previas (listas de inscritos)",
-   "last_run": "2026-12-17T21:22:02+01:00",
+   "last_run": "2026-12-17T21:48:12+01:00",
    "ok": true,
-   "last_ok": "2026-12-17T21:46:38+01:00",
+   "last_ok": "2026-12-17T22:12:14+01:00",
    "fails_in_a_row": 0,
    "last_count": 16
   },
@@ -150,9 +150,9 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-17T21:46:38+01:00",
+   "last_run": "2026-12-17T22:12:14+01:00",
    "ok": true,
-   "last_ok": "2026-12-17T21:46:39+01:00",
+   "last_ok": "2026-12-17T22:12:14+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   },
@@ -673,5 +673,5 @@
    "msg": "Búsqueda de podios de 'VIII Cross Nacional Aniversario Alcalá Patrimonio Mundial': expected string or bytes-like object, got 'list'"
   }
  ],
- "updated": "2026-12-17T21:46:39+01:00"
+ "updated": "2026-12-17T22:12:14+01:00"
 }
