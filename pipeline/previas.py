@@ -867,7 +867,7 @@ def run(http, health, items):
                 health.note("previas", "warning", "Edición anterior de '%s': %s" % (it["name"], e))
         entry = {"id": it["id"], "name": it["name"], "date": it["date"], "end_date": it.get("end_date"),
                  "place": it.get("place", ""), "type": it.get("type"), "links": it.get("links", {}),
-                 "checked": iso_now(), "race_day": it["date"] <= t.isoformat() <= (it.get("end_date") or it["date"])}
+                 "checked": iso_now(), "lista_completa": bool(extra and extra.get("lista_completa")), "race_day": it["date"] <= t.isoformat() <= (it.get("end_date") or it["date"])}
         if not rows:
             old = prev_by.get(it["id"])
             if old and old.get("status") == "publicados":

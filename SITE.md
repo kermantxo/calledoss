@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 18/12/2026: **V Trofeu Nadal (Castellón, 19/12): lista completa.** Los 211 inscritos de la lista definitiva oficial del club organizador, prueba a prueba con sus marcas. Nueva opción `lista_completa` en `pipeline/extra_entries.json`: la previa muestra «Inscritos · lista oficial completa» en vez de «Atletas a destacar».
 - 17/12/2026: **Calendario muestra la previa completa.** Al abrir una carrera en Calendario salen ya los atletas destacados / inscritos (lo mismo que en Próximas), en vez del aviso «Previa disponible en Próximas».
 - 17/12/2026: **San Silvestre de León (27/12): inscritos anunciados.** Del Instagram oficial de la carrera: Fernando Carro, Mariano García y Marta García (en `pipeline/extra_entries.json`).
 - 17/12/2026: **En directo: «Españoles hoy en World Athletics».** Los días con competiciones de World Athletics fuera de España en las que hay españoles, arriba de En directo sale una tarjeta por competición con cada español y su prueba (y ronda). Fuentes: los datos oficiales del día de World Athletics y, en competiciones de un solo día, la lista oficial de inscritos. Si no hay españoles, no sale. Se actualiza con el directo (como mucho cada 15 minutos) y cada hora.

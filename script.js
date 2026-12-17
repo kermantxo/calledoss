@@ -5222,7 +5222,7 @@ function previaBody(p){
     .filter(e => e.M.length || e.F.length || e.otros.length)
     .sort((a, b) => (/(é|e)lite/i.test(b.name) ? 1 : 0) - (/(é|e)lite/i.test(a.name) ? 1 : 0));   // la élite, primero
   const conElite = evs.some(e => [...e.M, ...e.F, ...e.otros].some(a => (a.reasons||[]).some(t => t.startsWith('Dorsal de élite'))));
-  return `<div class="data-note">⭐ <b>${t('Atletas a destacar')}</b> · ${p.n_inscritos ? t('no son los únicos: hay {n} inscritos en total', {n: p.n_inscritos}) : t('élite anunciada (la lista completa de inscritos no es pública)')}
+  return `<div class="data-note">⭐ <b>${p.lista_completa ? t('Inscritos') : t('Atletas a destacar')}</b> · ${p.lista_completa ? t('lista oficial completa de inscritos') : p.n_inscritos ? t('no son los únicos: hay {n} inscritos en total', {n: p.n_inscritos}) : t('élite anunciada (la lista completa de inscritos no es pública)')}
       ${conElite ? '<br>🏅 ' + t('Incluye a los favoritos con <b>dorsal de élite</b> asignado por la organización (la lista no indica la nacionalidad).') : ''} · ${t('actualizado')} ${p.updated ? fechaCorta(p.updated.slice(0,10)) + ' ' + horaDe(p.updated) : ''}
       ${ch.altas || ch.bajas ? `<br>${t('Cambios desde la última revisión: <b>+{altas}</b> altas, <b>−{bajas}</b> bajas', {altas: ch.altas||0, bajas: ch.bajas||0})}` : ''}
       ${(ch.altas_destacadas||[]).length ? `<br>⭐ ${t('Nuevos destacados:')} ${ch.altas_destacadas.map(esc).join(', ')}` : ''}

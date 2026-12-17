@@ -5619,5 +5619,1704 @@
     "bib": 3
    }
   ]
+ },
+ "rfea-2026-12-19-v-trofeu-nadal": {
+  "_fuente": "Listado DEFINITIVO de inscritos al V Trofeu Nadal (Circular 70/26, 16/12/2026), PDF enlazado desde la web del club organizador (atletismecastello.es/trofeu-nadal). Todos los atletas, prueba a prueba, en el orden de la lista; 'bib' es ese orden. Sin liebres. Marcas: MMP (personal) y MMT (temporada) de la lista. No se guardan licencia ni fecha de nacimiento.",
+  "fuente": [
+   "https://drive.google.com/file/d/1pkMIToLhlRQfKyYtOv14nT_Z-VXtKF1R/view"
+  ],
+  "solo_anunciados": true,
+  "lista_completa": true,
+  "max_por_sexo": 40,
+  "atletas": [
+   {
+    "name": "Lamin Mballow",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 1
+   },
+   {
+    "name": "Luca Stivan Kreimbulhr",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 7.32",
+    "bib": 2
+   },
+   {
+    "name": "Wisdom Momodu Momodu",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.63",
+    "bib": 3
+   },
+   {
+    "name": "Cesar Jara Hueso",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Cordoba Patrimonio C.A.C.",
+    "note": "Mejor marca personal: 7.10 · esta temporada: 7.18",
+    "bib": 4
+   },
+   {
+    "name": "Siro Marzo Guillamon",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.79",
+    "bib": 5
+   },
+   {
+    "name": "Pablo Gomez Bengoechea",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 9.20",
+    "bib": 6
+   },
+   {
+    "name": "Daniel Claramonte Almela",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.48",
+    "bib": 7
+   },
+   {
+    "name": "Iker Albalate Miralles",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.20",
+    "bib": 8
+   },
+   {
+    "name": "Manuel Balada Brisach",
+    "sex": "M",
+    "event": "60m masculino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Marca: 8.31",
+    "bib": 9
+   },
+   {
+    "name": "Yassir Segura Chadli",
+    "sex": "M",
+    "event": "400m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 52.18",
+    "bib": 10
+   },
+   {
+    "name": "Oscar Marco Cabedo",
+    "sex": "M",
+    "event": "400m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 55.60",
+    "bib": 11
+   },
+   {
+    "name": "Lucas Domingo-arnau Laguna",
+    "sex": "M",
+    "event": "400m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 55.03",
+    "bib": 12
+   },
+   {
+    "name": "Jose Pascual Martinez Albert",
+    "sex": "M",
+    "event": "400m masculino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 51.01 · esta temporada: 54.25",
+    "bib": 13
+   },
+   {
+    "name": "Iker Gomez Garza",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "CA Poblats Maritims",
+    "note": "Mejor marca personal: 8:25.30",
+    "bib": 14
+   },
+   {
+    "name": "Ferran Reig Penades",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "CAVA-Ontinyent-Stocklogistic",
+    "note": "Mejor marca personal: 8:31.85",
+    "bib": 15
+   },
+   {
+    "name": "Marco Garcia Torres",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Atletisme Dianium",
+    "note": "Mejor marca personal: 8:35.79 · esta temporada: 8:43.54",
+    "bib": 16
+   },
+   {
+    "name": "Jose Manuel Garcia Navarro",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Ohmio Arahal",
+    "note": "Mejor marca personal: 8:38.71",
+    "bib": 17
+   },
+   {
+    "name": "Oriol Saborit Cervera",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 8:39.81",
+    "bib": 18
+   },
+   {
+    "name": "Manel Vaño Alcaraz",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "CAVA-Ontinyent-Stocklogistic",
+    "note": "Mejor marca personal: 8:39.92",
+    "bib": 19
+   },
+   {
+    "name": "Ivan Muñoz Lacedon",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "CA Safor-Teika",
+    "note": "Marca: 8:40.93",
+    "bib": 20
+   },
+   {
+    "name": "Jordi Peris Roures",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 8:51.90",
+    "bib": 21
+   },
+   {
+    "name": "Ruben Roig Diago",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 9:14.85",
+    "bib": 22
+   },
+   {
+    "name": "Youssef Azzouzi Benchadli",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 9:08.03",
+    "bib": 23
+   },
+   {
+    "name": "Samuel Gimenez Salgado",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 9:39.52",
+    "bib": 24
+   },
+   {
+    "name": "Jan Queral Marti",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "UA Montsià",
+    "note": "Marca: 9:17.77",
+    "bib": 25
+   },
+   {
+    "name": "Marc Macian Monzo",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 9:27.47",
+    "bib": 26
+   },
+   {
+    "name": "Alexandre Navarro Forgo",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "C.A.Vila-real",
+    "note": "Mejor marca personal: 10:23.78",
+    "bib": 27
+   },
+   {
+    "name": "Jose Ignacio Aledo Romera",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Atletismo Albacete",
+    "note": "Mejor marca personal: 9:14.01",
+    "bib": 28
+   },
+   {
+    "name": "Alejandro Benages Ibañez",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "INDEPENDIENTE",
+    "note": "Mejor marca personal: 9:07.22 · esta temporada: 9:08.41",
+    "bib": 29
+   },
+   {
+    "name": "Luciano Calderon Lamaison",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 10:08.86",
+    "bib": 30
+   },
+   {
+    "name": "Joan Buigues Garcia",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Atletisme Dianium",
+    "note": "Mejor marca personal: 9:10.28",
+    "bib": 31
+   },
+   {
+    "name": "Marcos Luque Cabello",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "CA Silla",
+    "note": "Mejor marca personal: 9:12.29 · esta temporada: 9:27.31",
+    "bib": 32
+   },
+   {
+    "name": "Ruben Muñoz Muñoz",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "CA Quart de Poblet",
+    "note": "Marca: 9:23.09",
+    "bib": 33
+   },
+   {
+    "name": "Ricard Perez Miró",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Atletisme Dianium",
+    "note": "Mejor marca personal: 9:24.29",
+    "bib": 34
+   },
+   {
+    "name": "Pere Rodrigo Hernandez De Alba",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Metaesport Riba-Roja Turia",
+    "note": "Mejor marca personal: 9:21.04",
+    "bib": 35
+   },
+   {
+    "name": "Vicent Aragón Chabrera",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 36
+   },
+   {
+    "name": "Gabriel Cuesta Granero",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "CA Poblats Maritims",
+    "note": "Mejor marca personal: 10:10.18 · esta temporada: 10:13.20",
+    "bib": 37
+   },
+   {
+    "name": "Victor Nuez Escribano",
+    "sex": "M",
+    "event": "3.000m masculino",
+    "club": "CA Poblats Maritims",
+    "note": "Sin marca previa en la lista",
+    "bib": 38
+   },
+   {
+    "name": "Ivan Carles Quesada",
+    "sex": "M",
+    "event": "Altura masculino",
+    "club": "C.A. Torrent",
+    "note": "Mejor marca personal: 2.04",
+    "bib": 39
+   },
+   {
+    "name": "Alvaro Abad Bustos",
+    "sex": "M",
+    "event": "Altura masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 1.69",
+    "bib": 40
+   },
+   {
+    "name": "Marco Trasobares Alvarez",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "C. A. Sant Joan",
+    "note": "Mejor marca personal: 4.80",
+    "bib": 41
+   },
+   {
+    "name": "Hugo Mones Molina",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "C.E.Vinaros",
+    "note": "Mejor marca personal: 4.40",
+    "bib": 42
+   },
+   {
+    "name": "Ismael Gonzalez Agramunt",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "INDEPENDIENTE",
+    "note": "Mejor marca personal: 3.90",
+    "bib": 43
+   },
+   {
+    "name": "Alejandro Mundo Ortiz",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 3.75",
+    "bib": 44
+   },
+   {
+    "name": "Nicolas Cosmen Nuñez",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 3.90",
+    "bib": 45
+   },
+   {
+    "name": "Adrian Caudet Pedrajas",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 4.10",
+    "bib": 46
+   },
+   {
+    "name": "Gaspar Mateu Carceller",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 5.10 · esta temporada: 4.20",
+    "bib": 47
+   },
+   {
+    "name": "Jose Miguel Martinez Manzanera",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 4.71 · esta temporada: 4.30",
+    "bib": 48
+   },
+   {
+    "name": "José Miguel Beltran Montolio",
+    "sex": "M",
+    "event": "Pértiga masculino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 2.80",
+    "bib": 49
+   },
+   {
+    "name": "Victor Souza Del Valle",
+    "sex": "M",
+    "event": "Longitud masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.03",
+    "bib": 50
+   },
+   {
+    "name": "Angel Negre Casanova",
+    "sex": "M",
+    "event": "Longitud masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.25 · esta temporada: 7.24",
+    "bib": 51
+   },
+   {
+    "name": "Ferran Ramirez Mestre",
+    "sex": "M",
+    "event": "Longitud masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.53 · esta temporada: 7.48",
+    "bib": 52
+   },
+   {
+    "name": "Siro Marzo Guillamon",
+    "sex": "M",
+    "event": "Longitud masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 5.05",
+    "bib": 53
+   },
+   {
+    "name": "Marti Adell Ferras",
+    "sex": "M",
+    "event": "Longitud masculino",
+    "club": "Trops-Cueva de Nerja",
+    "note": "Mejor marca personal: 7.74 · esta temporada: 7.52",
+    "bib": 54
+   },
+   {
+    "name": "Daniel Claramonte Almela",
+    "sex": "M",
+    "event": "Longitud masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 6.16",
+    "bib": 55
+   },
+   {
+    "name": "Pedro Carbonell Balbastre",
+    "sex": "M",
+    "event": "Longitud masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.09 · esta temporada: 6.87",
+    "bib": 56
+   },
+   {
+    "name": "Daniel Andres Folch",
+    "sex": "M",
+    "event": "Longitud masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 4.86",
+    "bib": 57
+   },
+   {
+    "name": "Alex Lopez Hernandez",
+    "sex": "M",
+    "event": "Triple Salto masculino",
+    "club": "C.A. Torrent",
+    "note": "Mejor marca personal: 15.84 · esta temporada: 15.79",
+    "bib": 58
+   },
+   {
+    "name": "Asier Vidal Negre",
+    "sex": "M",
+    "event": "Triple Salto masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 14.08",
+    "bib": 59
+   },
+   {
+    "name": "Manuel Balada Brisach",
+    "sex": "M",
+    "event": "Triple Salto masculino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 11.34 · esta temporada: 10.92",
+    "bib": 60
+   },
+   {
+    "name": "Urko Cardiel Ferro",
+    "sex": "M",
+    "event": "Peso (5kg) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 61
+   },
+   {
+    "name": "Oscar Aicart Bellido",
+    "sex": "M",
+    "event": "Peso (7,260kg) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 11.63",
+    "bib": 62
+   },
+   {
+    "name": "Urko Cardiel Ferro",
+    "sex": "M",
+    "event": "Disco (1,5kg) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 63
+   },
+   {
+    "name": "Mateo Miguel Rubio Riveres",
+    "sex": "M",
+    "event": "Disco (1,750kg) masculino",
+    "club": "Zaragoza atletismo",
+    "note": "Sin marca previa en la lista",
+    "bib": 64
+   },
+   {
+    "name": "Daniel Citores Gimeno",
+    "sex": "M",
+    "event": "Disco (1kg) masculino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 35.49",
+    "bib": 65
+   },
+   {
+    "name": "Aleix Camats Garcia",
+    "sex": "M",
+    "event": "Disco (2kg) masculino",
+    "club": "CA Igualada",
+    "note": "Mejor marca personal: 55.77 · esta temporada: 55.04",
+    "bib": 66
+   },
+   {
+    "name": "Gaspar Mateu Carceller",
+    "sex": "M",
+    "event": "Disco (2kg) masculino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 28.44 · esta temporada: 27.36",
+    "bib": 67
+   },
+   {
+    "name": "Daniel Gonzalez Zacares",
+    "sex": "M",
+    "event": "Martillo (5kg) masculino",
+    "club": "Club de Correr el Garbí",
+    "note": "Mejor marca personal: 65.64",
+    "bib": 68
+   },
+   {
+    "name": "Hugo De La Chica Rasadean",
+    "sex": "M",
+    "event": "Martillo (5kg) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 54.54",
+    "bib": 69
+   },
+   {
+    "name": "Carlos Aicart Bellido",
+    "sex": "M",
+    "event": "Martillo (5kg) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 70
+   },
+   {
+    "name": "Nicolas Moreno Martinez",
+    "sex": "M",
+    "event": "Martillo (6kg) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 62.55",
+    "bib": 71
+   },
+   {
+    "name": "Javier Paya Rico",
+    "sex": "M",
+    "event": "Martillo (6kg) masculino",
+    "club": "Centre Esp. Colivenc",
+    "note": "Mejor marca personal: 52.64",
+    "bib": 72
+   },
+   {
+    "name": "Yasmani Fernandez Verdura",
+    "sex": "M",
+    "event": "Martillo (7,260kg) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 75.43 · esta temporada: 74.92",
+    "bib": 73
+   },
+   {
+    "name": "Gabriele Cervellera",
+    "sex": "M",
+    "event": "Jabalina (600g) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 32.84",
+    "bib": 74
+   },
+   {
+    "name": "Xurxo Perez Gonzalez",
+    "sex": "M",
+    "event": "Jabalina (600g) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 38.66",
+    "bib": 75
+   },
+   {
+    "name": "Pau Sales Forcada",
+    "sex": "M",
+    "event": "Jabalina (800g) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 76
+   },
+   {
+    "name": "Enrique Safont Montes",
+    "sex": "M",
+    "event": "Jabalina (800g) masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 43.63",
+    "bib": 77
+   },
+   {
+    "name": "Ivan Casco Vorobiev",
+    "sex": "M",
+    "event": "3.000m Marcha masculino",
+    "club": "CA Safor-Teika",
+    "note": "Marca: 13:33.29",
+    "bib": 78
+   },
+   {
+    "name": "Daniel Jimeno Rivera",
+    "sex": "M",
+    "event": "3.000m Marcha masculino",
+    "club": "Alcampo Scorpio 71",
+    "note": "Marca: 11:58.48",
+    "bib": 79
+   },
+   {
+    "name": "Gabriel Gonzalez Perez",
+    "sex": "M",
+    "event": "3.000m Marcha masculino",
+    "club": "Alcampo Scorpio 71",
+    "note": "Marca: 12:07.65",
+    "bib": 80
+   },
+   {
+    "name": "Xurxo Perez Gonzalez",
+    "sex": "M",
+    "event": "3.000m Marcha masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 14:15.80",
+    "bib": 81
+   },
+   {
+    "name": "Daniel Monfort Moreno",
+    "sex": "M",
+    "event": "3.000m Marcha masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 11:18.60",
+    "bib": 82
+   },
+   {
+    "name": "Alex Del Peral Fink",
+    "sex": "M",
+    "event": "3.000m Marcha masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 14:39.59",
+    "bib": 83
+   },
+   {
+    "name": "Ivan Adsuara Sales",
+    "sex": "M",
+    "event": "3.000m Marcha masculino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 13:32.76",
+    "bib": 84
+   },
+   {
+    "name": "Olga Lamelas Cabello",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 8.67 · esta temporada: 8.68",
+    "bib": 85
+   },
+   {
+    "name": "Nora Martinez Rodriguez",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "A.D. Marathon",
+    "note": "Mejor marca personal: 7.96 · esta temporada: 8.50",
+    "bib": 86
+   },
+   {
+    "name": "Andrea Renau Telo",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Diputación Valencia C.A.",
+    "note": "Mejor marca personal: 8.00",
+    "bib": 87
+   },
+   {
+    "name": "Alba Parra Monzo",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 8.53",
+    "bib": 88
+   },
+   {
+    "name": "Marina Ming Ibañez Tomas",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "CA Safor-Teika",
+    "note": "Mejor marca personal: 8.04 · esta temporada: 8.05",
+    "bib": 89
+   },
+   {
+    "name": "Carla Cruz Benlloch",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.51",
+    "bib": 90
+   },
+   {
+    "name": "Neus Safont Lamelas",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 7.97",
+    "bib": 91
+   },
+   {
+    "name": "Irina Pons Muñoz",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 8.45",
+    "bib": 92
+   },
+   {
+    "name": "Carmen Ramo Lopez",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 8.14",
+    "bib": 93
+   },
+   {
+    "name": "Raquel Gasco Martinez",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 8.30 · esta temporada: 8.60",
+    "bib": 94
+   },
+   {
+    "name": "Ainara Cordova Zaragoza",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 7.95",
+    "bib": 95
+   },
+   {
+    "name": "Alma Centelles Pitarch",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 8.57",
+    "bib": 96
+   },
+   {
+    "name": "Telma Balaguer Santamaría",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 8.57",
+    "bib": 97
+   },
+   {
+    "name": "Laura Alcaraz Campos",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 8.23",
+    "bib": 98
+   },
+   {
+    "name": "Ana Font Cardona",
+    "sex": "F",
+    "event": "60m femenino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 9.36 · esta temporada: 9.65",
+    "bib": 99
+   },
+   {
+    "name": "Olga Lamelas Cabello",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 28.93 · esta temporada: 29.01",
+    "bib": 100
+   },
+   {
+    "name": "Andrea Renau Telo",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "Diputación Valencia C.A.",
+    "note": "Mejor marca personal: 25.66",
+    "bib": 101
+   },
+   {
+    "name": "Carla Cruz Benlloch",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 25.46",
+    "bib": 102
+   },
+   {
+    "name": "Neus Safont Lamelas",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 26.35 · esta temporada: 26.46",
+    "bib": 103
+   },
+   {
+    "name": "Carmen Ramo Lopez",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 104
+   },
+   {
+    "name": "Raquel Gasco Martinez",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 105
+   },
+   {
+    "name": "Laura Alcaraz Campos",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 28.48",
+    "bib": 106
+   },
+   {
+    "name": "Noa Arlandis Bernet",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "INDEPENDIENTE",
+    "note": "Mejor marca personal: 25.99 · esta temporada: 26.10",
+    "bib": 107
+   },
+   {
+    "name": "Ana Font Cardona",
+    "sex": "F",
+    "event": "200m femenino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Marca: 30.89",
+    "bib": 108
+   },
+   {
+    "name": "Sara Sanchez Arboleda",
+    "sex": "F",
+    "event": "400m femenino",
+    "club": "CA Safor-Teika",
+    "note": "Mejor marca personal: 59.16",
+    "bib": 109
+   },
+   {
+    "name": "Salma Gueddar Mayordomo",
+    "sex": "F",
+    "event": "400m femenino",
+    "club": "CA Safor-Teika",
+    "note": "Mejor marca personal: 1:00.36",
+    "bib": 110
+   },
+   {
+    "name": "Alba Hakaj Fabra",
+    "sex": "F",
+    "event": "400m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 1:08.56",
+    "bib": 111
+   },
+   {
+    "name": "Aitana Moscardo Garcia",
+    "sex": "F",
+    "event": "400m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 57.66",
+    "bib": 112
+   },
+   {
+    "name": "Noa Arlandis Bernet",
+    "sex": "F",
+    "event": "400m femenino",
+    "club": "INDEPENDIENTE",
+    "note": "Mejor marca personal: 58.96 · esta temporada: 59.75",
+    "bib": 113
+   },
+   {
+    "name": "Nara Elipe Esteller",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 9:27.58",
+    "bib": 114
+   },
+   {
+    "name": "Nadia Soto Perez",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 9:37.27 · esta temporada: 10:02.95",
+    "bib": 115
+   },
+   {
+    "name": "Lydia Jimenez Ortega",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Metaesport Riba-Roja Turia",
+    "note": "Mejor marca personal: 9:45.49",
+    "bib": 116
+   },
+   {
+    "name": "Alexa Gimenez Barber",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Metaesport Riba-Roja Turia",
+    "note": "Mejor marca personal: 9:46.95",
+    "bib": 117
+   },
+   {
+    "name": "Irene Andujar Martinez",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Grupo Alcaraz",
+    "note": "Mejor marca personal: 9:54.11",
+    "bib": 118
+   },
+   {
+    "name": "Sara Masanet Miro",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Atletismo Alcoy",
+    "note": "Mejor marca personal: 10:01.04",
+    "bib": 119
+   },
+   {
+    "name": "Ines Marin Domingo",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Metaesport Riba-Roja Turia",
+    "note": "Sin marca previa en la lista",
+    "bib": 120
+   },
+   {
+    "name": "Júlia Baldó Molina",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "CAVA-Ontinyent-Stocklogistic",
+    "note": "Mejor marca personal: 10:15.34 · esta temporada: 11:01.76",
+    "bib": 121
+   },
+   {
+    "name": "Marta Beltran Pesudo",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 10:18.50 · esta temporada: 10:21.99",
+    "bib": 122
+   },
+   {
+    "name": "Eva Alberola Bautista",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Diputación Valencia C.A.",
+    "note": "Mejor marca personal: 10:35.69 · esta temporada: 10:52.37",
+    "bib": 123
+   },
+   {
+    "name": "Paula Mallol Fortea",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 10:30.25",
+    "bib": 124
+   },
+   {
+    "name": "Mar Garcia Muñoz",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 10:32.69 · esta temporada: 10:44.85",
+    "bib": 125
+   },
+   {
+    "name": "Salette Bernal Machado",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Diputación Valencia C.A.",
+    "note": "Mejor marca personal: 10:32.90 · esta temporada: 10:52.65",
+    "bib": 126
+   },
+   {
+    "name": "Balma Tena Reula",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 11:01.71",
+    "bib": 127
+   },
+   {
+    "name": "Vega Sos Falomir",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Metaesport Riba-Roja Turia",
+    "note": "Sin marca previa en la lista",
+    "bib": 128
+   },
+   {
+    "name": "Sara Janane Barkalil",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 10:24.22 · esta temporada: 10:33.80",
+    "bib": 129
+   },
+   {
+    "name": "Pilar Rojo Piñeiro",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Riazor Coruña",
+    "note": "Marca: 10:13.62",
+    "bib": 130
+   },
+   {
+    "name": "Lidia Lacal Muñoz",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Metaesport Riba-Roja Turia",
+    "note": "Mejor marca personal: 10:33.39",
+    "bib": 131
+   },
+   {
+    "name": "Mª Isabel Sanchez-pascuala Callau",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "C.A. Carnicas Serrano",
+    "note": "Mejor marca personal: 10:43.88",
+    "bib": 132
+   },
+   {
+    "name": "Lucia Gil Vidagany",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Metaesport Riba-Roja Turia",
+    "note": "Mejor marca personal: 10:48.86",
+    "bib": 133
+   },
+   {
+    "name": "Daniela López Ángel",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "CAVA-Ontinyent-Stocklogistic",
+    "note": "Mejor marca personal: 10:55.36",
+    "bib": 134
+   },
+   {
+    "name": "Blanca Garcia Dominguez",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 11:02.22",
+    "bib": 135
+   },
+   {
+    "name": "Mireia Crespo Fabado",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Metaesport Riba-Roja Turia",
+    "note": "Mejor marca personal: 10:45.82 · esta temporada: 11:08.43",
+    "bib": 136
+   },
+   {
+    "name": "Rocio Sabater Muñoz",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 11:43.03",
+    "bib": 137
+   },
+   {
+    "name": "Clara Broch Serrano",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 11:58.13",
+    "bib": 138
+   },
+   {
+    "name": "Nina Kudrynska",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "CA Poblats Maritims",
+    "note": "Mejor marca personal: 12:10.97",
+    "bib": 139
+   },
+   {
+    "name": "Iryna Viazmikina",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "CA Poblats Maritims",
+    "note": "Sin marca previa en la lista",
+    "bib": 140
+   },
+   {
+    "name": "Isabel Roig Talaero",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 13:35.39",
+    "bib": 141
+   },
+   {
+    "name": "Lucia Marco Cabedo",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 12:58.36",
+    "bib": 142
+   },
+   {
+    "name": "Claudia Martinez Soriano",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Atletica Turolense",
+    "note": "Sin marca previa en la lista",
+    "bib": 143
+   },
+   {
+    "name": "Daniella Vaquero Chiva",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 12:13.09",
+    "bib": 144
+   },
+   {
+    "name": "Carla Mestre Carbo",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "CA Safor-Teika",
+    "note": "Sin marca previa en la lista",
+    "bib": 145
+   },
+   {
+    "name": "Anna Caravaca Sala",
+    "sex": "F",
+    "event": "3.000m femenino",
+    "club": "Atletisme Dianium",
+    "note": "Marca: 12:55.13",
+    "bib": 146
+   },
+   {
+    "name": "Ariana Gomez Llop",
+    "sex": "F",
+    "event": "Altura femenino",
+    "club": "CA Safor-Teika",
+    "note": "Mejor marca personal: 1.74",
+    "bib": 147
+   },
+   {
+    "name": "Lucia Gonzalez Burdachova",
+    "sex": "F",
+    "event": "Altura femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 1.56 · esta temporada: 1.55",
+    "bib": 148
+   },
+   {
+    "name": "Sara Felip Carbonell",
+    "sex": "F",
+    "event": "Altura femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 1.70 · esta temporada: 1.66",
+    "bib": 149
+   },
+   {
+    "name": "Laura Alegre Punzano",
+    "sex": "F",
+    "event": "Altura femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 1.81 · esta temporada: 1.80",
+    "bib": 150
+   },
+   {
+    "name": "Dea Koycheva Georgieva",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "CA La Nucia CAB",
+    "note": "Mejor marca personal: 3.32",
+    "bib": 151
+   },
+   {
+    "name": "Anne Alos Palomero",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "C. A. Sant Joan",
+    "note": "Mejor marca personal: 3.50 · esta temporada: 3.35",
+    "bib": 152
+   },
+   {
+    "name": "Vega Martinez-herrada Perez",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "Juventud Atletica Elche",
+    "note": "Mejor marca personal: 3.91",
+    "bib": 153
+   },
+   {
+    "name": "Carla Torrent Cosa",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 2.80",
+    "bib": 154
+   },
+   {
+    "name": "Deva Sanchez Rodriguez",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 2.70",
+    "bib": 155
+   },
+   {
+    "name": "Alessia Valentina Perez Melendez",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 3.71",
+    "bib": 156
+   },
+   {
+    "name": "Elena Fuente Rovira",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 2.60",
+    "bib": 157
+   },
+   {
+    "name": "Sandra Alcodori Navarro",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 3.10 · esta temporada: 3.05",
+    "bib": 158
+   },
+   {
+    "name": "Eva Sorli Chueca",
+    "sex": "F",
+    "event": "Pértiga femenino",
+    "club": "Dawako Athletics C.D.",
+    "note": "Mejor marca personal: 2.70 · esta temporada: 2.50",
+    "bib": 159
+   },
+   {
+    "name": "Nora Martinez Rodriguez",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "A.D. Marathon",
+    "note": "Mejor marca personal: 5.77 · esta temporada: 5.45",
+    "bib": 160
+   },
+   {
+    "name": "Alba Montilla Latorre",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "C.A. Torrent",
+    "note": "Mejor marca personal: 5.41",
+    "bib": 161
+   },
+   {
+    "name": "Carolina Duran Martinez",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "Trops-Cueva de Nerja",
+    "note": "Mejor marca personal: 5.96 · esta temporada: 5.87",
+    "bib": 162
+   },
+   {
+    "name": "Daniela Ferris Orugo",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "C.A.Petrer Capet",
+    "note": "Mejor marca personal: 5.25 · esta temporada: 5.06",
+    "bib": 163
+   },
+   {
+    "name": "Marta Trenco Borras",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 5.45",
+    "bib": 164
+   },
+   {
+    "name": "Ainara Moragrega Lopez",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 5.34",
+    "bib": 165
+   },
+   {
+    "name": "Lucia Gonzalez Burdachova",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 5.52 · esta temporada: 5.38",
+    "bib": 166
+   },
+   {
+    "name": "Pepa Gombau Jorge",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 6.31 · esta temporada: 5.79",
+    "bib": 167
+   },
+   {
+    "name": "Alma Centelles Pitarch",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 5.52",
+    "bib": 168
+   },
+   {
+    "name": "Telma Balaguer Santamaría",
+    "sex": "F",
+    "event": "Longitud femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 4.95",
+    "bib": 169
+   },
+   {
+    "name": "Claudia Rubio Rodriguez",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "C.A. Torrent",
+    "note": "Mejor marca personal: 12.68 · esta temporada: 12.60",
+    "bib": 170
+   },
+   {
+    "name": "Carolina Duran Martinez",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "Trops-Cueva de Nerja",
+    "note": "Mejor marca personal: 12.81",
+    "bib": 171
+   },
+   {
+    "name": "Maria Huertas Martinez",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "CA Safor-Teika",
+    "note": "Mejor marca personal: 12.58",
+    "bib": 172
+   },
+   {
+    "name": "Ana Maria Minzala Constantin",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 12.56",
+    "bib": 173
+   },
+   {
+    "name": "Daniela Ferris Orugo",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "C.A.Petrer Capet",
+    "note": "Mejor marca personal: 11.49 · esta temporada: 11.39",
+    "bib": 174
+   },
+   {
+    "name": "Ainara Moragrega Lopez",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 11.98 · esta temporada: 11.49",
+    "bib": 175
+   },
+   {
+    "name": "Mara Herrera Sancho",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 9.53",
+    "bib": 176
+   },
+   {
+    "name": "Elena Fuente Rovira",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 8.36",
+    "bib": 177
+   },
+   {
+    "name": "Nayade Calonge Mari",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 11.98",
+    "bib": 178
+   },
+   {
+    "name": "Laura Alegre Punzano",
+    "sex": "F",
+    "event": "Triple Salto femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 12.19 · esta temporada: 12.11",
+    "bib": 179
+   },
+   {
+    "name": "Laura Tomas Gines",
+    "sex": "F",
+    "event": "Peso (3kg) femenino",
+    "club": "Atletisme Vall d´Uixo",
+    "note": "Mejor marca personal: 10.80",
+    "bib": 180
+   },
+   {
+    "name": "Carlota Capdevila Socarrades",
+    "sex": "F",
+    "event": "Peso (3kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 9.46",
+    "bib": 181
+   },
+   {
+    "name": "Nneka Naomey Ezenwa Campoy",
+    "sex": "F",
+    "event": "Peso (4kg) femenino",
+    "club": "Trops-Cueva de Nerja",
+    "note": "Mejor marca personal: 13.57",
+    "bib": 182
+   },
+   {
+    "name": "Ines Safont Lamelas",
+    "sex": "F",
+    "event": "Peso (4kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 14.77 · esta temporada: 14.39",
+    "bib": 183
+   },
+   {
+    "name": "Gara Gumbau Soler",
+    "sex": "F",
+    "event": "Peso (4kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 14.81",
+    "bib": 184
+   },
+   {
+    "name": "Laura Tomas Gines",
+    "sex": "F",
+    "event": "Disco (1kg) femenino",
+    "club": "Atletisme Vall d´Uixo",
+    "note": "Mejor marca personal: 34.65",
+    "bib": 185
+   },
+   {
+    "name": "Nneka Naomey Ezenwa Campoy",
+    "sex": "F",
+    "event": "Disco (1kg) femenino",
+    "club": "Trops-Cueva de Nerja",
+    "note": "Mejor marca personal: 58.79",
+    "bib": 186
+   },
+   {
+    "name": "Elena Pauner Serra",
+    "sex": "F",
+    "event": "Disco (1kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 42.10 · esta temporada: 40.69",
+    "bib": 187
+   },
+   {
+    "name": "Gara Gumbau Soler",
+    "sex": "F",
+    "event": "Disco (1kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 41.73",
+    "bib": 188
+   },
+   {
+    "name": "Carlota Capdevila Socarrades",
+    "sex": "F",
+    "event": "Disco (800g) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 19.46",
+    "bib": 189
+   },
+   {
+    "name": "Noa Lopez Blasco",
+    "sex": "F",
+    "event": "Martillo (3kg) femenino",
+    "club": "Sanysec - Club Ourense Atletismo",
+    "note": "Mejor marca personal: 61.03",
+    "bib": 190
+   },
+   {
+    "name": "Carla Mascarell Lopez",
+    "sex": "F",
+    "event": "Martillo (3kg) femenino",
+    "club": "Club de Correr el Garbí",
+    "note": "Mejor marca personal: 48.47",
+    "bib": 191
+   },
+   {
+    "name": "Laia Macian Monzo",
+    "sex": "F",
+    "event": "Martillo (3kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 45.65",
+    "bib": 192
+   },
+   {
+    "name": "Ines Garcia Llorens",
+    "sex": "F",
+    "event": "Martillo (3kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 52.30",
+    "bib": 193
+   },
+   {
+    "name": "Andrea Sales Valles",
+    "sex": "F",
+    "event": "Martillo (4kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 70.58",
+    "bib": 194
+   },
+   {
+    "name": "Adriana Fabregat Martin",
+    "sex": "F",
+    "event": "Martillo (4kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 48.04",
+    "bib": 195
+   },
+   {
+    "name": "Alba Colomer Andreu",
+    "sex": "F",
+    "event": "Martillo (4kg) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 196
+   },
+   {
+    "name": "Julia Bonora Espiell",
+    "sex": "F",
+    "event": "Jabalina (500g) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 21.17",
+    "bib": 197
+   },
+   {
+    "name": "Paula Liberos Hervas",
+    "sex": "F",
+    "event": "Jabalina (500g) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Sin marca previa en la lista",
+    "bib": 198
+   },
+   {
+    "name": "Adela Gimeno Lopez",
+    "sex": "F",
+    "event": "Jabalina (500g) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 25.70",
+    "bib": 199
+   },
+   {
+    "name": "Nahia Peña Aparicio",
+    "sex": "F",
+    "event": "Jabalina (600g) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 24.38",
+    "bib": 200
+   },
+   {
+    "name": "Cloe Balaguer Santamaria",
+    "sex": "F",
+    "event": "Jabalina (600g) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 31.69",
+    "bib": 201
+   },
+   {
+    "name": "Paula Rodriguez Sanz",
+    "sex": "F",
+    "event": "Jabalina (600g) femenino",
+    "club": "A.D. Marathon",
+    "note": "Marca: 55.10",
+    "bib": 202
+   },
+   {
+    "name": "Nieves Lapuente Pastor",
+    "sex": "F",
+    "event": "Jabalina (600g) femenino",
+    "club": "Atletica Turolense",
+    "note": "Mejor marca personal: 34.33",
+    "bib": 203
+   },
+   {
+    "name": "Noa Esteban Bonacho",
+    "sex": "F",
+    "event": "Jabalina (600g) femenino",
+    "club": "Super Amara BAT",
+    "note": "Mejor marca personal: 43.84 · esta temporada: 43.75",
+    "bib": 204
+   },
+   {
+    "name": "Alia Ezraigainatte Sid-ahmed",
+    "sex": "F",
+    "event": "Jabalina (600g) femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 39.69",
+    "bib": 205
+   },
+   {
+    "name": "Vega Gonzalez Merino",
+    "sex": "F",
+    "event": "3.000m Marcha femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 16:00.48",
+    "bib": 206
+   },
+   {
+    "name": "Ainhoa Forcadell Guinot",
+    "sex": "F",
+    "event": "3.000m Marcha femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 16:08.08",
+    "bib": 207
+   },
+   {
+    "name": "Maria Llanos Mora Belmonte",
+    "sex": "F",
+    "event": "3.000m Marcha femenino",
+    "club": "CA Safor-Teika",
+    "note": "Mejor marca personal: 15:29.39",
+    "bib": 208
+   },
+   {
+    "name": "Claudia Ventura Vicent",
+    "sex": "F",
+    "event": "3.000m Marcha femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 13:33.30",
+    "bib": 209
+   },
+   {
+    "name": "Pilar Monfort Moreno",
+    "sex": "F",
+    "event": "3.000m Marcha femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Marca: 15:14.34",
+    "bib": 210
+   },
+   {
+    "name": "Carmen Garcia Clausell",
+    "sex": "F",
+    "event": "3.000m Marcha femenino",
+    "club": "Facsa - Playas de Castellón",
+    "note": "Mejor marca personal: 15:58.86",
+    "bib": 211
+   }
+  ]
  }
 }
