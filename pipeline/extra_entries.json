@@ -5583,5 +5583,41 @@
     "bib": 13
    }
   ]
+ },
+ "rfea-2026-12-27-xxix-san-silvestre-popular-ciudad-de-leon-2026": {
+  "_fuente": "Instagram oficial de la carrera (@sansileon), publicaciones revisadas desde noviembre, pasado por Kerman el 17/12/2026. Solo los atletas anunciados por la organización: Marta García (7/12), Fernando Carro (12/12) y Mariano García (16/12). Hombres primero; 'bib' es ese orden, no el dorsal. Sin distancia: las publicaciones no dicen en qué carrera corre la élite.",
+  "fuente": [
+   "https://www.instagram.com/sansileon/reel/Dg2EWYAt_Tm/",
+   "https://www.instagram.com/sansileon/reel/DhAciOCzH8X/",
+   "https://www.instagram.com/sansileon/reel/DgqQpQNtoKZ/"
+  ],
+  "solo_anunciados": true,
+  "max_por_sexo": 30,
+  "atletas": [
+   {
+    "name": "Fernando Carro",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Absoluto masculino",
+    "note": "Anunciado por la organización: vigente campeón (ganó en 2025)",
+    "bib": 1
+   },
+   {
+    "name": "Mariano García",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Absoluto masculino",
+    "note": "Anunciado por la organización: 3.º en la pasada edición",
+    "bib": 2
+   },
+   {
+    "name": "Marta García",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "Absoluto femenino",
+    "note": "Anunciada por la organización: ganadora en 2024 y 2025",
+    "bib": 3
+   }
+  ]
  }
 }
