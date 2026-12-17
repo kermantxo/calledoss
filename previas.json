@@ -4749,9 +4749,39 @@
     "info": "https://atletismorfea.es/calendario/campeonato/47-edicion-media-maraton-sevilla-los-palacios",
     "web": "https://mediamaratonlospalacios.com"
    },
-   "checked": "2026-12-17T21:50:03+01:00",
+   "checked": "2026-12-17T23:40:01+01:00",
    "race_day": false,
-   "status": "no_publicados"
+   "status": "publicados",
+   "sources": [
+    "https://www.instagram.com/mediamaratonlospalacios/reel/DgcENKUoI6F/"
+   ],
+   "events": [
+    {
+     "name": "Media maratón",
+     "n": 1,
+     "M": [
+      {
+       "name": "Houssame Benabbou",
+       "club": "",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "Anunciado por la organización: «estará en la línea de salida»"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      }
+     ],
+     "F": [],
+     "otros": []
+    }
+   ],
+   "changes": {},
+   "updated": "2026-12-17T23:40:01+01:00",
+   "n_inscritos": 0
   },
   {
    "id": "cronomancha-ev808",
@@ -4779,9 +4809,145 @@
    "links": {
     "info": "https://atletismorfea.es/calendario/campeonato/lxii-urbana-internacional-iurreta-10k"
    },
-   "checked": "2026-12-17T21:50:44+01:00",
+   "checked": "2026-12-17T23:40:01+01:00",
    "race_day": false,
-   "status": "no_publicados"
+   "status": "publicados",
+   "sources": [
+    "https://www.iurreta.eus/es-ES/Noticias/Paginas/20261216-la-elite-del-atletismo-se-dara-cita-en-iurreta-el-20-de-diciembre-en-su-xlii-urbana.aspx",
+    "https://www.instagram.com/iurretaudala/p/DhBCthHCF7I/"
+   ],
+   "events": [
+    {
+     "name": "10K",
+     "n": 8,
+     "M": [
+      {
+       "name": "Fernando Carro",
+       "club": "Nike Running",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "Anunciado por la organización: plusmarquista español de 3.000 m obstáculos (8:05,69) y subcampeón de Europa"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Juan Antonio Pérez",
+       "club": "Independiente · Joma",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "Anunciado por la organización: tres veces campeón de España de 10.000 m"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Daniel Mateo",
+       "club": "Independiente",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "Anunciado por la organización: 10.º en el maratón del Mundial de Doha y olímpico en Tokio"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Yahya Aouina El Karboubi",
+       "club": "Trops-Cuevas Nerja",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 45,
+       "reasons": [
+        "Anunciado por la organización: campeón de España de cross en 2025",
+        "Medalla en el Campeonato de España 2026 (3.000 m)",
+        "Sale con la élite"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Pablo Sánchez",
+       "club": "Vicky Foods Athletics",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "Anunciado por la organización: campeón de España de 5 km en ruta en 2025"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      }
+     ],
+     "F": [
+      {
+       "name": "Fátima Azzahraa Ouhaddou",
+       "club": "Asics Running",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 23,
+       "reasons": [
+        "Anunciada por la organización: vigente campeona de Europa de maratón (2025)",
+        "Ganadora de IV Edición 21K Ciudad de Huelva 2026",
+        "Sale con la élite"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Lidia Campo",
+       "club": "Hoka",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "Anunciada por la organización: campeona de España de 10 km en ruta en 2024"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Andrea Buenavida",
+       "club": "Bidezabal Atletismo Taldea",
+       "nat": "",
+       "pb": "",
+       "sb": "",
+       "score": 23,
+       "reasons": [
+        "Anunciada por la organización: bronce por equipos en el Europeo de cross sub-23 (Belgrado, 13/12)",
+        "Ganadora de Campeonato de Extremadura Absoluto de Pista Aire Libre 2026",
+        "Sale con la élite"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      }
+     ],
+     "otros": []
+    }
+   ],
+   "changes": {},
+   "updated": "2026-12-17T23:40:01+01:00",
+   "n_inscritos": 0
   },
   {
    "id": "rfea-2026-12-20-xlvi-cross-internacional-de-venta-de-banos",
@@ -4797,27 +4963,28 @@
     "inscritos": "https://inscripciones.runvasport.es/inscripcion/xlvi-cross-internacional-de-venta-de-banos/",
     "resultados": "https://www.avaibooksports.com/inscripcion/xlvi-cross-internacional-de-venta-de-banos/clasificaciones/"
    },
-   "checked": "2026-12-17T21:51:08+01:00",
+   "checked": "2026-12-17T23:40:01+01:00",
    "race_day": false,
    "status": "publicados",
    "sources": [
+    "https://www.instagram.com/crossventadebanos/p/DhCxxcWDhzc/",
     "https://www.adocasociacion.es/Noticia/734/Kiptoo-y-Chepkwemoi-repiten-como-favoritos-en-Venta-de-Banos"
    ],
    "n_inscritos": 0,
    "events": [
     {
      "name": "Cross absoluto (9,3 km)",
-     "n": 25,
+     "n": 29,
      "M": [
       {
        "name": "Brian Kiptoo",
        "club": "",
-       "nat": "",
+       "nat": "KEN",
        "pb": "",
        "sb": "",
        "score": 20,
        "reasons": [
-        "Anunciado por ADOC como favorito: ganó en Venta de Baños el año pasado y fue segundo en Amurrio"
+        "En la lista oficial de élite de la organización: vigente ganador en Venta de Baños"
        ],
        "time": null,
        "date": null,
@@ -4831,7 +4998,49 @@
        "sb": "",
        "score": 20,
        "reasons": [
-        "Anunciado por ADOC: 9.º en la final de 5.000 m de los Juegos de París 2024"
+        "En la lista oficial de élite de la organización: finalista olímpico y bicampeón NCAA"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Luca Alfieri",
+       "club": "",
+       "nat": "ITA",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "En la lista oficial de élite de la organización"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Abdurrahman Gediklioglu",
+       "club": "",
+       "nat": "TUR",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "En la lista oficial de élite de la organización"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Ricardo Pedrás",
+       "club": "",
+       "nat": "POR",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "En la lista oficial de élite de la organización"
        ],
        "time": null,
        "date": null,
@@ -4845,9 +5054,24 @@
        "sb": "",
        "score": 30,
        "reasons": [
-        "Anunciado por ADOC",
+        "En la lista oficial de élite de la organización",
         "Podio en 103 Allianz Jean Bouin 2026",
         "Sale con la élite",
+        "Español"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Alejandro Quijada",
+       "club": "",
+       "nat": "ESP",
+       "pb": "",
+       "sb": "",
+       "score": 30,
+       "reasons": [
+        "En la lista oficial de élite de la organización",
         "Español"
        ],
        "time": null,
@@ -4862,7 +5086,7 @@
        "sb": "",
        "score": 30,
        "reasons": [
-        "Anunciado por ADOC",
+        "En la lista oficial de élite de la organización",
         "Podio en XXVI Milla Urbana \"Ciudad de Guadalajara\" 2026",
         "Sale con la élite",
         "Español"
@@ -4879,73 +5103,9 @@
        "sb": "",
        "score": 30,
        "reasons": [
-        "Anunciado por ADOC: ganó el cross de Alcalá el domingo pasado",
+        "En la lista oficial de élite de la organización · ADOC: ganó el cross de Alcalá el domingo pasado",
         "Podio en XLII Cross Nacional Castellano Manchego \"Villa de Quintanar\" 2026",
         "Sale con la élite",
-        "Español"
-       ],
-       "time": null,
-       "date": null,
-       "elite_anunciada": true
-      },
-      {
-       "name": "Mesfin Escamilla",
-       "club": "",
-       "nat": "ESP",
-       "pb": "",
-       "sb": "",
-       "score": 30,
-       "reasons": [
-        "Anunciado por ADOC",
-        "Español"
-       ],
-       "time": null,
-       "date": null,
-       "elite_anunciada": true
-      },
-      {
-       "name": "Vicente Viciosa",
-       "club": "",
-       "nat": "ESP",
-       "pb": "",
-       "sb": "",
-       "score": 74,
-       "reasons": [
-        "Anunciado por ADOC",
-        "Ganador de Gran Premio de Valladolid Ciudad Europea del Deporte 2026",
-        "Ganador de XXX Carrera Popular de la Antigua 2026",
-        "Ganador de Cto Aut Abs Sub-23 AL (Excepto marcha, obstáculos y martllo) G.P. Ciudad de León 2026"
-       ],
-       "time": null,
-       "date": null,
-       "elite_anunciada": true
-      },
-      {
-       "name": "Óscar Gaitán",
-       "club": "",
-       "nat": "ESP",
-       "pb": "",
-       "sb": "",
-       "score": 38,
-       "reasons": [
-        "Anunciado por ADOC",
-        "Ganador de XXIV Gran Premio Los Corrales de Buelna 2026",
-        "Podio en IX Cross Ponte Romana 2026",
-        "Sale con la élite"
-       ],
-       "time": null,
-       "date": null,
-       "elite_anunciada": true
-      },
-      {
-       "name": "Rubén Quijada",
-       "club": "",
-       "nat": "ESP",
-       "pb": "",
-       "sb": "",
-       "score": 30,
-       "reasons": [
-        "Anunciado por ADOC",
         "Español"
        ],
        "time": null,
@@ -4960,7 +5120,7 @@
        "sb": "",
        "score": 30,
        "reasons": [
-        "Anunciado por ADOC",
+        "En la lista oficial de élite de la organización",
         "Español"
        ],
        "time": null,
@@ -4968,28 +5128,66 @@
        "elite_anunciada": true
       },
       {
-       "name": "Abdurrahman Gediklioglu",
+       "name": "Mesfin Escamilla",
        "club": "",
-       "nat": "TUR",
+       "nat": "ESP",
        "pb": "",
        "sb": "",
-       "score": 20,
+       "score": 30,
        "reasons": [
-        "Anunciado por ADOC"
+        "En la lista oficial de élite de la organización",
+        "Español"
        ],
        "time": null,
        "date": null,
        "elite_anunciada": true
       },
       {
-       "name": "Luca Alfieri",
+       "name": "Pedro Viciosa",
        "club": "",
-       "nat": "ITA",
+       "nat": "ESP",
        "pb": "",
        "sb": "",
-       "score": 20,
+       "score": 33,
        "reasons": [
-        "Anunciado por ADOC"
+        "En la lista oficial de élite de la organización",
+        "Ganador de Gran Premio de Valladolid Ciudad Europea del Deporte 2026",
+        "Sale con la élite",
+        "Español"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Vicente Viciosa",
+       "club": "",
+       "nat": "ESP",
+       "pb": "",
+       "sb": "",
+       "score": 74,
+       "reasons": [
+        "En la lista oficial de élite de la organización",
+        "Ganador de Cto Aut Abs Sub-23 AL (Excepto marcha, obstáculos y martllo) G.P. Ciudad de León 2026",
+        "Ganador de XXX Carrera Popular de la Antigua 2026",
+        "Ganador de Gran Premio de Valladolid Ciudad Europea del Deporte 2026"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Óscar Gaitán",
+       "club": "",
+       "nat": "ESP",
+       "pb": "",
+       "sb": "",
+       "score": 38,
+       "reasons": [
+        "En la lista oficial de élite de la organización",
+        "Ganador de XXIV Gran Premio Los Corrales de Buelna 2026",
+        "Podio en IX Cross Ponte Romana 2026",
+        "Sale con la élite"
        ],
        "time": null,
        "date": null,
@@ -5000,12 +5198,12 @@
       {
        "name": "Dorcus Chepkwemoi",
        "club": "",
-       "nat": "",
+       "nat": "KEN",
        "pb": "",
        "sb": "",
        "score": 23,
        "reasons": [
-        "Anunciada por ADOC como favorita: ganó en Venta de Baños el año pasado y en Aranda de Duero esta temporada",
+        "En la lista oficial de élite de la organización: vigente ganadora en Venta de Baños",
         "Ganadora de 40 Cross de la Constitución de Aranda de Duero 2026",
         "Sale con la élite"
        ],
@@ -5014,15 +5212,72 @@
        "elite_anunciada": true
       },
       {
-       "name": "Ángela Viciosa",
+       "name": "Veerle Baker",
        "club": "",
-       "nat": "ESP",
+       "nat": "NED",
        "pb": "",
        "sb": "",
-       "score": 30,
+       "score": 20,
        "reasons": [
-        "Anunciada por ADOC",
-        "Español"
+        "En la lista oficial de élite de la organización"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Ana Marinho",
+       "club": "",
+       "nat": "POR",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "En la lista oficial de élite de la organización"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Beatriz Ríos",
+       "club": "",
+       "nat": "POR",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "En la lista oficial de élite de la organización"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Clara Macarena Baiocchi",
+       "club": "",
+       "nat": "ARG",
+       "pb": "",
+       "sb": "",
+       "score": 23,
+       "reasons": [
+        "En la lista oficial de élite de la organización",
+        "Ganadora de Campeonato de Madrid Absoluto 2026",
+        "Sale con la élite"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Angharad Davies",
+       "club": "",
+       "nat": "GBR",
+       "pb": "",
+       "sb": "",
+       "score": 20,
+       "reasons": [
+        "En la lista oficial de élite de la organización"
        ],
        "time": null,
        "date": null,
@@ -5036,7 +5291,7 @@
        "sb": "",
        "score": 30,
        "reasons": [
-        "Anunciada por ADOC",
+        "En la lista oficial de élite de la organización",
         "Español"
        ],
        "time": null,
@@ -5044,16 +5299,14 @@
        "elite_anunciada": true
       },
       {
-       "name": "Carla Arce",
+       "name": "Ángela Viciosa",
        "club": "",
        "nat": "ESP",
        "pb": "",
        "sb": "",
-       "score": 33,
+       "score": 30,
        "reasons": [
-        "Anunciada por ADOC: ganó en Cantimpalos el día 8",
-        "Ganadora de LIV Cross Nacional Ayuntamiento de Cantimpalos 2026",
-        "Sale con la élite",
+        "En la lista oficial de élite de la organización",
         "Español"
        ],
        "time": null,
@@ -5068,41 +5321,26 @@
        "sb": "",
        "score": 49,
        "reasons": [
-        "Anunciada por ADOC",
+        "En la lista oficial de élite de la organización",
         "Ganadora de Burgos Tras las Huellas del Cid (5K, 10K y 21K) 2026",
-        "Ganadora de III Carrera de las Familias 2026",
-        "Ganadora de XII Higuero Running Festival 2026"
+        "Ganadora de XII Higuero Running Festival 2026",
+        "Ganadora de III Carrera de las Familias 2026"
        ],
        "time": null,
        "date": null,
        "elite_anunciada": true
       },
       {
-       "name": "María Viciosa",
+       "name": "Carla Arce",
        "club": "",
        "nat": "ESP",
        "pb": "",
        "sb": "",
-       "score": 35,
+       "score": 33,
        "reasons": [
-        "Anunciada por ADOC",
-        "Podio en Campeonato de España por Federaciones Autonómicas 2026",
-        "Podio en 42 Milla Urbana de Aranda de Duero 2026",
-        "Sale con la élite"
-       ],
-       "time": null,
-       "date": null,
-       "elite_anunciada": true
-      },
-      {
-       "name": "Laura Priego",
-       "club": "",
-       "nat": "ESP",
-       "pb": "",
-       "sb": "",
-       "score": 30,
-       "reasons": [
-        "Anunciada por ADOC",
+        "En la lista oficial de élite de la organización · ADOC: ganó en Cantimpalos el día 8",
+        "Ganadora de LIV Cross Nacional Ayuntamiento de Cantimpalos 2026",
+        "Sale con la élite",
         "Español"
        ],
        "time": null,
@@ -5117,7 +5355,7 @@
        "sb": "",
        "score": 50,
        "reasons": [
-        "Anunciada por ADOC",
+        "En la lista oficial de élite de la organización",
         "Campeona de España Master 2026 de 10 km Master",
         "Sale con la élite",
         "Español"
@@ -5127,72 +5365,62 @@
        "elite_anunciada": true
       },
       {
-       "name": "Veerle Baker",
+       "name": "Laura Priego",
        "club": "",
-       "nat": "NED",
+       "nat": "ESP",
        "pb": "",
        "sb": "",
-       "score": 20,
+       "score": 30,
        "reasons": [
-        "Anunciada por ADOC"
+        "En la lista oficial de élite de la organización",
+        "Español"
        ],
        "time": null,
        "date": null,
        "elite_anunciada": true
       },
       {
-       "name": "Ana Marinho",
+       "name": "Claudia Corral",
        "club": "",
-       "nat": "POR",
+       "nat": "ESP",
        "pb": "",
        "sb": "",
-       "score": 20,
+       "score": 30,
        "reasons": [
-        "Anunciada por ADOC"
+        "En la lista oficial de élite de la organización: 3.ª en 2025",
+        "Español"
        ],
        "time": null,
        "date": null,
        "elite_anunciada": true
       },
       {
-       "name": "Beatriz Ríos",
+       "name": "María Viciosa",
        "club": "",
-       "nat": "POR",
+       "nat": "ESP",
        "pb": "",
        "sb": "",
-       "score": 20,
+       "score": 35,
        "reasons": [
-        "Anunciada por ADOC"
-       ],
-       "time": null,
-       "date": null,
-       "elite_anunciada": true
-      },
-      {
-       "name": "Angharad Davies",
-       "club": "",
-       "nat": "GBR",
-       "pb": "",
-       "sb": "",
-       "score": 20,
-       "reasons": [
-        "Anunciada por ADOC"
-       ],
-       "time": null,
-       "date": null,
-       "elite_anunciada": true
-      },
-      {
-       "name": "Clara Baiocchi",
-       "club": "",
-       "nat": "ARG",
-       "pb": "",
-       "sb": "",
-       "score": 23,
-       "reasons": [
-        "Anunciada por ADOC",
-        "Ganadora de Campeonato de Madrid Absoluto 2026",
+        "En la lista oficial de élite de la organización",
+        "Podio en 42 Milla Urbana de Aranda de Duero 2026",
+        "Podio en Campeonato de España por Federaciones Autonómicas 2026",
         "Sale con la élite"
+       ],
+       "time": null,
+       "date": null,
+       "elite_anunciada": true
+      },
+      {
+       "name": "Andrea Romero",
+       "club": "",
+       "nat": "ESP",
+       "pb": "",
+       "sb": "",
+       "score": 30,
+       "reasons": [
+        "En la lista oficial de élite de la organización",
+        "Español"
        ],
        "time": null,
        "date": null,
@@ -5203,7 +5431,7 @@
     }
    ],
    "changes": {},
-   "updated": "2026-12-16T12:39:28+01:00"
+   "updated": "2026-12-17T23:40:01+01:00"
   },
   {
    "id": "avaibook-xxx-carrera-del-turron-y-del-polvoron-arroyo-de-la-encomienda",
