@@ -63,20 +63,41 @@ def _nat(txt):
     return ""
 
 
+ESP_FLAG = "\U0001F1EA\U0001F1F8"  # 🇪🇸 (emoji: letras regionales E + S)
+EMOJI_FLAG = re.compile("[\U0001F1E6-\U0001F1FF]{2}")
+# nombres de archivo / clases / atributos que indican la bandera española
+ESP_TOKEN = re.compile(r"(^|[^a-z])(es|esp|spain|espana|españa|spanish|spanje|spanien|espagne|spagna)([^a-z]|$)", re.I)
+
+
 def _flag(cell):
-    """Nacionalidad por la bandera: <img alt="ESP">, title="Spain", src=".../es.png"."""
-    for img in cell.find_all("img"):
-        for v in (img.get("alt"), img.get("title")):
+    """Nacionalidad por la bandera: emoji 🇪🇸, <img alt/title="ESP|Spain">, archivo .../es.png, esp.svg,
+    flag_spain.gif..., clases tipo «fi fi-es», «flag-icon-es», «flag flag-esp» y atributos data-country="ES"."""
+    txt = cell.get_text("")
+    if ESP_FLAG in txt:
+        return "ESP"
+    if EMOJI_FLAG.search(txt):
+        return "OTR"
+    for el in [cell] + cell.find_all(True):
+        for v in (el.get("alt"), el.get("title"), el.get("aria-label"), el.get("data-country"), el.get("data-nat"),
+                  el.get("data-flag"), el.get("data-code")):
             n = _nat(v)
             if n:
                 return n
-        base = re.sub(r"\.(png|svg|gif|jpe?g|webp).*$", "", (img.get("src") or "").rsplit("/", 1)[-1], flags=re.I)
-        if base.lower() in ("es", "esp", "spain", "flag-es", "flag_es", "es-flag"):
-            return "ESP"
-        if re.fullmatch(r"[a-z]{3}", base) and base.upper() in COUNTRIES:
-            return base.upper()
-    for sp in cell.find_all(class_=re.compile(r"\bfi-es\b|\bflag-es\b|\bflag-icon-es\b")):
-        return "ESP"
+            if v and re.fullmatch(r"es", v.strip(), re.I):
+                return "ESP"
+        clases = el.get("class") or []
+        for c in clases:
+            m = re.fullmatch(r"(?:fi|flag|flag-icon|flags?|country|nat|fflag)[-_](\w{2,3})", c, re.I)
+            if m:
+                code = m.group(1).upper()
+                return "ESP" if code in ("ES", "ESP") else ("OTR" if code not in ("SM", "LG", "MD", "XS", "4X3", "1X1") else "")
+        if el.name == "img":
+            src = (el.get("src") or el.get("data-src") or "").rsplit("/", 1)[-1]
+            base = re.sub(r"\.(png|svg|gif|jpe?g|webp).*$", "", src, flags=re.I)
+            if ESP_TOKEN.search(base) and len(base) <= 20:
+                return "ESP"
+            if re.fullmatch(r"[a-z]{2,3}", base, re.I):
+                return "ESP" if base.upper() in ("ES", "ESP") else ("OTR" if base.upper() in COUNTRIES or len(base) == 2 else "")
     return ""
 
 
@@ -118,6 +139,39 @@ def from_html(html, url=""):
                 continue
             rows.append({"event": section or "Carrera", "name": name, "sex": _sex(section), "nat": nat,
                          "club": "", "cat": "", "text": " ".join(texts)})
+    if not rows:
+        rows = _fichas(soup)
+    return rows
+
+
+def _fichas(soup):
+    """Listas sin tabla: una ficha por atleta (<li>, <div>, <article>) con su nombre y su bandera o país.
+    Se usa la ficha más pequeña que tiene bandera y un solo nombre (no el contenedor de varias)."""
+    bloques = ["li", "div", "article", "p"]
+    cand = {}
+    for el in soup.find_all(bloques):
+        if el.find_parent("table") or el.find_parent("nav") or el.find_parent("header"):
+            continue
+        nat = _flag(el) or next((n for n in (_nat(x) for x in el.stripped_strings) if n), "")
+        if nat:
+            cand[id(el)] = (el, nat)
+    rows, section = [], ""
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "h5"] + bloques):
+        if el.name.startswith("h") and len(el.name) == 2:
+            txt = clean(el.get_text(" "))
+            if txt and len(txt) < 80 and EVENT.search(txt):
+                section = txt
+            continue
+        if id(el) not in cand:
+            continue
+        if any(id(d) in cand for d in el.find_all(bloques)):
+            continue  # hay una ficha más pequeña dentro: se usa esa
+        partes = [clean(x) for x in el.stripped_strings]
+        nombres = [x for x in partes if _es_nombre(x)]
+        if len(nombres) != 1 or len(" ".join(partes)) > 160:
+            continue
+        rows.append({"event": section or "Carrera", "name": nombres[0], "sex": _sex(section), "nat": cand[id(el)][1],
+                     "club": "", "cat": "", "text": " ".join(partes)})
     return rows
 
 
