@@ -4984,9 +4984,10 @@ function renderAutoInfo(ev, opts){
   if(links) parts.push(`<div class="data-note">${links}</div>`);
   const pv = PREVIAS.find(p => p.id === ev.id);
   if(!opts.noDest && ev.destacados && ev.destacados.length) parts.push(`<div class="roster-grid">${renderDestacados(ev.destacados)}</div>`);
-  if(pv && !opts.noPrevia) parts.push(`<div class="data-note">${pv.status === 'publicados'
-    ? `⭐ ${t('<b>Previa disponible</b> ({n} inscritos) en Próximas.', {n: pv.n_inscritos})}`
-    : '📋 ' + t('Inscritos no publicados aún.')}</div>`);
+  // la previa (atletas destacados / inscritos) también aquí, completa, no solo en Próximas
+  if(pv && !opts.noPrevia) parts.push(pv.status === 'publicados'
+    ? (esFuera(ev) ? espInscritosBody(pv, ev) : previaBody(pv))
+    : `<div class="data-note">📋 ${t('Inscritos no publicados aún.')}</div>`);
   if(ev.sources && ev.sources.length) parts.push(`<div class="data-note" style="font-size:13px;color:var(--gray)">${t('Datos:')} ${[...new Set(ev.sources.map(x => sourceLabel(x, ev)))].map(esc).join(', ')}</div>`);
   return parts.join('');
 }
