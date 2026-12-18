@@ -51,6 +51,9 @@
   .lista.dos .at { grid-template-columns:calc(62px * var(--s)) 1fr; gap:14px; padding:calc(8px * var(--s)) 12px calc(8px * var(--s)) 10px; margin-bottom:calc(9px * var(--s)); }
   .lista.dos .dorsal { height:calc(52px * var(--s)); font-size:calc(24px * var(--s)); }
   .lista.dos .nom { font-size:calc(36px * var(--s)); }
+  .lista.dos .por { font-size:calc(24px * var(--s)); }
+  .por .pr { color:var(--brand-dark); font-weight:700; }
+  .grupo.f .por .pr { color:var(--teal); }
 
   .pie { background:var(--ink); color:#fff; padding:36px 72px 190px; display:flex; justify-content:space-between; align-items:center; }
   .pie b { font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:58px; letter-spacing:3px; color:var(--brand); }
@@ -89,22 +92,28 @@
   document.getElementById('titulo').textContent = (it.name || c.name || '').replace(/\s+20\d\d$/, '');
   const d = new Date((it.date || c.date) + 'T12:00:00');
   const hora = q.get('hora') === '-' ? '' : (q.get('hora') || c.time || '');  // hora=- : sin hora
-  document.getElementById('cuando').textContent = [`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`, hora && hora.padStart(5, '0'), it.place || c.place].filter(Boolean).join(' · ');
+  document.getElementById('cuando').textContent = [`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`, hora && hora.padStart(5, '0'), (it.place || c.place || '').replace(/-mgh$/i, '').replace(/\s*\(i\)$/i, ' (pista cubierta)')].filter(Boolean).join(' · ');
 
   // pruebas con destacados; las de menores fuera si hay otra
   let evs = (it.events || []).filter(e => (e.M || []).length + (e.F || []).length);
   const mayores = evs.filter(e => !/sub ?(0|1)\d|mini|benjam|alev|infantil|cadete/i.test(e.name));
   if (mayores.length) evs = mayores;
   const grupos = [];
-  for (const s of ['M', 'F']) for (const e of evs) if ((e[s] || []).length) grupos.push({ s, e, at: e[s] });
+  // muchas pruebas (pista): un bloque por sexo y la prueba en la línea de cada atleta
+  const porPrueba = evs.length <= 3;
+  if (porPrueba) { for (const s of ['M', 'F']) for (const e of evs) if ((e[s] || []).length) grupos.push({ s, e, at: e[s] }); }
+  else for (const s of ['M', 'F']) {
+    const at = evs.flatMap(e => (e[s] || []).map(a => Object.assign({}, a, { _prueba: prueba(e.name).replace(/\s*\(.*?\)/, '') })));
+    if (at.length) grupos.push({ s, e: { name: '' }, at });
+  }
   const total = grupos.reduce((n, g) => n + g.at.length, 0);
-  const conMotivo = total <= 12;
+  const conMotivo = total <= 12 || !porPrueba;
   const lista = document.getElementById('lista');
-  if (!conMotivo && grupos.length === 2) lista.classList.add('dos');
+  if ((!conMotivo || !porPrueba) && grupos.length === 2 && total > 10) lista.classList.add('dos');
   let n = 0;
-  lista.innerHTML = grupos.map(g => `<section class="grupo ${g.s === 'F' ? 'f' : ''}"><h2><b>${g.s === 'M' ? 'Hombres' : 'Mujeres'}</b>${evs.length > 1 || grupos.length > 2 ? `<small>${esc(prueba(g.e.name))}</small>` : ''}</h2>` +
+  lista.innerHTML = grupos.map(g => `<section class="grupo ${g.s === 'F' ? 'f' : ''}"><h2><b>${g.s === 'M' ? 'Hombres' : 'Mujeres'}</b>${porPrueba && (evs.length > 1 || grupos.length > 2) ? `<small>${esc(prueba(g.e.name))}</small>` : ''}</h2>` +
     g.at.map(a => `<div class="at"><span class="dorsal">${String(++n).padStart(2, '0')}</span><div><p class="nom">${esc(tilde(a.name))}${a.nat && a.nat !== 'ESP' ? `<span class="nat">${esc(a.nat)}</span>` : ''}</p>` +
-      (conMotivo && (a.reasons || [])[0] ? `<p class="por">${esc(motivo(a.reasons[0]))}</p>` : '') + '</div></div>').join('') + '</section>').join('');
+      (a._prueba ? `<p class="por"><b class="pr">${esc(a._prueba)}</b>${conMotivo && (a.reasons || [])[0] ? ' · ' + esc(motivo(a.reasons[0])) : ''}</p>` : conMotivo && (a.reasons || [])[0] ? `<p class="por">${esc(motivo(a.reasons[0]))}</p>` : '') + '</div></div>').join('') + '</section>').join('');
   await document.fonts.ready;
   let s = 1;
   while (lista.scrollHeight > lista.clientHeight + 2 && s > 0.5) { s -= 0.03; document.documentElement.style.setProperty('--s', s); }
