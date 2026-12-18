@@ -7364,7 +7364,7 @@
   ]
  },
  "rfea-2026-12-20-lxii-urbana-internacional-iurreta-10k": {
-  "_fuente": "Nota oficial del Ayuntamiento de Iurreta (16/12/2026), que presentó la carrera con el club organizador Bidezabal AT; también en su Instagram @iurretaudala. Solo la élite que nombra. 'bib' = ese orden, hombres primero. Salida conjunta 10K y 5K a las 12:00. Pablo Sánchez (Vicky Foods), anunciado por la organización, quitado por Kerman el 19/12/2026: corre ese día en Renedo (Carrera de Navidad de Piélagos).",
+  "_fuente": "Nota oficial del Ayuntamiento de Iurreta (16/12/2026), que presentó la carrera con el club organizador Bidezabal AT; también en su Instagram @iurretaudala. Solo la élite que nombra. 'bib' = ese orden, hombres primero. Salida conjunta 10K y 5K a las 12:00. Pablo Sánchez también está inscrito en Renedo ese día: Kerman dirá en cuál se queda (19/12/2026).",
   "fuente": [
    "https://www.iurreta.eus/es-ES/Noticias/Paginas/20261216-la-elite-del-atletismo-se-dara-cita-en-iurreta-el-20-de-diciembre-en-su-xlii-urbana.aspx",
    "https://www.instagram.com/iurretaudala/p/DhBCthHCF7I/"
@@ -7405,12 +7405,20 @@
     "bib": 4
    },
    {
+    "name": "Pablo Sánchez",
+    "sex": "M",
+    "club": "Vicky Foods Athletics",
+    "event": "10K masculino",
+    "note": "Anunciado por la organización: campeón de España de 5 km en ruta en 2025",
+    "bib": 5
+   },
+   {
     "name": "Fátima Azzahraa Ouhaddou",
     "sex": "F",
     "club": "Asics Running",
     "event": "10K femenino",
     "note": "Anunciada por la organización: vigente campeona de Europa de maratón (2025)",
-    "bib": 5
+    "bib": 6
    },
    {
     "name": "Lidia Campo",
@@ -7418,7 +7426,7 @@
     "club": "Hoka",
     "event": "10K femenino",
     "note": "Anunciada por la organización: campeona de España de 10 km en ruta en 2024",
-    "bib": 6
+    "bib": 7
    },
    {
     "name": "Andrea Buenavida",
@@ -7426,11 +7434,8 @@
     "club": "Bidezabal Atletismo Taldea",
     "event": "10K femenino",
     "note": "Anunciada por la organización: bronce por equipos en el Europeo de cross sub-23 (Belgrado, 13/12)",
-    "bib": 7
+    "bib": 8
    }
-  ],
-  "excluir": [
-   "Pablo Sánchez"
   ]
  },
  "rfea-2026-12-20-47-edicion-media-maraton-sevilla-los-palacios": {
