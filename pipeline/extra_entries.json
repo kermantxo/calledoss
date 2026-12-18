@@ -7456,7 +7456,7 @@
   ]
  },
  "manual-2026-12-20-xxxi-carrera-de-navidad-de-pielagos": {
-  "_fuente": "Lista DEFINITIVA de inscritos de la Federación Cántabra (fcatle.com, 17/12/2026, 851 inscritos): la lee el programa (from_fca_pdf). Aquí solo los podios de la edición anterior que están inscritos, según la crónica oficial de la Federación Cántabra (22/12/2025) y la de 23/12/2024 para Pablo Sánchez. no_destacar: sus méritos de la base parecen de otro atleta con el mismo nombre (sin confirmar).",
+  "_fuente": "Lista DEFINITIVA de inscritos de la Federación Cántabra (fcatle.com, 17/12/2026, 851 inscritos): la lee el programa (from_fca_pdf). Aquí solo los podios de la edición anterior que están inscritos, según la crónica oficial de la Federación Cántabra (22/12/2025) y la de 23/12/2024 para Pablo Sánchez. no_destacar: sus méritos de la base parecen de otro atleta con el mismo nombre (sin confirmar). Ricardo Lanza: añadido como destacado por Kerman (19/12/2026); está en la lista oficial.",
   "fuente": [
    "https://www.fcatle.com/wp-content/uploads/2026/11/inscritos2026_renedo.pdf",
    "https://www.fcatle.com/irene-pelayo-y-jorge-ruiz-vencen-en-la-carrera-de-navidad-de-pielagos/",
@@ -7489,12 +7489,20 @@
     "bib": 3
    },
    {
+    "name": "Ricardo Lanza Lopez",
+    "sex": "M",
+    "club": "CD Mainsa - Losada y Asociados",
+    "event": "Absoluto/Máster M40 (5.500m) masculino",
+    "note": "Inscrito en la carrera absoluta (destacado a petición de Kerman)",
+    "bib": 4
+   },
+   {
     "name": "Irene Pelayo Gonzalez",
     "sex": "F",
     "club": "Atletismo Pielagos",
     "event": "Absoluto/Máster F40 (4.400m) femenino",
     "note": "Ganadora de la pasada edición",
-    "bib": 4
+    "bib": 5
    },
    {
     "name": "Elena Victoria Fernandez Alonso",
@@ -7502,7 +7510,7 @@
     "club": "Unicaja Jaen - Paraiso Interior",
     "event": "Absoluto/Máster F40 (4.400m) femenino",
     "note": "2.ª en la pasada edición",
-    "bib": 5
+    "bib": 6
    },
    {
     "name": "Dolores Marco Oyarzabal",
@@ -7510,7 +7518,7 @@
     "club": "Kon Sports",
     "event": "Absoluto/Máster F40 (4.400m) femenino",
     "note": "3.ª en la pasada edición",
-    "bib": 6
+    "bib": 7
    }
   ],
   "no_destacar": [
