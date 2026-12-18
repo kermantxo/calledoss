@@ -389,6 +389,40 @@ def mark_previous_podium(http, rows, prev):
     return out
 
 
+def from_fca_pdf(http, url):
+    """«Listado DEFINITIVO de inscripciones» de la Federación Cántabra (fcatle.com): bloques «18:20 - Absoluto/Máster
+    M40 Masculino (5.500m)» y filas «Dorsal [Conf.] Sexo Cat. Licencia NOMBRE APELLIDOS dd/mm/aaaa CLUB». Al final
+    repite a todos por dorsal: ahí se corta (el dorsal vuelve a empezar). No se guarda ni la licencia ni la fecha."""
+    import io
+    import pdfplumber
+    c = http.get(url, timeout=120).content
+    if b"%PDF" not in c[:1024]:
+        return []
+    with pdfplumber.open(io.BytesIO(c)) as pdf:
+        lines = "\n".join((p.extract_text() or "") for p in pdf.pages).split("\n")
+    if not any("Listado" in l and "inscripciones" in l for l in lines[:5]):
+        return []
+    rx = re.compile(r"^(\d+)\s+(?:\S\s+)?([MF])\s+([MF][A-Z0-9]{2,4})\s+\S+\s+(.+?)\s+\d{2}/\d{2}/\d{4}\s*(.*)$")
+    rows, sec, last = [], None, 0
+    for l in lines:
+        m = re.match(r"^\d{1,2}:\d{2} - (.+)$", l.strip())
+        if m:
+            sec, last = m.group(1).strip(), 0
+            continue
+        r = rx.match(l.strip())
+        if not (r and sec):
+            continue
+        bib = int(r.group(1))
+        if bib < last:  # empieza el listado general por dorsal: ya no es de esta prueba
+            sec = None
+            continue
+        last = bib
+        name = " ".join(w.capitalize() if not re.match(r"^(DE|DEL|LA|LAS|LOS|Y)$", w) else w.lower() for w in r.group(4).split())
+        rows.append({"event": sec, "name": name, "sex": r.group(2), "club": clean(r.group(5)).title(), "cat": r.group(3),
+                     "popular": False, "text": name})
+    return rows
+
+
 def from_pdf_entries(http, url):
     c = http.get(url, timeout=120).content
     if b"%PDF" not in c[:1024]:
@@ -617,7 +651,7 @@ def find_entries(http, it):
             pass
     if ins.lower().split("?")[0].endswith(".pdf"):
         try:
-            rows = from_rfea_pdf(http, ins) or from_rfea_category_pdf(http, ins) or from_pdf_entries(http, ins)
+            rows = from_rfea_pdf(http, ins) or from_rfea_category_pdf(http, ins) or from_fca_pdf(http, ins) or from_pdf_entries(http, ins)
             if rows:
                 return rows, [ins]
         except Exception:
@@ -762,7 +796,7 @@ def select(rows, ath, comp_type="", cap=25):
                 score += 60; reasons.append("Plusmarquista")
             if r.get("le"):
                 score += 45; reasons.append("Líder español del año")
-            if a:
+            if a and not r.get("sin_meritos"):  # sin_meritos: no_destacar (p. ej. méritos de un homónimo)
                 facts = sorted(_facts_ok(a, ev, r, comp_type), key=lambda f: -f["score"])
                 if facts:
                     score += min(sum(f["score"] for f in facts), 120)
@@ -849,7 +883,7 @@ def run(http, health, items):
             # corren, pero no son favoritos aunque tengan dorsal bajo (p. ej. una autoridad que corre): no se destacan
             nodest = {A.key(clean_name(n)[0]) for n in extra.get("no_destacar", [])}
             if nodest:
-                rows = [dict(r, elite=False, bib=None) if A.key(clean_name(r.get("name", ""))[0]) in nodest else r for r in rows]
+                rows = [dict(r, elite=False, bib=None, sin_meritos=True) if A.key(clean_name(r.get("name", ""))[0]) in nodest else r for r in rows]
             # pruebas que no se quieren en la previa (p. ej. la carrera corta «sin camiseta»)
             sin = {norm(p) for p in extra.get("excluir_pruebas", [])}
             if sin:
