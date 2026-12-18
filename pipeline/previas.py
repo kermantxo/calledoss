@@ -840,7 +840,8 @@ def select(rows, ath, comp_type="", cap=25):
         n_elite = sum(1 for x in scored if x.pop("_elite"))
         e[sex if sex in ("M", "F") else "otros"] = scored[:max(PER_SEX, min(n_elite, cap))]
     out = [e for e in events.values()]
-    out.sort(key=lambda e: -(len(e["M"]) + len(e["F"])))
+    # a igualdad de destacados, primero la prueba masculina (p. ej. «Absoluto M40» antes que «Absoluto F40»)
+    out.sort(key=lambda e: (-(len(e["M"]) + len(e["F"])), 0 if len(e["M"]) >= len(e["F"]) else 1))
     return out
 
 
