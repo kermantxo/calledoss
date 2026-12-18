@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Story del fin de semana · Calledoss</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* Story de Instagram (1080×1920) con el calendario del fin de semana. Se abre como story.html?d=AAAA-MM-DD (cualquier día de esa semana). */
+  :root {
+    --brand:#D9603F; --brand-dark:#B5482A; --teal:#1E7A80;
+    --ink:#1B1A19; --ink-2:#2A2826; --bg:#F7F4F0; --line:#E8E2DA; --gray:#6A645C;
+    --s:1;  /* escala: baja sola si hay muchas competiciones */
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ink); }
+  .story { width:1080px; height:1920px; display:flex; flex-direction:column; background:var(--bg); font-family:'Barlow Condensed', sans-serif; color:var(--ink); }
+
+  .top { background:var(--ink); color:#fff; padding:130px 72px 48px;  /* arriba y abajo hay margen: Instagram tapa esas zonas */ position:relative; overflow:hidden; }
+  /* calles de pista */
+  .top::after { content:""; position:absolute; left:0; right:0; bottom:0; height:14px;
+    background:repeating-linear-gradient(90deg, var(--brand) 0 120px, var(--brand-dark) 120px 240px); }
+  .brand { display:flex; align-items:center; gap:22px; }
+  .brand img { width:92px; height:auto; }
+  .brand span { font-family:'Bebas Neue', sans-serif; font-size:46px; letter-spacing:6px; color:#fff; }
+  .kicker { margin-top:36px; font-family:'Roboto Mono', monospace; font-size:30px; letter-spacing:4px; color:var(--brand); text-transform:uppercase; }
+  h1 { font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:160px; line-height:.88; letter-spacing:2px; margin-top:12px; }
+  .fechas { margin-top:18px; font-size:46px; font-weight:600; color:#E8E2DA; }
+
+  .lista { flex:1; padding:calc(40px * var(--s)) 72px calc(20px * var(--s)); display:flex; flex-direction:column; gap:calc(30px * var(--s)); overflow:hidden; }
+  .dia h2 { font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:calc(66px * var(--s)); letter-spacing:3px; color:var(--brand-dark);
+    display:flex; align-items:center; gap:20px; margin-bottom:calc(10px * var(--s)); }
+  .dia h2::after { content:""; flex:1; height:4px; background:var(--brand); opacity:.35; }
+  .comp { display:grid; grid-template-columns:calc(150px * var(--s)) 1fr; gap:26px; align-items:start;
+    padding:calc(16px * var(--s)) 0; border-bottom:2px solid var(--line); }
+  .comp:last-child { border-bottom:0; }
+  .hora { font-family:'Roboto Mono', monospace; font-weight:700; font-size:calc(38px * var(--s)); color:var(--ink); padding-top:calc(6px * var(--s)); }
+  .hora.sin { color:#B8B0A6; }
+  .nombre { font-weight:700; font-size:calc(46px * var(--s)); line-height:1.02; }
+  .meta { margin-top:calc(6px * var(--s)); font-size:calc(32px * var(--s)); font-weight:500; color:var(--gray); display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .tipo { font-family:'Roboto Mono', monospace; font-size:calc(22px * var(--s)); font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    color:#fff; background:var(--teal); padding:4px 12px; border-radius:6px; }
+  .tipo.cross { background:#5B7F2E; } .tipo.pista { background:var(--brand); } .tipo.intl { background:var(--ink-2); }
+  .vacio { font-size:44px; color:var(--gray); padding-top:40px; }
+
+  .pie { background:var(--ink); color:#fff; padding:36px 72px 190px; display:flex; justify-content:space-between; align-items:center; }
+  .pie b { font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:58px; letter-spacing:3px; color:var(--brand); }
+  .pie span { font-size:36px; font-weight:600; color:#E8E2DA; text-align:right; line-height:1.15; }
+</style>
+</head>
+<body>
+<div class="story" id="story">
+  <header class="top">
+    <div class="brand"><img src="images/logo.png" alt=""><span>CALLEDOSS</span></div>
+    <p class="kicker">Calendario</p>
+    <h1>Este finde</h1>
+    <p class="fechas" id="fechas"></p>
+  </header>
+  <main class="lista" id="lista"></main>
+  <footer class="pie"><b>calledoss.com</b><span>Horarios, inscritos y<br>resultados en directo</span></footer>
+</div>
+<script>
+(async function () {
+  const DATA = 'https://calledoss-panel.kermantxo.workers.dev/data/';
+  const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  // Lo que no es una competición de atletismo aunque venga en el calendario (p. ej. entradas vendidas por una web de inscripciones)
+  const NO_ES_CARRERA = /bel[eé]n viviente/i;
+
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const q = new URLSearchParams(location.search).get('d');
+  const base = q ? new Date(q + 'T12:00:00') : new Date();
+  // sábado y domingo de esa semana (si es domingo, ese mismo fin de semana)
+  const sab = new Date(base); sab.setDate(base.getDate() + ((6 - base.getDay() + 7) % 7) - (base.getDay() === 0 ? 7 : 0));
+  const dom = new Date(sab); dom.setDate(sab.getDate() + 1);
+  const dias = [sab, dom];
+
+  document.getElementById('fechas').textContent = sab.getMonth() === dom.getMonth()
+    ? `Sábado ${sab.getDate()} y domingo ${dom.getDate()} de ${MESES[dom.getMonth()]}`
+    : `Sábado ${sab.getDate()} de ${MESES[sab.getMonth()]} y domingo ${dom.getDate()} de ${MESES[dom.getMonth()]}`;
+
+  const limpiaNombre = n => {
+    n = (n || '').replace(/\s+/g, ' ').replace(/\s*[-–]\s*(?=[a-záéíóú])/g, ' · ').trim();
+    if (n === n.toUpperCase()) {  // TODO EN MAYÚSCULAS → normal
+      const chicas = new Set(['de','del','la','las','los','el','y','en','a']);
+      n = n.toLowerCase().split(' ').map((w, i) => (i && chicas.has(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      n = n.split(' ').map(w => /^[ivxl]{1,6}$/i.test(w) ? w.toUpperCase() : w).join(' ');  // números romanos
+    }
+    return n.replace(/\s+20\d\d$/, '').replace(/ · (\p{Ll})/u, (m, c) => ' · ' + c.toUpperCase());
+  };
+  const tipoClase = t => /cross/i.test(t) ? 'cross' : /pista|short|aire|cubierta/i.test(t) ? 'pista' : /internac/i.test(t) ? 'intl' : '';
+  const tipoTexto = (it) => {
+    const t = it.type || '';
+    if (/internac/i.test(t)) return 'Ruta · Internacional';
+    const dist = ((it.cat || '').split('·')[1] || '').trim();
+    return dist && /ruta/i.test(t) ? `Ruta · ${dist}` : t;
+  };
+  const lugar = it => (it.place || '').replace(/\s*\(i\)\s*$/i, ' (pista cubierta)').replace(/-mgh$/i, '');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+  let items = [];
+  try { items = (await (await fetch(DATA + 'calendar.json?x=' + Date.now())).json()).items || []; } catch (e) { }
+  const lista = document.getElementById('lista');
+  let total = 0, html = '';
+  for (const d of dias) {
+    const k = iso(d);
+    const del = items.filter(it => !NO_ES_CARRERA.test(it.name || '') &&
+      (it.date || '').slice(0, 10) <= k && ((it.end_date || it.date || '').slice(0, 10) >= k))
+      .sort((a, b) => (a.time ? a.time.padStart(5, '0') : '99') < (b.time ? b.time.padStart(5, '0') : '99') ? -1 : 1);
+    if (!del.length) continue;
+    total += del.length;
+    html += `<section class="dia"><h2>${DIAS[d.getDay()]} ${d.getDate()}</h2>` + del.map(it => `
+      <div class="comp">
+        <div class="hora${it.time ? '' : ' sin'}">${it.time ? esc(it.time.padStart(5, '0')) : '--:--'}</div>
+        <div><p class="nombre">${esc(limpiaNombre(it.name))}</p>
+          <p class="meta"><span class="tipo ${tipoClase(it.type || '')}">${esc(tipoTexto(it))}</span>${lugar(it) ? `<span>${esc(lugar(it))}</span>` : ''}</p></div>
+      </div>`).join('') + '</section>';
+  }
+  lista.innerHTML = html || '<p class="vacio">Sin competiciones en el calendario este fin de semana.</p>';
+  // si no cabe, se reduce todo un poco hasta que quepa
+  await document.fonts.ready;
+  let s = 1;
+  while (lista.scrollHeight > lista.clientHeight + 2 && s > 0.55) { s -= 0.04; document.documentElement.style.setProperty('--s', s); }
+  document.body.dataset.listo = total;
+})();
+</script>
+</body>
+</html>
