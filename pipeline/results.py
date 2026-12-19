@@ -208,7 +208,7 @@ def store(item, res, source, url=None):
         "place": res["place"], "source": source, "url": url, "events": len(res.get("events", [])),
         # el índice lleva solo un resumen (la ficha completa está en results/<id>.json)
         "podios": podios[:6], "n_podios": len(podios),
-        "n_sexo": {x: sum(1 for e in res.get("events", []) if e.get("sex") == x) for x in ("F", "M", "X")}, "espanoles": esp[:20], "destacados": dest[:12],
+        "n_sexo": {x: sum(1 for e in res.get("events", []) if e.get("sex") == x) for x in ("F", "M", "X")}, "espanoles": esp[:60], "destacados": dest[:12],
         "fetched": res["fetched"],
         "link_only": bool(res.get("link_only")), "incomplete": res.get("incomplete"),
     })

@@ -174,10 +174,16 @@ def render(item, res, lang="es"):
     note = '<p class="data-note">%s</p>' % e(td(res.get("incomplete"), lang)) if res.get("incomplete") else ""
     esp_block = ""
     if esp:
-        esp_block = '<h2>🇪🇸 %s</h2><table class="rank"><tbody>%s</tbody></table>' % (T["spaniards"], "".join(
-            '<tr><td class="rk%s">%s</td><td><b>%s</b><small>%s</small></td><td class="mark">%s</td></tr>'
-            % (_medal(r), e(r.get("pos")), e(r.get("name")), e("%s · %s" % (td(r.get("event", ""), lang), td(r.get("round", ""), lang))), e(r.get("mark")))
-            for r in esp))
+        # por prueba (categoría y género), primero masculino: cada carrera por separado
+        from .quality import event_sex
+        evs = list(dict.fromkeys(r.get("event", "") for r in esp))
+        evs.sort(key=lambda n: {"M": 0, "F": 1}.get(event_sex({"name": n}), 2))
+        esp_block = '<h2>🇪🇸 %s</h2><div class="roster-grid">%s</div>' % (T["spaniards"], "".join(
+            '<div class="event-block"><h3>%s</h3><table class="rank"><tbody>%s</tbody></table></div>' % (e(td(ev, lang)), "".join(
+                '<tr><td class="rk%s">%s</td><td><b>%s</b>%s</td><td class="mark">%s</td></tr>'
+                % (_medal(r), e(r.get("pos")), e(r.get("name")),
+                   '<small>%s</small>' % e(td(r.get("round", ""), lang)) if r.get("round") and r.get("round").lower() != "final" else "",
+                   e(r.get("mark"))) for r in esp if r.get("event", "") == ev)) for ev in evs))
     home = NAV[lang][0][0]
     results = NAV[lang][2][0]
     nav = "".join('<a href="%s">%s</a>' % (h, t) for h, t in NAV[lang])

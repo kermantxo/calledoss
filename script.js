@@ -5090,8 +5090,15 @@ function renderResultSummary(r){
   }
   const blocks = [];
   if(r.espanoles && r.espanoles.length){
-    blocks.push(`<div class="event-block"><div class="event-block-head"><h3>🇪🇸 ${t('Españoles')}</h3><span>${r.espanoles.length}</span></div>
-      ${resultTable(r.espanoles.map(x=>({...x, club: td(x.event) + (x.round ? ' · ' + td(x.round) : '')})), false)}</div>`);
+    // españoles por prueba (categoría y género), primero masculino: cada carrera por separado
+    const pruebas = [...new Set(r.espanoles.map(x => x.event))];
+    const orden = sx => sx === 'M' ? 0 : sx === 'F' ? 1 : 2;
+    pruebas.sort((a, b) => orden(eventSex({name: a})) - orden(eventSex({name: b})));
+    pruebas.forEach(ev => {
+      const lista = r.espanoles.filter(x => x.event === ev);
+      blocks.push(`<div class="event-block"><div class="event-block-head"><h3>🇪🇸 ${esc(td(ev))}</h3><span>${lista.length}</span></div>
+        ${resultTable(lista.map(x=>({...x, club: x.round && !/^final$/i.test(x.round) ? td(x.round) : (x.club || '')})), false)}</div>`);
+    });
   }
   if(r.destacados && r.destacados.length){
     blocks.push(`<div class="event-block"><div class="event-block-head"><h3>⭐ ${t('Destacados')}</h3><span>${r.destacados.length}</span></div>
