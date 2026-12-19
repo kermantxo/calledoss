@@ -150,6 +150,34 @@ def _keep_previous(rid, res, source):
     res["events"] = list(res.get("events", [])) + [e for e in old.get("events", []) if k(e) not in hay]
 
 
+def _podio_espanol(item, res):
+    """Cross y ruta en España (Kerman, 20/12/2026): si en el podio general hay extranjeros, se añade dentro de
+    la misma prueba el podio español (los tres primeros con nacionalidad ESP según la clasificación oficial).
+    Si el podio general es todo español, solo el podio general."""
+    import re
+    if not item or (item.get("type") or "") not in ("Cross", "Ruta") or item.get("intl"):
+        return
+    if item.get("live") and any(lv.get("kind") == "wa" for lv in item["live"]) and re.search(r"\((?!ESP)[A-Z]{3}\)", item.get("place") or ""):
+        return  # fuera de España
+    for ev in res.get("events", []):
+        rounds = ev.get("rounds") or []
+        if any(re.search(r"espa[ñn]ol", r.get("round") or "", re.I) for r in rounds):
+            continue
+        fin = next((r for r in rounds if r.get("final") and r.get("rows") and not re.match(r"categor", r.get("round") or "", re.I)), None)
+        if not fin:
+            continue
+        top = fin["rows"][:3]
+        if not any(x.get("nat") and x.get("nat") != "ESP" for x in top):
+            continue
+        esp = [x for x in fin["rows"] if x.get("nat") == "ESP"][:3]
+        if not esp:
+            continue
+        fem = (ev.get("sex") or "") == "F" or bool(re.search(r"mujer|femen|women", ev.get("name", ""), re.I))
+        rows = [dict(x, pos=str(i + 1), note=("%s.%s de la general" % (x["pos"], "ª" if fem else "º")) if str(x.get("pos", "")).isdigit() else (x.get("note") or ""))
+                for i, x in enumerate(esp)]
+        rounds.insert(rounds.index(fin) + 1, {"round": "Primeras españolas" if fem else "Primeros españoles", "final": False, "rows": rows})
+
+
 def store(item, res, source, url=None):
     """Guarda el detalle y actualiza el índice."""
     rid = item["id"] if item else "res-%s" % short_hash(url or source)
@@ -168,6 +196,7 @@ def store(item, res, source, url=None):
     _add_extra_rows(rid, res)
     for ev in res.get("events", []):
         ev["sex"] = event_sex(ev)  # la web separa femenino / masculino con este dato
+    _podio_espanol(item, res)
     res.update({"id": rid, "name": item["name"] if item else res.get("name", ""), "date": item["date"] if item else res.get("date", ""),
                 "place": item.get("place", "") if item else "", "source": source, "url": url, "fetched": iso_now()})
     save_json("results/%s.json" % rid, res, compact=True)

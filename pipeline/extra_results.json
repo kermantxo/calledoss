@@ -3,8 +3,281 @@
  "wa-7235580": {
   "fuente": "https://berlin.r.mikatiming.com/2026/ (resultados oficiales SCC EVENTS / mika:timing)",
   "filas": [
-   {"event": "Maratón Hombres", "round": "Final", "pos": "4441", "name": "Iban Garcia Azpiazu", "nat": "ESP",
-    "mark": "3:04:32", "wind": "", "note": "Tiempo neto (pistola 3:10:21) · clasificación oficial del maratón"}
+   {
+    "event": "Maratón Hombres",
+    "round": "Final",
+    "pos": "4441",
+    "name": "Iban Garcia Azpiazu",
+    "nat": "ESP",
+    "mark": "3:04:32",
+    "wind": "",
+    "note": "Tiempo neto (pistola 3:10:21) · clasificación oficial del maratón"
+   }
+  ]
+ },
+ "rfea-2026-11-08-xliv-cross-internacional-de-italica": {
+  "fuente": "https://www.rfeacontent.es/resultados/2026/campotraves/cross_italica.pdf (clasificación oficial, españoles para el podio español)",
+  "filas": [
+   {
+    "event": "Cross Hombres",
+    "round": "Final",
+    "pos": "5",
+    "name": "Thierry Ndikumwenayo",
+    "nat": "ESP",
+    "mark": "27:59",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Cross Hombres",
+    "round": "Final",
+    "pos": "6",
+    "name": "Miguel Ángel Martínez Chazarra",
+    "nat": "ESP",
+    "mark": "28:00",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Cross Mujeres",
+    "round": "Final",
+    "pos": "8",
+    "name": "Carolina Robles Campos",
+    "nat": "ESP",
+    "mark": "32:51",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Cross Mujeres",
+    "round": "Final",
+    "pos": "9",
+    "name": "María Forero Pérez",
+    "nat": "ESP",
+    "mark": "33:16",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Cross Mujeres",
+    "round": "Final",
+    "pos": "11",
+    "name": "Marta Serrano Azpiazu",
+    "nat": "ESP",
+    "mark": "33:26",
+    "wind": "",
+    "note": ""
+   }
+  ]
+ },
+ "rfea-2026-11-08-generali-maraton-malaga-0": {
+  "fuente": "https://www.rfeacontent.es/resultados/2026/ruta/maraton_malaga.pdf (clasificación oficial, españoles para el podio español)",
+  "filas": [
+   {
+    "event": "Maratón Hombres",
+    "round": "Final",
+    "pos": "14",
+    "name": "Alejandro Jiménez",
+    "nat": "ESP",
+    "mark": "2:18:14",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Maratón Hombres",
+    "round": "Final",
+    "pos": "25",
+    "name": "Alejandro Illán de la Cruz",
+    "nat": "ESP",
+    "mark": "2:32:05",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Maratón Hombres",
+    "round": "Final",
+    "pos": "32",
+    "name": "Alfonso Borbón Llorente",
+    "nat": "ESP",
+    "mark": "2:35:41",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Maratón Mujeres",
+    "round": "Final",
+    "pos": "14",
+    "name": "Eva García Moreno",
+    "nat": "ESP",
+    "mark": "2:58:11",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Maratón Mujeres",
+    "round": "Final",
+    "pos": "21",
+    "name": "Ana Casado Santamaría",
+    "nat": "ESP",
+    "mark": "3:01:11",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Maratón Mujeres",
+    "round": "Final",
+    "pos": "23",
+    "name": "Nerea Costal Cruz",
+    "nat": "ESP",
+    "mark": "3:01:50",
+    "wind": "",
+    "note": ""
+   }
+  ]
+ },
+ "rfea-2026-03-22-xxv-movistar-madrid-medio-maraton": {
+  "fuente": "https://www.rfeacontent.es/resultados/2026/ruta/mmaraton_movistar_madrid.pdf (clasificación oficial, españoles para el podio español)",
+  "filas": [
+   {
+    "event": "Medio Maratón Hombres",
+    "round": "General",
+    "pos": "8",
+    "name": "Juan Antonio Pérez Moreno",
+    "nat": "ESP",
+    "mark": "1:04:25",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Medio Maratón Hombres",
+    "round": "General",
+    "pos": "9",
+    "name": "Diego Jiménez Rodríguez",
+    "nat": "ESP",
+    "mark": "1:06:32",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Medio Maratón Hombres",
+    "round": "General",
+    "pos": "10",
+    "name": "Rubén Ángel Fernández",
+    "nat": "ESP",
+    "mark": "1:06:47",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Medio Maratón Mujeres",
+    "round": "General",
+    "pos": "4",
+    "name": "Fatima Azzahraa",
+    "nat": "ESP",
+    "mark": "1:13:53",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Medio Maratón Mujeres",
+    "round": "General",
+    "pos": "6",
+    "name": "Azucena Díaz Calvo",
+    "nat": "ESP",
+    "mark": "1:16:27",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "Medio Maratón Mujeres",
+    "round": "General",
+    "pos": "7",
+    "name": "Blanca Castaño Bravo",
+    "nat": "ESP",
+    "mark": "1:18:31",
+    "wind": "",
+    "note": ""
+   }
+  ]
+ },
+ "rfea-2026-02-14-5-k-breakfast-run-zurich-maraton-sevilla-2026": {
+  "fuente": "https://www.rfeacontent.es/resultados/2026/ruta/5km_breakfrast_Sevilla.pdf (clasificación oficial, españoles para el podio español)",
+  "filas": [
+   {
+    "event": "5K Hombres",
+    "round": "General",
+    "pos": "8",
+    "name": "David Rey Veiga",
+    "nat": "ESP",
+    "mark": "14:49",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "5K Hombres",
+    "round": "General",
+    "pos": "10",
+    "name": "Pablo Sánchez Santos",
+    "nat": "ESP",
+    "mark": "14:53",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "5K Hombres",
+    "round": "General",
+    "pos": "11",
+    "name": "Pablo Cánovas Martínez",
+    "nat": "ESP",
+    "mark": "14:57",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "5K Mujeres",
+    "round": "General",
+    "pos": "4",
+    "name": "Tamara Pérez Mera",
+    "nat": "ESP",
+    "mark": "17:09",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "5K Mujeres",
+    "round": "General",
+    "pos": "6",
+    "name": "Ángela García Torrecilla",
+    "nat": "ESP",
+    "mark": "17:24",
+    "wind": "",
+    "note": ""
+   },
+   {
+    "event": "5K Mujeres",
+    "round": "General",
+    "pos": "7",
+    "name": "Rebeca Perea Corral",
+    "nat": "ESP",
+    "mark": "17:35",
+    "wind": "",
+    "note": ""
+   }
+  ]
+ },
+ "rfea-2026-10-04-29o-medio-maraton-internacional-ciudad-de-albacete-2026": {
+  "fuente": "https://www.rfeacontent.es/resultados/2026/ruta/mmaraton_albacete.pdf (clasificación oficial, españoles para el podio español)",
+  "filas": [
+   {
+    "event": "Media maratón Mujeres",
+    "round": "Final",
+    "pos": "8",
+    "name": "Lucía Gonzálvez Alvarado",
+    "nat": "ESP",
+    "mark": "1:28:01",
+    "wind": "",
+    "note": ""
+   }
   ]
  }
 }
