@@ -6000,5 +6000,272 @@
    "Juan Luis Rodriguez Landeras",
    "Ruben Gonzalez Jorge"
   ]
+ },
+ "rfea-2026-12-26-tresmiles-de-anoeta": {
+  "atletas": [
+   {
+    "name": "Jorge David Torre Moreno",
+    "sex": "M",
+    "club": "Real Sociedad",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 1
+   },
+   {
+    "name": "Eric Guzman Gonzalez",
+    "sex": "M",
+    "club": "CA Fent Cami Mislata",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 2
+   },
+   {
+    "name": "Gonzalo Parra Maestre",
+    "sex": "M",
+    "club": "FC Barcelona",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 3
+   },
+   {
+    "name": "Mario Priego Montero",
+    "sex": "M",
+    "club": "C.A. Carnicas Serrano",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 4
+   },
+   {
+    "name": "Alex Salas Molina",
+    "sex": "M",
+    "club": "Cornellà Atlètic",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 5
+   },
+   {
+    "name": "Eduardo Menacho Miralles",
+    "sex": "M",
+    "club": "Asics Running",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 6
+   },
+   {
+    "name": "Ramon Rodriguez Jimenez",
+    "sex": "M",
+    "club": "Gatos Atletismo Madrid",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 7
+   },
+   {
+    "name": "Manex Civico Urretabizkaia",
+    "sex": "M",
+    "club": "Tolosa C.F.",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 8
+   },
+   {
+    "name": "Carlos Angel Gomez",
+    "sex": "M",
+    "club": "Trops-Cueva de Nerja",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 9
+   },
+   {
+    "name": "Estanislao Nicolás Ruiz Ullate",
+    "sex": "M",
+    "club": "Grupompleo Pamplona At",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 10
+   },
+   {
+    "name": "Marcos Crespo Sanz",
+    "sex": "M",
+    "club": "Zenit Atleet- La famiglia",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 11
+   },
+   {
+    "name": "Ander Aramendi Aginaga",
+    "sex": "M",
+    "club": "Super Amara BAT",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 12
+   },
+   {
+    "name": "Adrian de la Orden Andrino",
+    "sex": "M",
+    "club": "Atletismo Albacete",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 13
+   },
+   {
+    "name": "Martin Segurola Larrinaga",
+    "sex": "M",
+    "club": "Real Sociedad",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 14
+   },
+   {
+    "name": "Miguel Angel Chazarra Martinez",
+    "sex": "M",
+    "club": "Facsa - Playas de Castellón",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 15
+   },
+   {
+    "name": "Alex Pintado Aznar",
+    "sex": "M",
+    "club": "New Balance Team",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 16
+   },
+   {
+    "name": "Alvaro Gonzalez Fernandez",
+    "sex": "M",
+    "club": "Atletico Salamanca",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 17
+   },
+   {
+    "name": "Adam Maijo Frigola",
+    "sex": "M",
+    "club": "C.A. Adidas",
+    "event": "3000 m masculino",
+    "note": "Serie más rápida: ritmo elegido 7:40",
+    "bib": 18
+   },
+   {
+    "name": "Elena Martin Redolar",
+    "sex": "F",
+    "club": "Atletismo Pielagos",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 19
+   },
+   {
+    "name": "Jihad Essoubai El Idrissi",
+    "sex": "F",
+    "club": "Bilbao Atletismo",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 20
+   },
+   {
+    "name": "Irati Zurutuza Renom",
+    "sex": "F",
+    "club": "Real Sociedad",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 21
+   },
+   {
+    "name": "Candela Blazquez Lorenzo",
+    "sex": "F",
+    "club": "CAPEX",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 22
+   },
+   {
+    "name": "Adriana de Prado Gausi",
+    "sex": "F",
+    "club": "Atletismo Pielagos",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 23
+   },
+   {
+    "name": "Claudia Gutierrez Alonso",
+    "sex": "F",
+    "club": "Nike Running Club",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 24
+   },
+   {
+    "name": "Isabel Linares Martinez",
+    "sex": "F",
+    "club": "Alcampo Scorpio 71",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 25
+   },
+   {
+    "name": "Uxue Castro Martin",
+    "sex": "F",
+    "club": "Galdakao Atmo.",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 26
+   },
+   {
+    "name": "Uxue Mardaras Sustacha",
+    "sex": "F",
+    "club": "LEA La Blanca",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 27
+   },
+   {
+    "name": "Alicia Carrera Hernandez",
+    "sex": "F",
+    "club": "Grupompleo Pamplona At",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 28
+   },
+   {
+    "name": "Nora Zubillaga Unsain",
+    "sex": "F",
+    "club": "Real Sociedad",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 29
+   },
+   {
+    "name": "Greta Guerrero Sahm",
+    "sex": "F",
+    "club": "Alcampo Scorpio 71",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 30
+   },
+   {
+    "name": "Paloma Aznar Gabas",
+    "sex": "F",
+    "club": "Alcampo Scorpio 71",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 31
+   },
+   {
+    "name": "Carla Jimenez Sanandres",
+    "sex": "F",
+    "club": "Facsa - Playas de Castellón",
+    "event": "3000 m femenino",
+    "note": "Serie más rápida: ritmo elegido 9:20",
+    "bib": 32
+   }
+  ],
+  "solo_anunciados": true,
+  "lista_completa": false,
+  "max_por_sexo": 25,
+  "fuente": [
+   "https://docs.google.com/spreadsheets/d/1KvaDSEHRhy_CmIdyv9uRBH9S_gxQBbeU/edit?gid=1305081782#gid=1305081782"
+  ],
+  "_fuente": "Lista oficial de inscritos de los Tresmiles de Anoeta (hoja de Google de la organización, pasada por Kerman el 19/12/2026; 274 inscritos). Kerman pidió destacar la serie más rápida de cada sexo: hombres de ritmo 7:40 (Kerman dijo «7:20», pero la serie más rápida de la lista es la de 7:40) y mujeres de 9:20. Sin fecha de nacimiento ni otros datos personales."
  }
 }
