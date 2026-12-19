@@ -130,6 +130,7 @@ window.CALLEDOSS_EN = {
   "Resultados pendientes": "Results pending",
   "Disputada": "Held",
   "No celebrada": "Not held",
+  "Aplazada": "Postponed",
   "Por equipos": "Team classification",
   "Sin medalla": "No medal",
   "Plata": "Silver",

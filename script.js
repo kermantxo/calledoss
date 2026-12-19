@@ -3730,6 +3730,8 @@ const typeLabel = v => td(v);
    como título (p. ej. «¡Vuelve el cross!»); al pulsarla lleva a la sección de "view".
    Con mover:true el texto se desplaza de derecha a izquierda (se para al pasar el ratón). */
 const ALERTAS = [
+  {date:'2026-02-08', match:/campo a trav[eé]s master/i, estado:'Aplazada', portada:false,
+   texto:'El Campeonato de España de Campo a Través Máster se aplazó al 4 de octubre de 2026 (Hornachuelos).'},
   {date:'2026-11-29', match:/alcobendas/i, estado:'No celebrada', portada:false,
    texto:'El XLIV Cross Internacional de la Constitución de Alcobendas no se celebró en 2026.'},
   {date:'2026-12-20', match:/pi[ée]lagos/i, estado:'Suspendida',
