@@ -3732,6 +3732,8 @@ const typeLabel = v => td(v);
 const ALERTAS = [
   {date:'2026-02-08', match:/campo a trav[eé]s master/i, estado:'Aplazada', portada:false,
    texto:'El Campeonato de España de Campo a Través Máster se aplazó al 4 de octubre de 2026 (Hornachuelos).'},
+  {date:'2026-04-26', match:/mu[ñn]alba/i, estado:'Suspendida', portada:false,
+   texto:'La VI Muñalba Trail (Regumiel de la Sierra) se suspendió por el fallecimiento de un corredor en la prueba del día anterior.'},
   {date:'2026-11-29', match:/alcobendas/i, estado:'No celebrada', portada:false,
    texto:'El XLIV Cross Internacional de la Constitución de Alcobendas no se celebró en 2026.'},
   {date:'2026-12-20', match:/pi[ée]lagos/i, estado:'Suspendida',
@@ -5056,7 +5058,7 @@ function eventResultBlock(ev){
   const rounds = ev.rounds || [ev];
   const finals = rounds.filter(r => r.final);
   // podio español (cross y ruta): va justo después de su final
-  const shown = finals.length ? rounds.filter(r => r.final || /espa[ñn]ol|equipos/i.test(r.round || '')) : rounds;
+  const shown = finals.length ? rounds.filter(r => r.final || /espa[ñn]|equipos/i.test(r.round || '')) : rounds;
   return shown.map(rd=>{
     const rows = (rd.rows || []);
     const top = rows.slice(0, 3), rest = rows.slice(3);
