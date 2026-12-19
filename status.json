@@ -174,9 +174,9 @@
   },
   "espanoles_hoy": {
    "label": "World Athletics · españoles que compiten hoy",
-   "last_run": "2026-12-19T20:25:13+01:00",
+   "last_run": "2026-12-19T20:43:12+01:00",
    "ok": true,
-   "last_ok": "2026-12-19T20:25:35+01:00",
+   "last_ok": "2026-12-19T20:43:33+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   }
@@ -675,5 +675,5 @@
    "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/2a-maraton-internacional-elche-alicante-42k: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/2a-maraton-internacional-elche-alicante-42k"
   }
  ],
- "updated": "2026-12-19T20:41:26+01:00"
+ "updated": "2026-12-19T20:43:33+01:00"
 }
