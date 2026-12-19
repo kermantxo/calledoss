@@ -5049,7 +5049,9 @@ const RESULT_FILES = {};
 function eventResultBlock(ev){
   const rounds = ev.rounds || [ev];
   const finals = rounds.filter(r => r.final);
-  return (finals.length ? finals : rounds).map(rd=>{
+  // podio español (cross y ruta): va justo después de su final
+  const shown = finals.length ? rounds.filter(r => r.final || /espa[ñn]ol/i.test(r.round || '')) : rounds;
+  return shown.map(rd=>{
     const rows = (rd.rows || []);
     const top = rows.slice(0, 3), rest = rows.slice(3);
     return `<div class="event-block"><div class="event-block-head"><h3>${esc(td(eventTitle(ev.name)))}</h3><span>${esc(td(rd.round || ''))}</span></div>

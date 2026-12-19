@@ -116,7 +116,8 @@ def _rows(rows):
     out = []
     for r in rows:
         esp = " 🇪🇸" if r.get("nat") == "ESP" else ""
-        club = '<small>%s</small>' % e(r.get("club")) if r.get("club") and r.get("club") != "—" else ""
+        extra = " · ".join(x for x in (r.get("club") if r.get("club") != "—" else "", r.get("note")) if x)
+        club = '<small>%s</small>' % e(extra) if extra else ""
         out.append('<tr><td class="rk%s">%s</td><td><b>%s</b>%s%s</td><td class="mark">%s</td></tr>'
                    % (_medal(r), e(r.get("pos")), e(r.get("name")), esp, club, e(r.get("mark"))))
     return "".join(out)
@@ -137,7 +138,7 @@ def _events(events, lang="es"):
             blocks[ev.get("sex") if ev.get("sex") in ("F", "M") else "X"].append(
                 '<div class="event-block"><h3>%s</h3>%s</div>' % (e(td(ev.get("name"), lang)), body))
     out = ""
-    for sex, label in (("F", T["women"]), ("M", T["men"]), ("X", T["events"])):
+    for sex, label in (("M", T["men"]), ("F", T["women"]), ("X", T["events"])):  # primero masculino (Kerman)
         if blocks[sex]:
             out += '<h2>%s</h2><div class="roster-grid">%s</div>' % (label, "".join(blocks[sex]))
     return out
