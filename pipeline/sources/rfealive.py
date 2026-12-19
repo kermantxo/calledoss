@@ -197,9 +197,17 @@ def results(http, url):
                 lab.extract()
             ok = tds[5].select_one(".rfep-irm-ok")
             rec = tds[5].select_one(".rfea-record-ok")
-            rows.append({"pos": clean(tds[0].get_text()), "bib": clean(tds[1].get_text()),
+            pos, mark = clean(tds[0].get_text()), clean((ok or tds[5]).get_text(" "))
+            if not ok and pos.isdigit():
+                # concursos: quien se retira tras hacer marca sale «DNF» pero puntúa y tiene puesto;
+                # su marca es el mejor intento (erd_best) de la fila siguiente
+                nxt = tr.find_next_sibling("tr")
+                best = nxt.select_one("a.erd_best") if nxt else None
+                if best and clean(best.get_text()) not in ("", "-", "X", "x"):
+                    mark = clean(best.get_text())
+            rows.append({"pos": pos, "bib": clean(tds[1].get_text()),
                          "name": clean(tds[2].get_text(" ")), "license": "", "cat": "", "club": club,
-                         "mark": clean((ok or tds[5]).get_text(" ")), "note": clean(rec.get_text(" ")) if rec else ""})
+                         "mark": mark, "note": clean(rec.get_text(" ")) if rec else ""})
         return {"rows": rows, "status": status, "records": _records(soup)}
     for heads, t in _tables_with_names(soup):
         for tr in t.find_all("tr"):
