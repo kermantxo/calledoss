@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 20/12/2026: Europeo de cross: los españoles salen separados por categoría y género (primero hombres) y cada carrera lleva su clasificación «Por equipos» con la medalla o el puesto de España. Nuevos resultados: Gijón, Ávila, Negreira, Gran Canaria, Belarmino, 24 horas de Barcelona, Marcha de invierno (Castro Urdiales), Córdoba, Short Track máster por clubes.
 - 20/12/2026: Resultados de cross y ruta en España: si hay extranjeros en el podio general, se añade el podio español («Primeros españoles» / «Primeras españolas», con su puesto en la general). Se hace solo al guardar resultados; añadido a 10 carreras ya pasadas. En las páginas de resultados, primero masculino.
 - 19/12/2026: **Aviso en portada:** la Carrera de Navidad de Piélagos (20/12) sale como «Suspendida» por el mal tiempo (lista ALERTAS de script.js; se quita sola después del día de la prueba).
 - 19/12/2026: **Story de inscritos para Instagram (diseño fijo).** Nueva página `story-inscritos.html?id=<carrera>&hora=HH:MM` (no sale en el menú ni en Google): story 1080×1920 con los atletas destacados de una carrera, cada uno con un «dorsal» numerado (terracota hombres, turquesa mujeres), su país si no es español y, si caben, el motivo por el que se destaca. Hombres primero. Con muchos atletas los pone en dos columnas y sin motivo. Es el diseño de todas las stories de inscritos a partir de ahora.
