@@ -1,24 +1,8 @@
 {
  "date": "2026-12-19",
- "generated": "2026-12-19T00:03:49+01:00",
+ "generated": "2026-12-19T16:36:26+01:00",
  "active_day": true,
  "windows": [
-  {
-   "id": "rfea-2026-12-19-v-trofeu-nadal",
-   "name": "V Trofeu Nadal",
-   "place": "Castellón-mgh",
-   "source": "RFEA",
-   "start": "2026-12-19T07:00:00+01:00",
-   "end": "2026-12-19T23:00:00+01:00",
-   "first": null,
-   "last": null,
-   "schedule_known": false,
-   "poll": true,
-   "intl": false,
-   "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/v-trofeu-nadal"
-   }
-  },
   {
    "id": "cronomancha-ev809",
    "name": "XX Carrera de Navidad Jareña. Memorial Ramón Alegría",
@@ -35,6 +19,23 @@
     "info": "https://timingsys.com/event/809",
     "inscritos": "https://timingsys.com/event/809/participants",
     "resultados": "https://timingsys.com/resultdata/809"
+   }
+  },
+  {
+   "id": "rfea-2026-12-19-v-trofeu-nadal",
+   "name": "V Trofeu Nadal",
+   "place": "Castellón-mgh",
+   "source": "RFEA",
+   "start": "2026-12-19T09:00:00+01:00",
+   "end": "2026-12-19T14:50:00+01:00",
+   "first": "10:00",
+   "last": "12:50",
+   "schedule_known": true,
+   "poll": true,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/v-trofeu-nadal",
+    "directo": "https://conersyslive.es/Results/Schedule?chid=2026CVA70362"
    }
   },
   {
@@ -68,23 +69,6 @@
    "links": {
     "inscritos": "https://inscripciones.runvasport.es/inscripcion/xxiii-carrera-popular-venta-de-banos/",
     "resultados": "https://www.avaibooksports.com/inscripcion/xxiii-carrera-popular-venta-de-banos/clasificaciones/"
-   }
-  },
-  {
-   "id": "avaibook-belen-viviente-cabezon-de-pisuerga-3",
-   "name": "Belén Viviente Cabezón de Pisuerga",
-   "place": "",
-   "source": "AvaiBook (Runvasport)",
-   "start": "2026-12-19T18:00:00+01:00",
-   "end": "2026-12-20T01:00:00+01:00",
-   "first": "19:00",
-   "last": null,
-   "schedule_known": true,
-   "poll": false,
-   "intl": false,
-   "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/belen-viviente-cabezon-de-pisuerga-3/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/belen-viviente-cabezon-de-pisuerga-3/clasificaciones/"
    }
   }
  ]
