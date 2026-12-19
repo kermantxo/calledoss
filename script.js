@@ -5054,7 +5054,7 @@ function eventResultBlock(ev){
   const rounds = ev.rounds || [ev];
   const finals = rounds.filter(r => r.final);
   // podio español (cross y ruta): va justo después de su final
-  const shown = finals.length ? rounds.filter(r => r.final || /espa[ñn]ol/i.test(r.round || '')) : rounds;
+  const shown = finals.length ? rounds.filter(r => r.final || /espa[ñn]ol|equipos/i.test(r.round || '')) : rounds;
   return shown.map(rd=>{
     const rows = (rd.rows || []);
     const top = rows.slice(0, 3), rest = rows.slice(3);

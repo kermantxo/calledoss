@@ -155,7 +155,11 @@ def _podio_espanol(item, res):
     la misma prueba el podio español (los tres primeros con nacionalidad ESP según la clasificación oficial).
     Si el podio general es todo español, solo el podio general."""
     import re
-    if not item or (item.get("type") or "") not in ("Cross", "Ruta") or item.get("intl"):
+    if not item or item.get("intl"):
+        return
+    tipo = item.get("type") or ""
+    if tipo not in ("Cross", "Ruta") and not (tipo in ("", "Otras") and re.search(
+            r"marat|medio mara|mitja|\b\d+ ?k\b|\bkm\b|cross|campo a trav|carrera|carreira|cursa|san silvestre|milla", item.get("name") or "", re.I)):
         return
     if item.get("live") and any(lv.get("kind") == "wa" for lv in item["live"]) and re.search(r"\((?!ESP)[A-Z]{3}\)", item.get("place") or ""):
         return  # fuera de España
