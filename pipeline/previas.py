@@ -912,7 +912,11 @@ def run(http, health, items):
                 entry["status"] = "no_publicados"
             out.append(entry)
             continue
-        events = select(rows, ath, it.get("type", ""), cap=(extra or {}).get("max_por_sexo", 25))
+        sel_rows = rows
+        if es_internacional(it) and any(lv.get("kind") == "wa" for lv in it.get("live") or []):
+            # World Athletics fuera de España: SOLO españoles de la lista de inscritos (Kerman, 19/12/2026)
+            sel_rows = [r for r in rows if r.get("nat") == "ESP"]
+        events = select(sel_rows, ath, it.get("type", ""), cap=(extra or {}).get("max_por_sexo", 25))
         # carreras de un solo sexo (Carrera de la Mujer, Liga Iberdrola...): fuera los destacados del otro
         solo = only_sex(it["name"])
         if solo:
