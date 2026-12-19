@@ -3730,6 +3730,8 @@ const typeLabel = v => td(v);
    como título (p. ej. «¡Vuelve el cross!»); al pulsarla lleva a la sección de "view".
    Con mover:true el texto se desplaza de derecha a izquierda (se para al pasar el ratón). */
 const ALERTAS = [
+  {date:'2026-12-20', match:/pi[ée]lagos/i, estado:'Suspendida',
+   texto:'La XXXI Carrera de Navidad de Piélagos (Renedo, domingo 20 de diciembre) se ha suspendido por el mal tiempo.'},
   {date:'2026-10-29', aviso:true, mover:true, estado:'Última hora',
    texto:'Helsinki, sede del Europeo al Aire Libre en 2030'},
   {date:'2026-10-18', aviso:true, estado:'¡Vuelve el cross!', view:'proximas',
