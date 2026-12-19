@@ -129,6 +129,8 @@ window.CALLEDOSS_EN = {
   "Todavía no se han encontrado resultados oficiales en ninguna fuente; se siguen buscando": "No official results have been found in any source yet; the search continues",
   "Resultados pendientes": "Results pending",
   "Disputada": "Held",
+  "No celebrada": "Not held",
+  "Suspendida": "Cancelled",
   "Página de resultados de esta competición": "Results page for this competition",
   "(para compartir o guardar)": "(to share or save)",
   "Resultados aún no publicados": "Results not published yet",

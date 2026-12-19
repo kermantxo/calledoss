@@ -3730,6 +3730,8 @@ const typeLabel = v => td(v);
    como título (p. ej. «¡Vuelve el cross!»); al pulsarla lleva a la sección de "view".
    Con mover:true el texto se desplaza de derecha a izquierda (se para al pasar el ratón). */
 const ALERTAS = [
+  {date:'2026-11-29', match:/alcobendas/i, estado:'No celebrada', portada:false,
+   texto:'El XLIV Cross Internacional de la Constitución de Alcobendas no se celebró en 2026.'},
   {date:'2026-12-20', match:/pi[ée]lagos/i, estado:'Suspendida',
    texto:'La XXXI Carrera de Navidad de Piélagos (Renedo, domingo 20 de diciembre) se ha suspendido por el mal tiempo.'},
   {date:'2026-10-29', aviso:true, mover:true, estado:'Última hora',
@@ -4755,7 +4757,9 @@ function renderResultsSeason(){
     const hasDetail = !!(comp && comp.events && comp.events.length) || !!auto;
     const isOpen = openResultRow === ev.id;
     const missing = !hasDetail && MISSING_IDS.has(ev.id);
-    const badge = hasDetail && !yaTerminada(ev)
+    const alertaRes = !hasDetail && alertaDe(ev);
+    const badge = alertaRes ? `<div class="tag nac">${t(alertaRes.estado)}</div>`   // suspendida / no celebrada: sin resultados que buscar
+      : hasDetail && !yaTerminada(ev)
       ? `<div class="tag live-tag">${t('En curso')}</div>`   // va entrando: los resultados ya publicados, dentro
       : hasDetail
       ? `<div class="tag intl">${t('Resultados')}</div>`
