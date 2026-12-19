@@ -49,34 +49,49 @@
   "tries": 1,
   "last": "2026-12-06"
  },
- "rfea-2026-12-08-liv-cross-nacional-ayuntamiento-de-cantimpalos": {
-  "since": "2026-12-08",
-  "tries": 16,
-  "last": "2026-12-18"
- },
  "rfea-2026-12-12-24-hores-dultrafons-en-pista-de-barcelona-1": {
   "since": "2026-12-12",
-  "tries": 11,
-  "last": "2026-12-18"
+  "tries": 12,
+  "last": "2026-12-19"
  },
  "rfea-2026-12-13-40-media-maraton-de-cordoba": {
   "since": "2026-12-13",
-  "tries": 10,
-  "last": "2026-12-18"
+  "tries": 11,
+  "last": "2026-12-19"
  },
  "rfea-2026-12-13-campeonato-de-espana-de-marcha-de-invierno-de-promocion-y-10": {
   "since": "2026-12-13",
-  "tries": 10,
-  "last": "2026-12-18"
+  "tries": 11,
+  "last": "2026-12-19"
  },
  "rfea-2026-12-13-campeonato-de-europa-de-campo-traves-1": {
   "since": "2026-12-13",
-  "tries": 10,
-  "last": "2026-12-18"
+  "tries": 11,
+  "last": "2026-12-19"
  },
  "rfea-2026-12-13-viii-cross-nacional-aniversario-alcala-patrimonio-mundial": {
   "since": "2026-12-13",
-  "tries": 10,
-  "last": "2026-12-18"
+  "tries": 11,
+  "last": "2026-12-19"
+ },
+ "rfea-2026-12-19-campeonato-de-espana-de-short-track-sub-20-por-clubes-trofeo": {
+  "since": "2026-12-19",
+  "tries": 1,
+  "last": "2026-12-19"
+ },
+ "rfea-2026-12-19-v-trofeu-nadal": {
+  "since": "2026-12-19",
+  "tries": 1,
+  "last": "2026-12-19"
+ },
+ "cronomancha-ev809": {
+  "since": "2026-12-19",
+  "tries": 1,
+  "last": "2026-12-19"
+ },
+ "avaibook-xxiii-carrera-popular-venta-de-banos": {
+  "since": "2026-12-19",
+  "tries": 1,
+  "last": "2026-12-19"
  }
 }
