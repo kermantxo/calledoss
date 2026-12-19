@@ -174,9 +174,9 @@
   },
   "espanoles_hoy": {
    "label": "World Athletics · españoles que compiten hoy",
-   "last_run": "2026-12-19T12:25:24+01:00",
+   "last_run": "2026-12-19T12:43:33+01:00",
    "ok": true,
-   "last_ok": "2026-12-19T12:25:48+01:00",
+   "last_ok": "2026-12-19T12:43:54+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   }
@@ -673,5 +673,5 @@
    "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich"
   }
  ],
- "updated": "2026-12-19T12:40:18+01:00"
+ "updated": "2026-12-19T12:43:54+01:00"
 }
