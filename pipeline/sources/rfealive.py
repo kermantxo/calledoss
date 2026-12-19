@@ -108,7 +108,9 @@ def schedule(http, chid, base=BASE):
     title = soups[0].find("h4", class_="section-title")
     events = {}
     for soup in soups:
-        wrap = soup.select_one(".rfep-hidden-desktop table#myTable") or soup.find("table", id="myTable")
+        # conersyslive.es (campeonatos territoriales) usa otra tabla, con el estado en la misma fila
+        wrap = (soup.select_one(".rfep-hidden-desktop table#myTable") or soup.find("table", id="myTable")
+                or soup.find("table", class_="upcoming-table"))
         for tr in (wrap.find_all("tr") if wrap else []):
             tds = tr.find_all("td")
             if not tds:
@@ -134,13 +136,17 @@ def schedule(http, chid, base=BASE):
                 continue
             rnd = tr.select_one(".rfep-champ-city")
             d = parse_dmy(date_el.get_text() if date_el else "")
+            if not d:
+                m = re.search(r"\d{1,2}/\d{1,2}/\d{4}", first.get_text(" "))
+                d = parse_dmy(m.group(0)) if m else None
+            badge = tr.select_one(".badge")
             events[tid] = {
                 "key": _key(link["href"]),
                 "time": clean(time_el.get_text()),
                 "date": d.isoformat() if d else None,
                 "event": clean(link.get_text()),
                 "round": clean(rnd.get_text()) if rnd else "",
-                "status": "",
+                "status": clean(badge.get_text()) if badge else "",
                 "results_url": urljoin(base, link["href"].split("&")[0]),
             }
     evs = sorted(events.values(), key=lambda e: ((e["date"] or ""), e["time"]))
@@ -179,6 +185,22 @@ def results(http, url):
     head = soup.find(string=re.compile("Hora Oficial"))
     status = "Oficial" if soup.find(string=re.compile(r"\bOficial\b")) else ""
     rows = []
+    if soup.select_one("td.birthdate-results"):
+        # conersyslive.es: puesto | dorsal | nombre + club | fecha de nacimiento (no se guarda) | - | marca + MMP/MMT | puntos
+        for tr in soup.find_all("tr"):
+            tds = tr.find_all("td")
+            if len(tds) < 6 or "birthdate-results" not in (tds[3].get("class") or []):
+                continue
+            lab = tds[2].find("span")
+            club = clean(lab.get_text()) if lab else ""
+            if lab:
+                lab.extract()
+            ok = tds[5].select_one(".rfep-irm-ok")
+            rec = tds[5].select_one(".rfea-record-ok")
+            rows.append({"pos": clean(tds[0].get_text()), "bib": clean(tds[1].get_text()),
+                         "name": clean(tds[2].get_text(" ")), "license": "", "cat": "", "club": club,
+                         "mark": clean((ok or tds[5]).get_text(" ")), "note": clean(rec.get_text(" ")) if rec else ""})
+        return {"rows": rows, "status": status, "records": _records(soup)}
     for heads, t in _tables_with_names(soup):
         for tr in t.find_all("tr"):
             tds = tr.find_all("td")
@@ -230,7 +252,9 @@ def schedule_podiums(http, chid, base=BASE):
     title = soups[0].find("h4", class_="section-title")
     events, order = {}, []
     for soup in soups:
-        wrap = soup.select_one(".rfep-hidden-desktop table#myTable") or soup.find("table", id="myTable")
+        # conersyslive.es (campeonatos territoriales) usa otra tabla, con el estado en la misma fila
+        wrap = (soup.select_one(".rfep-hidden-desktop table#myTable") or soup.find("table", id="myTable")
+                or soup.find("table", class_="upcoming-table"))
         for tr in (wrap.find_all("tr") if wrap else []):
             tds = tr.find_all("td")
             if not tds:
@@ -242,6 +266,9 @@ def schedule_podiums(http, chid, base=BASE):
                 rnd = tr.select_one(".rfep-champ-city")
                 if link and tid not in events:
                     d = parse_dmy(date_el.get_text() if date_el else "")
+                    if not d:
+                        m = re.search(r"\d{1,2}/\d{1,2}/\d{4}", tds[0].get_text(" "))
+                        d = parse_dmy(m.group(0)) if m else None
                     events[tid] = {"event": clean(link.get_text()), "round": clean(rnd.get_text()) if rnd else "",
                                    "date": d.isoformat() if d else None, "rows": [], "status": ""}
                     order.append(tid)

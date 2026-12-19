@@ -5031,5 +5031,15 @@
   "info": "https://www.fcatle.com/wp-content/uploads/2026/11/previas2026_renedo.pdf",
   "resultados": "https://www.fcatle.com/wp-content/uploads/2026/12/resultados2026_renedo.pdf",
   "time": "15:30"
+ },
+ "rfea-2026-12-19-v-trofeu-nadal": {
+  "directo": "https://conersyslive.es/Results/Schedule?chid=2026CVA70362",
+  "live": [
+   {
+    "kind": "rfealive",
+    "chid": "2026CVA70362",
+    "base": "https://conersyslive.es"
+   }
+  ]
  }
 }
