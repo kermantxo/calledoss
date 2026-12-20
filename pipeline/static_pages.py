@@ -166,9 +166,21 @@ def render(item, res, lang="es"):
     esp = item.get("espanoles") or []
     desc = _desc(item, lang)
     url, url_es, url_en = page_url(item, lang), page_url(item, "es"), page_url(item, "en")
+    corta = SHORT.get(item.get("cal_id") or item["id"])
+    if corta:  # en castellano, la página de la competición es la de la dirección corta
+        url_es = "%s/%s" % (BASE, corta)
+        if lang == "es":
+            url = url_es
     ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "startDate": date,
           "sport": T["sport"], "url": url, "eventStatus": "https://schema.org/EventScheduled", "inLanguage": "en-GB" if lang == "en" else "es-ES",
           "location": {"@type": "Place", "name": item.get("place") or name}}
+    source, note, esp_block = _res_parts(item, res, lang)
+    return _render_res_page(item, res, lang, T, title, desc, url, url_es, url_en, ld, source, note, esp_block)
+
+
+def _res_parts(item, res, lang):
+    T = TXT[lang]
+    esp = item.get("espanoles") or []
     source = ('%s: <a href="%s" target="_blank" rel="noopener">%s</a>' % (T["source"], e(item.get("url")), e(item.get("source")))
               if item.get("url") else "%s: %s" % (T["source"], e(item.get("source"))))
     note = '<p class="data-note">%s</p>' % e(td(res.get("incomplete"), lang)) if res.get("incomplete") else ""
@@ -184,6 +196,11 @@ def render(item, res, lang="es"):
                 % (_medal(r), e(r.get("pos")), e(r.get("name")),
                    '<small>%s</small>' % e(td(r.get("round", ""), lang)) if r.get("round") and r.get("round").lower() != "final" else "",
                    e(r.get("mark"))) for r in esp if r.get("event", "") == ev)) for ev in evs))
+    return source, note, esp_block
+
+
+def _render_res_page(item, res, lang, T, title, desc, url, url_es, url_en, ld, source, note, esp_block):
+    name, date = item["name"], item["date"]
     home = NAV[lang][0][0]
     results = NAV[lang][2][0]
     nav = "".join('<a href="%s">%s</a>' % (h, t) for h, t in NAV[lang])
@@ -271,6 +288,8 @@ def sitemap(pages):
 
 def run():
     idx = (load_json("results/index.json", {}) or {}).get("items", [])
+    comp_items = _comp_items()
+    old_short = build_short(comp_items)
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(OUT_EN, exist_ok=True)
     keep, pages = set(), []
@@ -293,7 +312,8 @@ def run():
         for f in os.listdir(folder):
             if f.endswith(".html") and f not in keep:
                 os.remove(os.path.join(folder, f))
-    pages += run_comps()  # página de cada competición que no ha pasado
+    pages = [p for p in pages if "/en/results/" in p[0]]  # en castellano, la página de cada competición es la corta
+    pages += run_comps(comp_items, old_short)
     sitemap(pages)
     return len(keep)
 
@@ -313,6 +333,7 @@ CTXT = {
            "time": "Hora de inicio", "until": "hasta el", "links": "Enlaces oficiales", "res": "Ver los resultados →",
            "all": "← Todas las próximas competiciones", "regs": "%d inscritos", "none": "Sin destacados según los criterios.",
            "desc": "%s (%s%s): horario, enlaces oficiales e inscritos.",
+           "pending": "Ya se ha disputado. Los resultados aparecerán aquí en cuanto se publiquen.",
            "L": {"inscritos": "📋 Inscritos", "resultados": "🏁 Resultados", "directo": "🔴 Directo", "streaming": "📺 Streaming",
                  "horario": "🕒 Horario", "web": "🌐 Web oficial", "info": "ℹ️ Ficha oficial"}},
     "en": {"title": "%s%s: entries, schedule and preview · Calledoss", "comps": "Upcoming", "comps_href": "/en/upcoming",
@@ -322,6 +343,7 @@ CTXT = {
            "time": "Start time", "until": "until", "links": "Official links", "res": "See the results →",
            "all": "← All upcoming competitions", "regs": "%d entries", "none": "No athletes to watch by our criteria.",
            "desc": "%s (%s%s): schedule, official links and entries.",
+           "pending": "Already held. The results will appear here as soon as they are published.",
            "L": {"inscritos": "📋 Entries", "resultados": "🏁 Results", "directo": "🔴 Live", "streaming": "📺 Streaming",
                  "horario": "🕒 Schedule", "web": "🌐 Official website", "info": "ℹ️ Official page"}},
 }
@@ -411,12 +433,14 @@ def _previa(pv, lang):
     return out
 
 
-def render_comp(item, pv, res_item, lang="es"):
+def render_comp(item, pv, res_item, lang="es", res=None, today=""):
     T, R = CTXT[lang], TXT[lang]
     name, date = item["name"], item["date"]
-    title = T["title"] % (name, "" if date[:4] in name else " " + date[:4])
+    con_res = bool(res and res.get("events"))
+    pasada = (item.get("end_date") or date) < today
+    title = (TXT[lang]["title"] if con_res else T["title"]) % (name, "" if date[:4] in name else " " + date[:4])
     place = item.get("place") or ""
-    desc = T["desc"] % (name, fecha(date, lang), ", " + place if place else "")
+    desc = _desc(res_item, lang) if con_res else T["desc"] % (name, fecha(date, lang), ", " + place if place else "")
     url, url_es, url_en = comp_url(item, lang), comp_url(item, "es"), comp_url(item, "en")
     ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "startDate": date,
           "sport": R["sport"], "url": url, "eventStatus": "https://schema.org/EventScheduled",
@@ -434,10 +458,17 @@ def render_comp(item, pv, res_item, lang="es"):
                  % (e(links[k]), lab) for k, lab in T["L"].items() if links.get(k) and k != "resultados")
     if lk:
         info.append(lk)
-    if res_item:
-        info.append('🏁 <a href="%s">%s</a>' % (e(page_url(res_item, lang)[len(BASE):]), T["res"]))
-    body = "".join('<p class="data-note">%s</p>' % x for x in info)
-    body += "<h2>%s</h2>%s" % (T["previa"], _previa(pv, lang))
+    if con_res:
+        # ya disputada y con resultados: la página pasa a ser la de resultados
+        source, note, esp_block = _res_parts(res_item, res, lang)
+        body = '<p class="data-note">🏁 <b>%s</b> · %s</p>%s%s%s' % (TXT[lang]["results"], source, note, esp_block, _events(res.get("events", []), lang))
+        if lk:
+            body += '<p class="data-note">%s</p>' % lk
+    else:
+        if pasada:
+            info.insert(0, "🏁 " + T["pending"])
+        body = "".join('<p class="data-note">%s</p>' % x for x in info)
+        body += "<h2>%s</h2>%s" % (T["previa"], _previa(pv, lang))
     nav = "".join('<a href="%s">%s</a>' % (h, t) for h, t in NAV[lang])
     sw_text, sw_lang, sw_label = R["switch"]
     nav += '<a class="lang-switch" href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>' % (
@@ -477,66 +508,95 @@ def render_comp(item, pv, res_item, lang="es"):
 <main class="static-results static-comp">
   <section class="view active">
     <div class="hero">
-      <div class="eyebrow"><a href="{comps_href}">{comps}</a> · {when}</div>
+      <div class="eyebrow"><a href="{sec_href}">{sec}</a> · {when}</div>
       <h1>{h1}</h1>
       <p>{place}</p>
     </div>
     {body}
-    <p class="data-note"><a href="{comps_href}">{all}</a></p>
+    <p class="data-note"><a href="{sec_href}">{all}</a></p>
   </section>
 </main>
 </body>
 </html>
-""".format(lang=lang, title=e(title), desc=e(desc), url=e(url), url_es=e(url_es), url_en=e(url_en), base=BASE,
+""".format(sec_href=NAV[lang][2][0] if con_res or pasada else T["comps_href"],
+           sec=TXT[lang]["results"] if con_res or pasada else T["comps"], lang=lang, title=e(title), desc=e(desc), url=e(url), url_es=e(url_es), url_en=e(url_en), base=BASE,
            v=STYLE_VERSION, ld=json.dumps(ld, ensure_ascii=False), home=NAV[lang][0][0], home_label=R["home"],
-           sections=R["sections"], nav=nav, comps_href=T["comps_href"], comps=T["comps"], when=e(when), h1=e(name),
-           place=e(place), body=body, all=T["all"])
+           sections=R["sections"], nav=nav, when=e(when), h1=e(name),
+           place=e(place), body=body, all=TXT[lang]["all"] if con_res or pasada else T["all"])
 
 
-def run_comps(today=None):
-    """Una página por cada cita del calendario que no ha pasado. Devuelve [(url, lastmod)] para el sitemap."""
-    import datetime as dt
-    today = today or dt.date.today().isoformat()
+def _comp_items():
+    """Todas las competiciones: las del calendario y las que solo están en resultados. [(item, resultado o None)]"""
     cal = (load_json("calendar.json", {}) or {}).get("items", [])
-    prev = {x["id"]: x for x in (load_json("previas.json", {}) or {}).get("items", [])}
     idx = (load_json("results/index.json", {}) or {}).get("items", [])
     res_by = {}
     for r in idx:
         if r.get("date") and not r.get("link_only") and r.get("n_podios"):
             res_by.setdefault(r.get("cal_id") or r["id"], r)
-    os.makedirs(OUT_C_EN, exist_ok=True)
-    pub = os.path.join(ROOT, "public")
-    alias = {k: v for k, v in (load_json_file(os.path.join(ROOT, "pipeline", "urls_cortas.json")) or {}).items() if not k.startswith("_")}
-    old = load_json_file(SHORT_FILE) or {}
-    items, seen = [], set()
+    out, seen, ids = [], set(), set()
     for it in sorted(cal, key=lambda x: (x.get("date") or "", x.get("name") or "")):
-        if not it.get("date") or not it.get("name") or (it.get("end_date") or it["date"]) < today:
-            continue
-        if page_slug(it) in seen:
+        if not it.get("date") or not it.get("name") or page_slug(it) in seen:
             continue
         seen.add(page_slug(it))
-        items.append(it)
-    # direcciones cortas: calledoss.com/<nombre>. Las puestas a mano primero; si dos citas coinciden, la segunda lleva la fecha
+        ids.add(it["id"])
+        out.append((it, res_by.get(it["id"])))
+    for key, r in res_by.items():  # resultados sin cita en el calendario
+        if key in ids or r["id"] in ids or page_slug(r) in seen:
+            continue
+        seen.add(page_slug(r))
+        out.append(({"id": key, "name": r["name"], "date": r["date"], "place": r.get("place", ""), "links": {}}, r))
+    return out
+
+
+def build_short(items):
+    """Dirección corta de cada competición (calledoss.com/<nombre>). Una vez dada no cambia nunca
+    (se guarda en competiciones-cortas.json); las puestas a mano (urls_cortas.json) mandan."""
+    alias = {k: v for k, v in (load_json_file(os.path.join(ROOT, "pipeline", "urls_cortas.json")) or {}).items() if not k.startswith("_")}
+    old = load_json_file(SHORT_FILE) or {}
     SHORT.clear()
     used = set(RESERVED)
-    for it in sorted(items, key=lambda x: (0 if x["id"] in alias else 1, x["date"])):
-        s_ = alias.get(it["id"]) or short_slug(it["name"])
+    ids = {it["id"] for it, _ in items}
+    for k, v in alias.items():
+        if k in ids:
+            SHORT[k] = v
+            used.add(v)
+    for k, v in old.items():
+        if k in ids and k not in SHORT and v not in used:
+            SHORT[k] = v
+            used.add(v)
+    for it, _ in items:
+        if it["id"] in SHORT:
+            continue
+        s_ = short_slug(it["name"])
+        if s_ in used:  # otra edición u otra cita con el mismo nombre: con el año, y si no basta, con la fecha
+            s_ = "%s-%s" % (s_, it["date"][:4])
         if s_ in used:
-            s_ = "%s-%s" % (s_, it["date"])
+            s_ = "%s-%s" % (s_[:-5], it["date"])
+        if s_ in used:
+            s_ = page_slug(it)
         used.add(s_)
         SHORT[it["id"]] = s_
+    return old
+
+
+def run_comps(items, old, today=None):
+    """Una página por competición en calledoss.com/<corta>: antes de disputarse, inscritos y previa;
+    cuando tiene resultados, los resultados. En inglés: /en/competitions/<nombre>-<fecha>."""
+    import datetime as dt
+    today = today or dt.date.today().isoformat()
+    prev = {x["id"]: x for x in (load_json("previas.json", {}) or {}).get("items", [])}
+    os.makedirs(OUT_C_EN, exist_ok=True)
+    pub = os.path.join(ROOT, "public")
     keep_en, pages = set(), []
-    for it in items:
+    for it, r in items:
+        res = (load_json("results/%s.json" % r["id"], {}) or {}) if r else {}
         pv = prev.get(it["id"])
-        with open(os.path.join(pub, SHORT[it["id"]] + ".html"), "w", encoding="utf-8") as f:
-            f.write(render_comp(it, pv, res_by.get(it["id"]), "es"))
         fname = page_slug(it) + ".html"
         keep_en.add(fname)
-        with open(os.path.join(OUT_C_EN, fname), "w", encoding="utf-8") as f:
-            f.write(render_comp(it, pv, res_by.get(it["id"]), "en"))
-        for lang in ("es", "en"):
-            pages.append((comp_url(it, lang), ((pv or {}).get("updated") or today)[:10]))
-    # citas ya pasadas: su página es la de resultados
+        for lang, path in (("es", os.path.join(pub, SHORT[it["id"]] + ".html")), ("en", os.path.join(OUT_C_EN, fname))):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(render_comp(it, pv, r, lang, res=res, today=today))
+            pages.append((comp_url(it, lang), ((r or {}).get("fetched") or (pv or {}).get("updated") or it["date"])[:10]))
     for s_ in set(old.values()) - set(SHORT.values()):
         if s_ not in RESERVED and os.path.exists(os.path.join(pub, s_ + ".html")):
             os.remove(os.path.join(pub, s_ + ".html"))

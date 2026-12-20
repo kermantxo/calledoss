@@ -13,6 +13,7 @@ var PREVIAS = [];
 
 // Idioma de la página: español (calledoss.com) o inglés (calledoss.com/en, con los textos de en.js)
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'es';
+let COMP_CORTAS = null;  // id de la competición -> dirección corta (calledoss.com/tresmiles)
 const I18N = LANG === 'en' && window.CALLEDOSS_EN ? window.CALLEDOSS_EN : null;
 const LOCALE = LANG === 'en' ? 'en-GB' : 'es-ES';
 // Textos de la web: t('Hay {n} pruebas', {n: 3}) → en inglés, la traducción de en.js (ui)
@@ -5008,6 +5009,9 @@ function renderAutoInfo(ev, opts){
 // calledoss.com/resultados/<nombre>-<fecha>. Mismo nombre que allí: minúsculas, sin tildes, guiones.
 function resultPageHref(r){
   if(!r || !r.date || r.link_only || !r.n_podios) return '';
+  // la página de cada competición (calledoss.com/<nombre>) es también la de sus resultados
+  const corta = LANG !== 'en' && COMP_CORTAS && COMP_CORTAS[r.cal_id || r.id];
+  if(corta) return '/' + corta;
   const slug = r.name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '-').slice(0, 60).replace(/^-+|-+$/g, '');
   return `${LANG === 'en' ? '/en/results' : '/resultados'}/${slug}-${r.date}`;
@@ -5016,10 +5020,9 @@ function resultPageHref(r){
 // Página propia de cada competición que no ha pasado (la genera pipeline/static_pages.py cada día):
 // calledoss.com/competiciones/<nombre>-<fecha>
 // En castellano, la dirección corta (calledoss.com/tresmiles): la lista la publica el pipeline en competiciones-cortas.json
-let COMP_CORTAS = null;
-fetch('/competiciones-cortas.json').then(r => r.ok ? r.json() : null).then(d => { if(d){ COMP_CORTAS = d; renderCompAccordion(); } }).catch(() => {});
+fetch('/competiciones-cortas.json').then(r => r.ok ? r.json() : null).then(d => { if(d){ COMP_CORTAS = d; renderAll(); } }).catch(() => {});
 function compPageHref(ev){
-  if(!ev || !ev.date || !ev.name || (ev.end_date || ev.date) < hoyISO()) return '';
+  if(!ev || !ev.date || !ev.name) return '';
   if(LANG !== 'en'){ const c = COMP_CORTAS && COMP_CORTAS[ev.id]; return c ? '/' + c : ''; }
   const slug = ev.name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '-').slice(0, 60).replace(/^-+|-+$/g, '');
