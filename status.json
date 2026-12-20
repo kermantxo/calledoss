@@ -70,21 +70,21 @@
   },
   "results": {
    "label": "Resultados (todas las fuentes)",
-   "last_run": "2026-12-20T20:50:29+01:00",
+   "last_run": "2026-12-21T00:26:16+01:00",
    "ok": true,
-   "last_ok": "2026-12-20T20:54:36+01:00",
+   "last_ok": "2026-12-21T00:32:29+01:00",
    "fails_in_a_row": 0,
-   "last_count": 5
+   "last_count": 4
   },
   "rfea_results": {
    "label": "RFEA · índice de resultados (PDF)",
-   "last_run": "2026-12-20T20:50:29+01:00",
+   "last_run": "2026-12-21T00:26:17+01:00",
    "ok": false,
    "last_ok": "2026-11-17T14:33:48+01:00",
-   "fails_in_a_row": 86,
+   "fails_in_a_row": 87,
    "last_count": 0,
    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
-   "last_error_at": "2026-12-20T20:50:38+01:00"
+   "last_error_at": "2026-12-21T00:26:26+01:00"
   },
   "backfill": {
    "label": "Carga histórica de resultados 2026",
@@ -140,9 +140,9 @@
   },
   "podcast": {
    "label": "Pódcast (último programa en Spotify)",
-   "last_run": "2026-12-20T20:56:47+01:00",
+   "last_run": "2026-12-21T00:34:25+01:00",
    "ok": true,
-   "last_ok": "2026-12-20T20:56:48+01:00",
+   "last_ok": "2026-12-21T00:34:26+01:00",
    "fails_in_a_row": 0,
    "last_count": 1,
    "last_error": "KeyError: 'state'",
@@ -150,38 +150,57 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-20T20:56:48+01:00",
+   "last_run": "2026-12-21T00:34:26+01:00",
    "ok": true,
-   "last_ok": "2026-12-20T20:56:48+01:00",
+   "last_ok": "2026-12-21T00:34:27+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   },
   "wa_mundo_cal": {
    "label": "World Athletics · calendario completo",
-   "last_run": "2026-12-20T20:54:36+01:00",
+   "last_run": "2026-12-21T00:32:29+01:00",
    "ok": true,
-   "last_ok": "2026-12-20T20:54:53+01:00",
+   "last_ok": "2026-12-21T00:32:47+01:00",
    "fails_in_a_row": 0,
-   "last_count": 2676
+   "last_count": 2623
   },
   "wa_resultados": {
    "label": "World Athletics · resultados con españoles",
-   "last_run": "2026-12-20T20:54:53+01:00",
+   "last_run": "2026-12-21T00:32:47+01:00",
    "ok": true,
-   "last_ok": "2026-12-20T20:56:13+01:00",
+   "last_ok": "2026-12-21T00:34:25+01:00",
    "fails_in_a_row": 0,
-   "last_count": 97
+   "last_count": 85
   },
   "espanoles_hoy": {
    "label": "World Athletics · españoles que compiten hoy",
-   "last_run": "2026-12-20T23:19:12+01:00",
+   "last_run": "2026-12-21T00:34:25+01:00",
    "ok": true,
-   "last_ok": "2026-12-20T23:19:32+01:00",
+   "last_ok": "2026-12-21T00:34:25+01:00",
    "fails_in_a_row": 0,
-   "last_count": 9
+   "last_count": 0
   }
  },
  "log": [
+  {
+   "at": "2026-12-21T00:29:54+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'VIII Cross Nacional Aniversario Alcalá Patrimonio Mundial': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-21T00:29:44+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'Campeonato de Europa de Campo a Través': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-21T00:26:26+01:00",
+   "level": "error",
+   "source": "rfea_results",
+   "msg": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
+   "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 212, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/results.py\", line 262, in rfea_pdf_index\n    for link in rfea.results_index(http):\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/rfea.py\", line 239, in results_index\n    soup = BeautifulSoup(http.get(url).text, \"lxml\")\n                         ^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados\n"
+  },
   {
    "at": "2026-12-20T20:54:00+01:00",
    "level": "warning",
@@ -659,25 +678,7 @@
    "level": "warning",
    "source": "rfea_detail",
    "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/amurrioko-viii-nazioarteko-krosa-viii-cross-internacional-de-amurrio: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/amurrioko-viii-nazioarteko-krosa-viii-cross-internacional-de-amurrio"
-  },
-  {
-   "at": "2026-12-16T16:29:23+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/tresmiles-de-anoeta: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/tresmiles-de-anoeta"
-  },
-  {
-   "at": "2026-12-16T16:29:14+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/xlvi-cross-internacional-de-venta-de-banos: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/xlvi-cross-internacional-de-venta-de-banos"
-  },
-  {
-   "at": "2026-12-16T16:29:05+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/lxii-urbana-internacional-iurreta-10k: 403 Client Error: Forbidden for url: https://atletismorfea.es/calendario/campeonato/lxii-urbana-internacional-iurreta-10k"
   }
  ],
- "updated": "2026-12-20T23:19:32+01:00"
+ "updated": "2026-12-21T00:34:27+01:00"
 }
