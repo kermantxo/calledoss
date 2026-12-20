@@ -5015,8 +5015,12 @@ function resultPageHref(r){
 
 // Página propia de cada competición que no ha pasado (la genera pipeline/static_pages.py cada día):
 // calledoss.com/competiciones/<nombre>-<fecha>
+// En castellano, la dirección corta (calledoss.com/tresmiles): la lista la publica el pipeline en competiciones-cortas.json
+let COMP_CORTAS = null;
+fetch('/competiciones-cortas.json').then(r => r.ok ? r.json() : null).then(d => { if(d){ COMP_CORTAS = d; renderCompAccordion(); } }).catch(() => {});
 function compPageHref(ev){
   if(!ev || !ev.date || !ev.name || (ev.end_date || ev.date) < hoyISO()) return '';
+  if(LANG !== 'en'){ const c = COMP_CORTAS && COMP_CORTAS[ev.id]; return c ? '/' + c : ''; }
   const slug = ev.name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '-').slice(0, 60).replace(/^-+|-+$/g, '');
   return `${LANG === 'en' ? '/en/competitions' : '/competiciones'}/${slug}-${ev.date}`;
