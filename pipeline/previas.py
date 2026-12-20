@@ -827,6 +827,7 @@ def select(rows, ath, comp_type="", cap=25):
                                "time": r.get("time"), "date": r.get("date"),
                                "_elite": bool(r.get("anunciado") or (r.get("bib") and r.get("elite"))),
                                "elite_anunciada": bool(r.get("anunciado")),
+                               "grupo": r.get("grupo"),  # p. ej. «Ritmo elegido 7:40»: la previa los agrupa en desplegables
                                "_orden": r["bib"] if r.get("anunciado") and r.get("bib") else None})
         # lista oficial de la organización: en el orden de sus dorsales, y por delante del resto
         scored.sort(key=lambda x: (0, x["_orden"]) if x["_orden"] is not None else (1, -x["score"]))
@@ -835,6 +836,8 @@ def select(rows, ath, comp_type="", cap=25):
         scored = fuertes + flojos[:max(0, LOCAL_FILL - len(fuertes))]
         for x in scored:
             x.pop("_orden")
+            if not x.get("grupo"):
+                x.pop("grupo", None)
         e = events.setdefault(ev, {"name": ev, "n": 0, "M": [], "F": [], "otros": []})
         e["n"] += len(seen)
         n_elite = sum(1 for x in scored if x.pop("_elite"))
@@ -873,7 +876,8 @@ def run(http, health, items):
             rows = [r for r in rows if A.key(clean_name(r.get("name", ""))[0]) not in puestos]
             rows = list(rows) + [{"event": a.get("event") or "Élite", "name": a["name"], "sex": a.get("sex", ""),
                                   "nat": a.get("nat", ""), "club": a.get("club", ""), "cat": "", "bib": a.get("bib"), "elite": a.get("elite", True), "popular": False,
-                                  "anunciado": a.get("note") or "En la élite (anunciado por la organización)", "text": a["name"]}
+                                  "anunciado": a.get("note") or "En la élite (anunciado por la organización)", "text": a["name"],
+                                  "grupo": a.get("grupo")}
                                  for a in extra.get("atletas", [])]
             fuente = extra.get("fuente")
             srcs = list(srcs) + (fuente if isinstance(fuente, list) else [fuente] if fuente else [])

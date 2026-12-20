@@ -5213,8 +5213,24 @@ function refreshFilters(){
 /* ============================================================
    PREVIAS — destacados de cada lista de inscritos
    ============================================================ */
+function previaAth(a){
+  return `
+    <div class="previa-ath"><b>${esc(a.name)}</b>${a.nat && a.nat!=='ESP' ? ` <small style="color:var(--gray)">${esc(a.nat)}</small>` : ''}
+      ${a.pb || a.sb ? `<span class="marks"> · ${a.sb ? t('MMT') + ' ' + esc(a.sb) : ''}${a.sb && a.pb ? ' · ' : ''}${a.pb ? t('MMP') + ' ' + esc(a.pb) : ''}</span>` : ''}
+      <span class="why">${a.reasons.filter(x => x !== a.grupo).map(x => esc(tdr(x))).join(' · ')}</span>
+      ${a.club ? `<span class="why">${esc(a.club)}</span>` : ''}
+    </div>`;
+}
 function previaCol(title, list){
   if(!list || !list.length) return `<div class="previa-col"><h4>${title}</h4><span style="color:var(--gray)">${t('Sin destacados según los criterios.')}</span></div>`;
+  // inscritos agrupados (p. ej. por ritmo elegido en los Tresmiles de Anoeta): un desplegable por grupo, en el orden de la lista
+  if(list.every(a => a.grupo)){
+    const grupos = [...new Set(list.map(a => a.grupo))];
+    return `<div class="previa-col"><h4>${title} <small style="color:var(--gray);font-weight:400;">· ${list.length}</small></h4>${grupos.map((g, i) => {
+      const del = list.filter(a => a.grupo === g);
+      return `<details class="previa-grupo"${i === 0 ? ' open' : ''}><summary>${esc(tdr(g))} <span>${del.length}</span></summary>${del.map(previaAth).join('')}</details>`;
+    }).join('')}</div>`;
+  }
   return `<div class="previa-col"><h4>${title}</h4>${list.map(a=>`
     <div class="previa-ath"><b>${esc(a.name)}</b>${a.nat && a.nat!=='ESP' ? ` <small style="color:var(--gray)">${esc(a.nat)}</small>` : ''}
       ${a.pb || a.sb ? `<span class="marks"> · ${a.sb ? t('MMT') + ' ' + esc(a.sb) : ''}${a.sb && a.pb ? ' · ' : ''}${a.pb ? t('MMP') + ' ' + esc(a.pb) : ''}</span>` : ''}

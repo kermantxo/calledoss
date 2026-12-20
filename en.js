@@ -1156,6 +1156,10 @@ window.CALLEDOSS_EN = {
  ],
  "reasons": [
   [
+   "^Ritmo elegido (\\d+:\\d\\d)$",
+   "Chosen pace $1"
+  ],
+  [
    "^Ganador(?:a)? de la edición de (\\d{4}) \\((.+)\\)$",
    "Winner of the $1 edition (⟦$2⟧)"
   ],
