@@ -303,6 +303,39 @@
         "sex": "F"
        }
       ]
+     },
+     {
+      "name": "Sub-14 femenino",
+      "round": "Podio (rótulo de la retransmisión)",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Leire González Perea",
+        "nat": "ESP",
+        "club": "",
+        "cat": "",
+        "mark": "8:21",
+        "sex": "F"
+       },
+       {
+        "pos": "2",
+        "name": "Amelia de la Parte Paniego",
+        "nat": "ESP",
+        "club": "",
+        "cat": "",
+        "mark": "8:31",
+        "sex": "F"
+       },
+       {
+        "pos": "3",
+        "name": "Ana Sendino Cortés",
+        "nat": "ESP",
+        "club": "",
+        "cat": "",
+        "mark": "8:43",
+        "sex": "F"
+       }
+      ]
      }
     ],
     "source": "Retransmisión oficial (ADOC)",
