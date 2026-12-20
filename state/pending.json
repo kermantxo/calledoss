@@ -76,42 +76,27 @@
  },
  "rfea-2026-12-19-campeonato-de-espana-de-short-track-sub-20-por-clubes-trofeo": {
   "since": "2026-12-19",
-  "tries": 5,
+  "tries": 6,
   "last": "2026-12-20"
  },
  "rfea-2026-12-19-v-trofeu-nadal": {
   "since": "2026-12-19",
-  "tries": 5,
+  "tries": 6,
   "last": "2026-12-20"
  },
  "rfea-2026-12-20-47-edicion-media-maraton-sevilla-los-palacios": {
   "since": "2026-12-20",
-  "tries": 1,
-  "last": "2026-12-20"
- },
- "cronomancha-ev808": {
-  "since": "2026-12-20",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-20"
  },
  "rfea-2026-12-20-lxii-urbana-internacional-iurreta-10k": {
   "since": "2026-12-20",
-  "tries": 1,
-  "last": "2026-12-20"
- },
- "rfea-2026-12-20-xlvi-cross-internacional-de-venta-de-banos": {
-  "since": "2026-12-20",
-  "tries": 1,
-  "last": "2026-12-20"
- },
- "avaibook-xxx-carrera-del-turron-y-del-polvoron-arroyo-de-la-encomienda": {
-  "since": "2026-12-20",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-20"
  },
  "manual-2026-12-20-xxxi-carrera-de-navidad-de-pielagos": {
   "since": "2026-12-20",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-20"
  }
 }
