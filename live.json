@@ -126,15 +126,16 @@
     "events": [
      {
       "name": "Absoluta masculina",
-      "round": "Podio (rótulo de la retransmisión)",
+      "round": "Clasificación",
       "rows": [
        {
         "pos": "1",
         "name": "Graham Blanks",
         "nat": "USA",
         "club": "",
-        "cat": "",
         "mark": "30:21",
+        "wind": "",
+        "note": "",
         "sex": "M"
        },
        {
@@ -142,8 +143,9 @@
         "name": "Bryan Kiptoo",
         "nat": "KEN",
         "club": "",
-        "cat": "",
         "mark": "30:30",
+        "wind": "",
+        "note": "",
         "sex": "M"
        },
        {
@@ -151,32 +153,505 @@
         "name": "Aarón Las Heras",
         "nat": "ESP",
         "club": "",
-        "cat": "",
         "mark": "30:45",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       }
+      ]
+     },
+     {
+      "name": "Sub-20 masculino",
+      "round": "Clasificación",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Alejandro Domingo Mateo",
+        "nat": "",
+        "club": "Club Atletismo Narón",
+        "mark": "16:11",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "2",
+        "name": "Gonzalo Hernández Migueláñez",
+        "nat": "",
+        "club": "Club Atlético Joaquín Blume",
+        "mark": "16:21",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "3",
+        "name": "Hugo Cerezo García",
+        "nat": "",
+        "club": "Universidad De Burgos",
+        "mark": "17:20",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "4",
+        "name": "Marcos Nistal Turiel",
+        "nat": "",
+        "club": "Club Benavente Atletismo",
+        "mark": "18:49",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       }
+      ]
+     },
+     {
+      "name": "Máster masculino",
+      "round": "Clasificación",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Pedro Rojo Frias",
+        "nat": "",
+        "club": "Image Fdr",
+        "mark": "17:17",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "2",
+        "name": "Javier Bravo Diez",
+        "nat": "",
+        "club": "Vino Dé Toro Caja Rural",
+        "mark": "17:26",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "3",
+        "name": "Fernando Santamaria Marcos",
+        "nat": "",
+        "club": "Atletismo Briviesca Norpetrol",
+        "mark": "17:32",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "4",
+        "name": "Jose Maria Santamaria Ruiz",
+        "nat": "",
+        "club": "Atletismo Briviesca-Norpetrol",
+        "mark": "17:47",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "5",
+        "name": "Nacho Casas",
+        "nat": "",
+        "club": "Atlético Polanco",
+        "mark": "17:58",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "6",
+        "name": "David Cantera Harcis",
+        "nat": "",
+        "club": "Universidad De Burgos",
+        "mark": "18:17",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "7",
+        "name": "José Miguel Carreño Gonzalez",
+        "nat": "",
+        "club": "Venta Magullo Segovia",
+        "mark": "18:32",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "8",
+        "name": "Tomás Gómez Gómez",
+        "nat": "",
+        "club": "Tcyl84 Club Atletismo Puentecillas",
+        "mark": "18:35",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "9",
+        "name": "Diego Centeno Renedo",
+        "nat": "",
+        "club": "Atletismo Briviesca-Norpetrol",
+        "mark": "18:54",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "10",
+        "name": "Juan Carlos Tejedor Plaza",
+        "nat": "",
+        "club": "C.A. San Antonio",
+        "mark": "19:43",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       }
+      ]
+     },
+     {
+      "name": "Sub-18 masculino",
+      "round": "Clasificación",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Isaac Viciosa Villa",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
+        "mark": "13:26",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "2",
+        "name": "Pablo Vázquez Maiztegui",
+        "nat": "",
+        "club": "Club Atletismo Narón",
+        "mark": "13:30",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "3",
+        "name": "Manuel Hernansanz Arranz",
+        "nat": "",
+        "club": "Racing Valladolid Atletismo",
+        "mark": "13:34",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "4",
+        "name": "Andres Pelayo Salgado",
+        "nat": "",
+        "club": "Ubu Campos De Castilla",
+        "mark": "13:45",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "5",
+        "name": "Iván Vallejo Mate",
+        "nat": "",
+        "club": "Universidad De Burgos",
+        "mark": "14:04",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "6",
+        "name": "Pablo Martínez Sanz",
+        "nat": "",
+        "club": "Club Atletismo Valladolid",
+        "mark": "14:10",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "7",
+        "name": "Yonas Mateos Rodríguez",
+        "nat": "",
+        "club": "Vicky Foods",
+        "mark": "14:21",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "8",
+        "name": "Hugo Rodríguez Martín",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
+        "mark": "14:27",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "9",
+        "name": "Hugo Frontera Sanz",
+        "nat": "",
+        "club": "C.D. Ecosport",
+        "mark": "14:28",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "10",
+        "name": "Iker González Bravo",
+        "nat": "",
+        "club": "Ubu Campos De Castilla",
+        "mark": "14:34",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       }
+      ]
+     },
+     {
+      "name": "Sub-16 masculino",
+      "round": "Clasificación",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Enrique García López",
+        "nat": "",
+        "club": "Club Atletismo Narón",
+        "mark": "8:17",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "2",
+        "name": "Julio Rodríguez Martín",
+        "nat": "",
+        "club": "Trainingrey",
+        "mark": "8:19",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "3",
+        "name": "Mateo Delgado Amigo",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
+        "mark": "8:24",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "4",
+        "name": "Markel Sáenz De Buruaga Molina",
+        "nat": "",
+        "club": "Ca El Prado",
+        "mark": "8:24",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "5",
+        "name": "Miguel Viciosa Villa",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
+        "mark": "8:30",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "6",
+        "name": "Guillermo Ortigueira Rivera",
+        "nat": "",
+        "club": "Club Atletismo Narón",
+        "mark": "8:31",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "7",
+        "name": "Teo Madrid Ocio",
+        "nat": "",
+        "club": "C.D.Ama",
+        "mark": "8:33",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "8",
+        "name": "Bruno Llorente Estébanez",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
+        "mark": "8:37",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "9",
+        "name": "Samuel Cantera García",
+        "nat": "",
+        "club": "Universidad De Burgos",
+        "mark": "8:42",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "10",
+        "name": "Ivan Vidal Fernandez",
+        "nat": "",
+        "club": "Sprint Atletismo Leon",
+        "mark": "8:44",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       }
+      ]
+     },
+     {
+      "name": "Sub-14 masculino",
+      "round": "Clasificación",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Juan Pablo Iglesias Santos",
+        "nat": "",
+        "club": "Ca Velsalamanca",
+        "mark": "7:42",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "2",
+        "name": "Mateo Vicario Ubierna",
+        "nat": "",
+        "club": "Atletismo Briviesca-Norpetrol",
+        "mark": "7:48",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "3",
+        "name": "Pablo Perez Lopez",
+        "nat": "",
+        "club": "Castillo-Mota Medina",
+        "mark": "8:01",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "4",
+        "name": "Pablo Nieto Toribio",
+        "nat": "",
+        "club": "Atletismo Zamora",
+        "mark": "8:07",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "5",
+        "name": "César Ortega Ibáñez",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
+        "mark": "8:12",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "6",
+        "name": "Ángel Viera Moraga",
+        "nat": "",
+        "club": "Ibercaja Capiscol",
+        "mark": "8:19",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "7",
+        "name": "Dario García Hernández",
+        "nat": "",
+        "club": "Ibercaja Capiscol",
+        "mark": "8:19",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "8",
+        "name": "Andres Yedra Perez",
+        "nat": "",
+        "club": "Atlético España De Cueto",
+        "mark": "8:20",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "9",
+        "name": "Rodrigo Sanchez Cilleros",
+        "nat": "",
+        "club": "Campos De Castilla - Universidad De Burgos",
+        "mark": "8:24",
+        "wind": "",
+        "note": "",
+        "sex": "M"
+       },
+       {
+        "pos": "10",
+        "name": "Oliver Cantalapiedra Barcenilla",
+        "nat": "",
+        "club": "Racing Valladolid Atletismo",
+        "mark": "8:26",
+        "wind": "",
+        "note": "",
         "sex": "M"
        }
       ]
      },
      {
       "name": "Absoluta femenina",
-      "round": "Podio (rótulo de la retransmisión)",
+      "round": "Clasificación",
       "rows": [
        {
         "pos": "1",
         "name": "Dorcus Chepkwemoi",
         "nat": "KEN",
         "club": "",
-        "cat": "",
-        "mark": "34:44",
+        "mark": "34:43",
+        "wind": "",
+        "note": "",
         "sex": "F"
        },
        {
         "pos": "2",
-        "name": "Ángela Viciosa",
+        "name": "Angela Viciosa",
         "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "35:16",
+        "club": "Vicky Foods Athletics",
+        "mark": "35:15",
+        "wind": "",
+        "note": "",
         "sex": "F"
        },
        {
@@ -184,276 +659,402 @@
         "name": "Cristina Ruiz",
         "nat": "ESP",
         "club": "",
-        "cat": "",
-        "mark": "35:38",
+        "mark": "35:37",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "4",
+        "name": "Rosalía Tárraga",
+        "nat": "ESP",
+        "club": "Diputación De Valencia",
+        "mark": "35:46",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "5",
+        "name": "Andrea Romero",
+        "nat": "ESP",
+        "club": "",
+        "mark": "35:55",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "6",
+        "name": "Maria Viciosa",
+        "nat": "ESP",
+        "club": "Nike",
+        "mark": "36:01",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "7",
+        "name": "Ana Marinho",
+        "nat": "POR",
+        "club": "",
+        "mark": "36:10",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "8",
+        "name": "Veerle Baker",
+        "nat": "NED",
+        "club": "",
+        "mark": "36:20",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "9",
+        "name": "Maria Barbero",
+        "nat": "ESP",
+        "club": "",
+        "mark": "37:36",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "10",
+        "name": "Beatriz Ríos",
+        "nat": "POR",
+        "club": "",
+        "mark": "37:42",
+        "wind": "",
+        "note": "",
         "sex": "F"
        }
       ]
      },
      {
-      "name": "Sub-20 masculino",
-      "round": "Podio (rótulo de la retransmisión)",
+      "name": "Sub-23 femenina",
+      "round": "Clasificación",
       "rows": [
        {
         "pos": "1",
-        "name": "Alejandro Domingo Mateo",
+        "name": "Maria Viciosa",
         "nat": "ESP",
+        "club": "Nike",
+        "mark": "36:01",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       }
+      ]
+     },
+     {
+      "name": "Sub-20 femenina",
+      "round": "Clasificación",
+      "rows": [
+       {
+        "pos": "1",
+        "name": "Candela Pérez De Peña",
+        "nat": "",
         "club": "",
-        "cat": "",
-        "mark": "16:11",
-        "sex": "M"
+        "mark": "17:29",
+        "wind": "",
+        "note": "",
+        "sex": "F"
        },
        {
         "pos": "2",
-        "name": "Gonzalo Hernández Migueláñez",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "16:21",
-        "sex": "M"
-       },
-       {
-        "pos": "3",
-        "name": "Hugo Cerezo García",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "17:20",
-        "sex": "M"
+        "name": "Andrea García Del Caño",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
+        "mark": "19:18",
+        "wind": "",
+        "note": "",
+        "sex": "F"
        }
       ]
      },
      {
-      "name": "Máster masculino",
-      "round": "Podio (rótulo de la retransmisión)",
-      "rows": [
-       {
-        "pos": "1",
-        "name": "Pedro Rojo Frías",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "17:17",
-        "sex": "M"
-       },
-       {
-        "pos": "2",
-        "name": "Javier Bravo Díez",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "17:26",
-        "sex": "M"
-       },
-       {
-        "pos": "3",
-        "name": "Fernando Santamaría Marcos",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "17:32",
-        "sex": "M"
-       }
-      ]
-     },
-     {
-      "name": "Sub-18 masculino",
-      "round": "Podio (rótulo de la retransmisión)",
-      "rows": [
-       {
-        "pos": "1",
-        "name": "Isaac Viciosa Villa",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "13:26",
-        "sex": "M"
-       },
-       {
-        "pos": "2",
-        "name": "Pablo Vázquez Maiztegui",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "13:30",
-        "sex": "M"
-       },
-       {
-        "pos": "3",
-        "name": "Manuel Hernansanz Arranz",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "13:33",
-        "sex": "M"
-       }
-      ]
-     },
-     {
-      "name": "Sub-16 masculino",
-      "round": "Podio (rótulo de la retransmisión)",
-      "rows": [
-       {
-        "pos": "1",
-        "name": "Enrique García López",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "7:15",
-        "sex": "M"
-       }
-      ]
-     },
-     {
-      "name": "Sub-14 masculino",
-      "round": "Podio (rótulo de la retransmisión)",
-      "rows": [
-       {
-        "pos": "1",
-        "name": "Juan Pablo Iglesias Santos",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "7:42",
-        "sex": "M"
-       },
-       {
-        "pos": "2",
-        "name": "Mateo Vicario Ubierna",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "7:48",
-        "sex": "M"
-       },
-       {
-        "pos": "3",
-        "name": "Pablo Pérez López",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
-        "mark": "8:01",
-        "sex": "M"
-       }
-      ]
-     },
-     {
-      "name": "Sub-18 femenino",
-      "round": "Podio (rótulo de la retransmisión)",
+      "name": "Sub-18 femenina",
+      "round": "Clasificación",
       "rows": [
        {
         "pos": "1",
         "name": "Andrea González Yagüe",
-        "nat": "ESP",
+        "nat": "",
         "club": "",
-        "cat": "",
         "mark": "15:32",
+        "wind": "",
+        "note": "",
         "sex": "F"
        },
        {
         "pos": "2",
         "name": "Alba León Gómez",
-        "nat": "ESP",
+        "nat": "",
         "club": "",
-        "cat": "",
         "mark": "15:55",
+        "wind": "",
+        "note": "",
         "sex": "F"
        },
        {
         "pos": "3",
         "name": "Clara Sanz González",
-        "nat": "ESP",
+        "nat": "",
         "club": "",
-        "cat": "",
         "mark": "15:59",
+        "wind": "",
+        "note": "",
         "sex": "F"
        }
       ]
      },
      {
-      "name": "Sub-16 femenino",
-      "round": "Podio (rótulo de la retransmisión)",
+      "name": "Sub-16 femenina",
+      "round": "Clasificación",
       "rows": [
        {
         "pos": "1",
         "name": "Elena Marín Peñas",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
+        "nat": "",
+        "club": "Ubu Campos De Castilla",
         "mark": "8:26",
+        "wind": "",
+        "note": "",
         "sex": "F"
        },
        {
         "pos": "2",
         "name": "Marta Cabeza Bermejo",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
+        "nat": "",
+        "club": "Club Puentecillas Palencia",
         "mark": "8:33",
+        "wind": "",
+        "note": "",
         "sex": "F"
        },
        {
         "pos": "3",
-        "name": "Cecilia de la Parte Paniego",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
+        "name": "Cecilia De La Parte Paniego",
+        "nat": "",
+        "club": "Ubu-Campos De Castilla",
         "mark": "8:34",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "4",
+        "name": "Maria Alvarez Nuñez",
+        "nat": "",
+        "club": "Teleno Cecinas Pablo",
+        "mark": "8:40",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "5",
+        "name": "María De Blas Sánchez",
+        "nat": "",
+        "club": "Cd Jacqueline Running Team",
+        "mark": "8:40",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "6",
+        "name": "Lucía Muga Redondo",
+        "nat": "",
+        "club": "Ubu Campos De Castilla",
+        "mark": "8:41",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "7",
+        "name": "Ainhize Romero Calvo",
+        "nat": "",
+        "club": "Ca El Prado",
+        "mark": "8:51",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "8",
+        "name": "Sara Monzon Giner",
+        "nat": "",
+        "club": "Atlético Salamanca",
+        "mark": "8:52",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "9",
+        "name": "Natalia Tello Tapia",
+        "nat": "",
+        "club": "Campos De Castilla",
+        "mark": "9:00",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "10",
+        "name": "Udane Sarasola Santamaría",
+        "nat": "",
+        "club": "Ca El Prado",
+        "mark": "9:01",
+        "wind": "",
+        "note": "",
         "sex": "F"
        }
       ]
      },
      {
-      "name": "Sub-14 femenino",
-      "round": "Podio (rótulo de la retransmisión)",
+      "name": "Sub-14 femenina",
+      "round": "Clasificación",
       "rows": [
        {
         "pos": "1",
-        "name": "Leire González Perea",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
+        "name": "Leire Gonzalez Perea",
+        "nat": "",
+        "club": "C.D.Ama",
         "mark": "8:21",
+        "wind": "",
+        "note": "",
         "sex": "F"
        },
        {
         "pos": "2",
-        "name": "Amelia de la Parte Paniego",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
+        "name": "Amelia De La Parte Paniego",
+        "nat": "",
+        "club": "Campos De Castilla - Universidad De Burgos",
         "mark": "8:31",
+        "wind": "",
+        "note": "",
         "sex": "F"
        },
        {
         "pos": "3",
         "name": "Ana Sendino Cortés",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
         "mark": "8:43",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "4",
+        "name": "Zoe Honorato Vicente",
+        "nat": "",
+        "club": "Ca Velsalamanca",
+        "mark": "8:45",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "5",
+        "name": "Idun Saez Anton",
+        "nat": "",
+        "club": "Campos De Castilla - Universidad De Burgos",
+        "mark": "8:52",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "6",
+        "name": "Emma Barca Villalobos",
+        "nat": "",
+        "club": "Vicky Foods Athletics",
+        "mark": "8:53",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "7",
+        "name": "Lucía Villar Chamorro",
+        "nat": "",
+        "club": "Ca Velsalamanca",
+        "mark": "8:53",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "8",
+        "name": "Noa Miguel Paino",
+        "nat": "",
+        "club": "Ca Velsalamanca",
+        "mark": "8:56",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "9",
+        "name": "Candela Rojo Fernández",
+        "nat": "",
+        "club": "Club Puentecillas Palencia",
+        "mark": "8:57",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "10",
+        "name": "Ariadna Hernández Cayuela",
+        "nat": "",
+        "club": "Ca Velsalamanca",
+        "mark": "8:59",
+        "wind": "",
+        "note": "",
         "sex": "F"
        }
       ]
      },
      {
-      "name": "Máster femenino",
-      "round": "Podio (rótulo de la retransmisión)",
+      "name": "Máster femenina",
+      "round": "Clasificación",
       "rows": [
        {
         "pos": "1",
         "name": "Carmen Alonso Izquierdo",
-        "nat": "ESP",
-        "club": "",
-        "cat": "",
+        "nat": "",
+        "club": "Vino Tor0 Caja Rural",
         "mark": "23:40",
+        "wind": "",
+        "note": "",
+        "sex": "F"
+       },
+       {
+        "pos": "2",
+        "name": "Isabel Hernandez Martín",
+        "nat": "",
+        "club": "C D Botijosport",
+        "mark": "24:45",
+        "wind": "",
+        "note": "",
         "sex": "F"
        }
       ]
      }
     ],
-    "source": "Retransmisión oficial (ADOC)",
-    "url": "https://www.youtube.com/watch?v=dVPXgZ4oPfA"
+    "source": "Organización (Runvasport)",
+    "url": "https://inscripciones.runvasport.es/inscripcion/xlvi-cross-internacional-de-venta-de-banos/clasificaciones/"
    },
    "checked": "2026-12-20T13:52:12+01:00",
    "updated": "2026-12-20T13:52:12+01:00"
