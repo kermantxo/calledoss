@@ -327,7 +327,27 @@ CTXT = {
 }
 
 
+SHORT = {}  # id de la cita -> dirección corta (calledoss.com/<corta>), la rellena run_comps
+SHORT_FILE = os.path.join(ROOT, "public", "competiciones-cortas.json")
+RESERVED = {"index", "panel", "calendario", "contacto", "cookies", "directo", "porra-europeo", "porra", "porras", "privacidad",
+            "proximas", "ranking", "resultados", "competiciones", "competiciones-cortas", "en", "data", "images", "fonts",
+            "story", "story-inscritos", "sitemap", "robots", "404"}
+ROMAN = re.compile(r"^(?=[mdclxvi])m{0,3}(c[md]|d?c{0,3})(x[cl]|l?x{0,3})(i[xv]|v?i{0,3})$")
+
+
+def short_slug(name):
+    """«XLVI Cross Internacional de Venta de Baños» -> «cross-internacional-de-venta-de-banos»:
+    el nombre sin números de edición, ordinales ni año."""
+    from .common import norm
+    w = [x for x in norm(name).split() if not (ROMAN.match(x) or re.match(r"^\d+[aoº]?$", x) or x in ("edicion", "ed"))]
+    while w and w[0] in ("de", "del", "la", "el"):
+        w = w[1:]
+    return "-".join(w)[:60].strip("-") or slugify(name, 60)
+
+
 def comp_url(item, lang="es"):
+    if lang != "en" and SHORT.get(item["id"]):
+        return "%s/%s" % (BASE, SHORT[item["id"]])
     return "%s/%s/%s" % (BASE, "en/competitions" if lang == "en" else "competiciones", page_slug(item))
 
 
@@ -484,23 +504,57 @@ def run_comps(today=None):
     for r in idx:
         if r.get("date") and not r.get("link_only") and r.get("n_podios"):
             res_by.setdefault(r.get("cal_id") or r["id"], r)
-    os.makedirs(OUT_C, exist_ok=True)
     os.makedirs(OUT_C_EN, exist_ok=True)
-    keep, pages = set(), []
+    pub = os.path.join(ROOT, "public")
+    alias = {k: v for k, v in (load_json_file(os.path.join(ROOT, "pipeline", "urls_cortas.json")) or {}).items() if not k.startswith("_")}
+    old = load_json_file(SHORT_FILE) or {}
+    items, seen = [], set()
     for it in sorted(cal, key=lambda x: (x.get("date") or "", x.get("name") or "")):
         if not it.get("date") or not it.get("name") or (it.get("end_date") or it["date"]) < today:
             continue
-        fname = page_slug(it) + ".html"
-        if fname in keep:
+        if page_slug(it) in seen:
             continue
-        keep.add(fname)
+        seen.add(page_slug(it))
+        items.append(it)
+    # direcciones cortas: calledoss.com/<nombre>. Las puestas a mano primero; si dos citas coinciden, la segunda lleva la fecha
+    SHORT.clear()
+    used = set(RESERVED)
+    for it in sorted(items, key=lambda x: (0 if x["id"] in alias else 1, x["date"])):
+        s_ = alias.get(it["id"]) or short_slug(it["name"])
+        if s_ in used:
+            s_ = "%s-%s" % (s_, it["date"])
+        used.add(s_)
+        SHORT[it["id"]] = s_
+    keep_en, pages = set(), []
+    for it in items:
         pv = prev.get(it["id"])
-        for lang, folder in (("es", OUT_C), ("en", OUT_C_EN)):
-            with open(os.path.join(folder, fname), "w", encoding="utf-8") as f:
-                f.write(render_comp(it, pv, res_by.get(it["id"]), lang))
+        with open(os.path.join(pub, SHORT[it["id"]] + ".html"), "w", encoding="utf-8") as f:
+            f.write(render_comp(it, pv, res_by.get(it["id"]), "es"))
+        fname = page_slug(it) + ".html"
+        keep_en.add(fname)
+        with open(os.path.join(OUT_C_EN, fname), "w", encoding="utf-8") as f:
+            f.write(render_comp(it, pv, res_by.get(it["id"]), "en"))
+        for lang in ("es", "en"):
             pages.append((comp_url(it, lang), ((pv or {}).get("updated") or today)[:10]))
-    for folder in (OUT_C, OUT_C_EN):  # citas ya pasadas: su página es la de resultados
-        for f in os.listdir(folder):
-            if f.endswith(".html") and f not in keep:
-                os.remove(os.path.join(folder, f))
+    # citas ya pasadas: su página es la de resultados
+    for s_ in set(old.values()) - set(SHORT.values()):
+        if s_ not in RESERVED and os.path.exists(os.path.join(pub, s_ + ".html")):
+            os.remove(os.path.join(pub, s_ + ".html"))
+    for f in os.listdir(OUT_C_EN):
+        if f.endswith(".html") and f not in keep_en:
+            os.remove(os.path.join(OUT_C_EN, f))
+    if os.path.isdir(OUT_C):  # la primera versión (calledoss.com/competiciones/...), sustituida por las cortas
+        for f in os.listdir(OUT_C):
+            os.remove(os.path.join(OUT_C, f))
+        os.rmdir(OUT_C)
+    with open(SHORT_FILE, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(SHORT.items())), f, ensure_ascii=False, indent=0)
     return pages
+
+
+def load_json_file(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
