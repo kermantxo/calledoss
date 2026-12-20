@@ -784,7 +784,7 @@ def select(rows, ath, comp_type="", cap=25):
         scored = []
         seen = set()
         for i, (r, a) in enumerate(lst):
-            k = A.key(r["name"])
+            k = (A.key(r["name"]), r.get("grupo") or "")  # una liebre puede ir en dos series
             if k in seen:
                 continue
             seen.add(k)

@@ -171,6 +171,7 @@ window.CALLEDOSS_EN = {
   "<b>Previa disponible</b> ({n} inscritos) en Próximas.": "<b>Preview available</b> ({n} entrants) in Upcoming.",
   "Inscritos no publicados aún.": "Entries not published yet.",
   "Página de la competición": "Competition page",
+  "Liebre": "Pacemaker",
   "Datos:": "Data:",
   "Clasificación general": "Overall standings",
   "Ver clasificación completa ({n})": "See full standings ({n})",
@@ -1156,6 +1157,10 @@ window.CALLEDOSS_EN = {
   ]
  ],
  "reasons": [
+  [
+   "^Serie (\\d+(?: [AB])?) · (\\d+:\\d\\d) h · ritmo (.+)$",
+   "Heat $1 · $2 · pace $3"
+  ],
   [
    "^Ritmo elegido (\\d+:\\d\\d)$",
    "Chosen pace $1"
