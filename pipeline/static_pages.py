@@ -293,5 +293,214 @@ def run():
         for f in os.listdir(folder):
             if f.endswith(".html") and f not in keep:
                 os.remove(os.path.join(folder, f))
+    pages += run_comps()  # página de cada competición que no ha pasado
     sitemap(pages)
     return len(keep)
+
+
+# ------------------------------------------------------------------ PÁGINA DE CADA COMPETICIÓN (Kerman, 21/12/2026)
+# calledoss.com/competiciones/<competición>-<fecha> (y /en/competitions/...): una por cada cita del calendario
+# que todavía no ha pasado, con fecha, lugar, horario, enlaces oficiales y la previa (inscritos / atletas a
+# destacar, con los desplegables por grupo, p. ej. por ritmo en los Tresmiles de Anoeta). Las ya disputadas
+# tienen su página de resultados.
+OUT_C = os.path.join(ROOT, "public", "competiciones")
+OUT_C_EN = os.path.join(ROOT, "public", "en", "competitions")
+CTXT = {
+    "es": {"title": "%s%s: inscritos, horario y previa · Calledoss", "comps": "Próximas", "comps_href": "/proximas",
+           "previa": "Inscritos y atletas a destacar", "men": "Masculino", "women": "Femenino", "other": "Sin sexo indicado en la lista",
+           "complete": "Lista oficial completa de inscritos", "dest": "Atletas a destacar", "total": "hay %d inscritos en total",
+           "updated": "actualizado", "orig": "Ver la lista de inscritos original", "nopub": "Inscritos no publicados aún. Se revisa cada día: en cuanto la organización publique la lista, aquí aparecerán.",
+           "time": "Hora de inicio", "until": "hasta el", "links": "Enlaces oficiales", "res": "Ver los resultados →",
+           "all": "← Todas las próximas competiciones", "regs": "%d inscritos", "none": "Sin destacados según los criterios.",
+           "desc": "%s (%s%s): horario, enlaces oficiales e inscritos.",
+           "L": {"inscritos": "📋 Inscritos", "resultados": "🏁 Resultados", "directo": "🔴 Directo", "streaming": "📺 Streaming",
+                 "horario": "🕒 Horario", "web": "🌐 Web oficial", "info": "ℹ️ Ficha oficial"}},
+    "en": {"title": "%s%s: entries, schedule and preview · Calledoss", "comps": "Upcoming", "comps_href": "/en/upcoming",
+           "previa": "Entries and athletes to watch", "men": "Men", "women": "Women", "other": "Sex not given in the list",
+           "complete": "Full official entry list", "dest": "Athletes to watch", "total": "%d entries in total",
+           "updated": "updated", "orig": "See the original entry list", "nopub": "Entries not published yet. Checked every day: they will appear here as soon as the organisers publish the list.",
+           "time": "Start time", "until": "until", "links": "Official links", "res": "See the results →",
+           "all": "← All upcoming competitions", "regs": "%d entries", "none": "No athletes to watch by our criteria.",
+           "desc": "%s (%s%s): schedule, official links and entries.",
+           "L": {"inscritos": "📋 Entries", "resultados": "🏁 Results", "directo": "🔴 Live", "streaming": "📺 Streaming",
+                 "horario": "🕒 Schedule", "web": "🌐 Official website", "info": "ℹ️ Official page"}},
+}
+
+
+def comp_url(item, lang="es"):
+    return "%s/%s/%s" % (BASE, "en/competitions" if lang == "en" else "competiciones", page_slug(item))
+
+
+def tdr(s, lang="en"):
+    """Motivo de un atleta destacado traducido (como tdr() de script.js)."""
+    if lang != "en" or not s:
+        return s
+    d = _en()
+    if s in d["text"]:
+        return d["text"][s]
+    for regex, r in d["_reasons"]:
+        if regex.search(s):
+            return re.sub(r"⟦(.*?)⟧", lambda m: td(m.group(1)), regex.sub(r, s))
+    return s
+
+
+def _ath(a, lang):
+    nat = ' <small>%s</small>' % e(a["nat"]) if a.get("nat") and a["nat"] != "ESP" else ""
+    why = " · ".join(e(tdr(x, lang)) for x in a.get("reasons", []) if x != a.get("grupo"))
+    return ('<div class="previa-ath"><b>%s</b>%s%s%s</div>'
+            % (e(a["name"]), nat, '<span class="why">%s</span>' % why if why else "",
+               '<span class="why">%s</span>' % e(a["club"]) if a.get("club") else ""))
+
+
+def _col(title, lst, lang):
+    T = CTXT[lang]
+    if not lst:
+        return '<div class="previa-col"><h4>%s</h4><span style="color:var(--gray)">%s</span></div>' % (title, T["none"])
+    if all(a.get("grupo") for a in lst):
+        grupos = list(dict.fromkeys(a["grupo"] for a in lst))
+        body = "".join('<details class="previa-grupo"%s><summary>%s <span>%d</span></summary>%s</details>'
+                       % (" open" if i == 0 else "", e(tdr(g, lang)), sum(1 for a in lst if a["grupo"] == g),
+                          "".join(_ath(a, lang) for a in lst if a["grupo"] == g)) for i, g in enumerate(grupos))
+        return '<div class="previa-col"><h4>%s <small>· %d</small></h4>%s</div>' % (title, len(lst), body)
+    return '<div class="previa-col"><h4>%s</h4>%s</div>' % (title, "".join(_ath(a, lang) for a in lst))
+
+
+def _previa(pv, lang):
+    T = CTXT[lang]
+    if not pv or pv.get("status") != "publicados":
+        return '<p class="data-note">📋 %s</p>' % T["nopub"]
+    ver = lambda l: [a for a in (l or []) if not a.get("nat") or a["nat"] == "ESP" or a.get("elite_anunciada")]
+    head = '⭐ <b>%s</b>' % (T["complete"] if pv.get("lista_completa") else T["dest"])
+    if not pv.get("lista_completa") and pv.get("n_inscritos"):
+        head += " · " + T["total"] % pv["n_inscritos"]
+    if pv.get("updated"):
+        head += " · %s %s" % (T["updated"], fecha(pv["updated"][:10], lang))
+    if pv.get("sources"):
+        head += '<br><a href="%s" target="_blank" rel="noopener">%s</a>' % (e(pv["sources"][0]), T["orig"])
+    out = '<p class="data-note">%s</p>' % head
+    from .quality import event_sex  # noqa: F401  (mismo criterio de sexo que el resto)
+    solo_f = bool(re.search(r"\b(mujer(es)?|femenin[oa]s?|iberdrola)\b", pv.get("name", ""), re.I))
+    for ev in pv.get("events") or []:
+        M, F, O = ver(ev.get("M")), ver(ev.get("F")), ver(ev.get("otros"))
+        if not (M or F or O):
+            continue
+        cols = ([] if solo_f else [_col(T["men"], M, lang)]) + [_col(T["women"], F, lang)]
+        out += ('<div class="previa-event"><h3>%s%s</h3><div class="previa-grid%s">%s</div>%s</div>'
+                % (e(td(ev["name"], lang)), ' <small>· %s</small>' % (T["regs"] % ev["n"]) if ev.get("n") else "",
+                   " single" if solo_f else "", "".join(cols), _col(T["other"], O, lang) if O else ""))
+    return out
+
+
+def render_comp(item, pv, res_item, lang="es"):
+    T, R = CTXT[lang], TXT[lang]
+    name, date = item["name"], item["date"]
+    title = T["title"] % (name, "" if date[:4] in name else " " + date[:4])
+    place = item.get("place") or ""
+    desc = T["desc"] % (name, fecha(date, lang), ", " + place if place else "")
+    url, url_es, url_en = comp_url(item, lang), comp_url(item, "es"), comp_url(item, "en")
+    ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "startDate": date,
+          "sport": R["sport"], "url": url, "eventStatus": "https://schema.org/EventScheduled",
+          "inLanguage": "en-GB" if lang == "en" else "es-ES", "location": {"@type": "Place", "name": place or name}}
+    if item.get("end_date"):
+        ld["endDate"] = item["end_date"]
+    when = fecha(date, lang)
+    if item.get("end_date") and item["end_date"] != date:
+        when += " %s %s" % (T["until"], fecha(item["end_date"], lang))
+    info = []
+    if item.get("time"):
+        info.append("🕒 <b>%s:</b> %s%s" % (T["time"], e(item["time"]), "–" + e(item["time_end"]) if item.get("time_end") and item["time_end"] != item["time"] else ""))
+    links = item.get("links") or {}
+    lk = "".join('<a class="ext-link" href="%s" target="_blank" rel="noopener">%s<span class="ext-arrow" aria-hidden="true">↗</span></a>'
+                 % (e(links[k]), lab) for k, lab in T["L"].items() if links.get(k) and k != "resultados")
+    if lk:
+        info.append(lk)
+    if res_item:
+        info.append('🏁 <a href="%s">%s</a>' % (e(page_url(res_item, lang)[len(BASE):]), T["res"]))
+    body = "".join('<p class="data-note">%s</p>' % x for x in info)
+    body += "<h2>%s</h2>%s" % (T["previa"], _previa(pv, lang))
+    nav = "".join('<a href="%s">%s</a>' % (h, t) for h, t in NAV[lang])
+    sw_text, sw_lang, sw_label = R["switch"]
+    nav += '<a class="lang-switch" href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>' % (
+        (url_en if lang == "es" else url_es)[len(BASE):], sw_lang, sw_lang, sw_label, sw_text)
+    return """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="es" href="{url_es}">
+<link rel="alternate" hreflang="en" href="{url_en}">
+<link rel="alternate" hreflang="x-default" href="{url_es}">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Calledoss">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{base}/images/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css?v={v}">
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="{home}" aria-label="{home_label}"><img src="/images/logo.png" alt="Calledoss"><small>CALLEDOSS</small></a>
+    <nav class="tabs tabs-static" aria-label="{sections}">
+      {nav}
+    </nav>
+  </div>
+</header>
+<main class="static-results static-comp">
+  <section class="view active">
+    <div class="hero">
+      <div class="eyebrow"><a href="{comps_href}">{comps}</a> · {when}</div>
+      <h1>{h1}</h1>
+      <p>{place}</p>
+    </div>
+    {body}
+    <p class="data-note"><a href="{comps_href}">{all}</a></p>
+  </section>
+</main>
+</body>
+</html>
+""".format(lang=lang, title=e(title), desc=e(desc), url=e(url), url_es=e(url_es), url_en=e(url_en), base=BASE,
+           v=STYLE_VERSION, ld=json.dumps(ld, ensure_ascii=False), home=NAV[lang][0][0], home_label=R["home"],
+           sections=R["sections"], nav=nav, comps_href=T["comps_href"], comps=T["comps"], when=e(when), h1=e(name),
+           place=e(place), body=body, all=T["all"])
+
+
+def run_comps(today=None):
+    """Una página por cada cita del calendario que no ha pasado. Devuelve [(url, lastmod)] para el sitemap."""
+    import datetime as dt
+    today = today or dt.date.today().isoformat()
+    cal = (load_json("calendar.json", {}) or {}).get("items", [])
+    prev = {x["id"]: x for x in (load_json("previas.json", {}) or {}).get("items", [])}
+    idx = (load_json("results/index.json", {}) or {}).get("items", [])
+    res_by = {}
+    for r in idx:
+        if r.get("date") and not r.get("link_only") and r.get("n_podios"):
+            res_by.setdefault(r.get("cal_id") or r["id"], r)
+    os.makedirs(OUT_C, exist_ok=True)
+    os.makedirs(OUT_C_EN, exist_ok=True)
+    keep, pages = set(), []
+    for it in sorted(cal, key=lambda x: (x.get("date") or "", x.get("name") or "")):
+        if not it.get("date") or not it.get("name") or (it.get("end_date") or it["date"]) < today:
+            continue
+        fname = page_slug(it) + ".html"
+        if fname in keep:
+            continue
+        keep.add(fname)
+        pv = prev.get(it["id"])
+        for lang, folder in (("es", OUT_C), ("en", OUT_C_EN)):
+            with open(os.path.join(folder, fname), "w", encoding="utf-8") as f:
+                f.write(render_comp(it, pv, res_by.get(it["id"]), lang))
+            pages.append((comp_url(it, lang), ((pv or {}).get("updated") or today)[:10]))
+    for folder in (OUT_C, OUT_C_EN):  # citas ya pasadas: su página es la de resultados
+        for f in os.listdir(folder):
+            if f.endswith(".html") and f not in keep:
+                os.remove(os.path.join(folder, f))
+    return pages
