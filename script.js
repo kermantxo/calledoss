@@ -4579,7 +4579,7 @@ function renderCompAccordion(){
         ${horarioBlock(ev)}
         ${esFuera(ev) ? espInscritosBody(pv, ev) : esIntlSinEspanoles(ev, pv) && !nElite ? '' : previaBody(pv)}
         ${comp && comp.events.length ? `<div class="roster-grid">${renderEventBlocks(comp.id, comp.events)}</div>` : ''}
-        <button class="comp-pill" style="margin-top:10px;" onclick="showCompetitionDetail('${ev.id}')">${t('Ver ficha completa →')}</button>
+        ${compPageHref(ev) ? `<a class="comp-pill active" style="margin-top:10px;display:inline-block;text-decoration:none;" href="${compPageHref(ev)}">📄 ${t('Página de la competición')} →</a>` : `<button class="comp-pill" style="margin-top:10px;" onclick="showCompetitionDetail('${ev.id}')">${t('Ver ficha completa →')}</button>`}
       </div>`;
     }
     const stLive = LIVE_DATA && LIVE_DATA.date === hoyISO() ? ((LIVE_DATA.items || {})[ev.id] || {}).status : '';
@@ -4991,7 +4991,7 @@ function renderAutoInfo(ev, opts){
     parts.push(`<div class="data-note">🕒 <b>${t('Hora de inicio')}:</b> ${ev.time}${ev.time_end && ev.time_end!==ev.time ? ' · ' + t('fin previsto') + ' ' + ev.time_end : ''}</div>`);
   }
   const pagina = compPageHref(ev);
-  if(pagina) parts.push(`<div class="data-note">📄 <a href="${pagina}"><b>${t('Página de la competición')}</b> →</a></div>`);
+  if(pagina) parts.push(`<div class="data-note"><a class="comp-pill active" style="display:inline-block;text-decoration:none;" href="${pagina}">📄 ${t('Página de la competición')} →</a></div>`);
   const links = linkButtons(Object.fromEntries(Object.entries(ev.links || {}).filter(([k]) => k !== 'resultados')));
   if(links) parts.push(`<div class="data-note">${links}</div>`);
   const pv = PREVIAS.find(p => p.id === ev.id);
