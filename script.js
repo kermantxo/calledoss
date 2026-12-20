@@ -4981,7 +4981,7 @@ function renderDestacados(list){
 // Bloque con la información automática de una cita (horario, enlaces, destacados)
 function renderAutoInfo(ev, opts){
   opts = opts || {};
-  if(!ev || (!ev.links && !ev.time && !ev.destacados && !ev.sources)) return '';
+  if(!ev || (!ev.links && !ev.time && !ev.destacados && !ev.sources && !compPageHref(ev))) return '';
   const parts = [];
   if(opts.noTimes){
     // el horario completo va en su propio bloque
@@ -4990,6 +4990,8 @@ function renderAutoInfo(ev, opts){
   } else if(ev.time){
     parts.push(`<div class="data-note">🕒 <b>${t('Hora de inicio')}:</b> ${ev.time}${ev.time_end && ev.time_end!==ev.time ? ' · ' + t('fin previsto') + ' ' + ev.time_end : ''}</div>`);
   }
+  const pagina = compPageHref(ev);
+  if(pagina) parts.push(`<div class="data-note">📄 <a href="${pagina}"><b>${t('Página de la competición')}</b> →</a></div>`);
   const links = linkButtons(Object.fromEntries(Object.entries(ev.links || {}).filter(([k]) => k !== 'resultados')));
   if(links) parts.push(`<div class="data-note">${links}</div>`);
   const pv = PREVIAS.find(p => p.id === ev.id);
@@ -5009,6 +5011,15 @@ function resultPageHref(r){
   const slug = r.name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '-').slice(0, 60).replace(/^-+|-+$/g, '');
   return `${LANG === 'en' ? '/en/results' : '/resultados'}/${slug}-${r.date}`;
+}
+
+// Página propia de cada competición que no ha pasado (la genera pipeline/static_pages.py cada día):
+// calledoss.com/competiciones/<nombre>-<fecha>
+function compPageHref(ev){
+  if(!ev || !ev.date || !ev.name || (ev.end_date || ev.date) < hoyISO()) return '';
+  const slug = ev.name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '-').slice(0, 60).replace(/^-+|-+$/g, '');
+  return `${LANG === 'en' ? '/en/competitions' : '/competiciones'}/${slug}-${ev.date}`;
 }
 
 function resultFor(calId){

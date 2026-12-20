@@ -170,6 +170,7 @@ window.CALLEDOSS_EN = {
   "Mejor marca del año:": "Season's best:",
   "<b>Previa disponible</b> ({n} inscritos) en Próximas.": "<b>Preview available</b> ({n} entrants) in Upcoming.",
   "Inscritos no publicados aún.": "Entries not published yet.",
+  "Página de la competición": "Competition page",
   "Datos:": "Data:",
   "Clasificación general": "Overall standings",
   "Ver clasificación completa ({n})": "See full standings ({n})",
