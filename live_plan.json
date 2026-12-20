@@ -42,6 +42,23 @@
    }
   },
   {
+   "id": "manual-2026-12-20-xxxi-carrera-de-navidad-de-pielagos",
+   "name": "XXXI Carrera de Navidad de Piélagos",
+   "place": "Renedo de Piélagos",
+   "source": "Manual",
+   "start": "2026-12-20T14:30:00+01:00",
+   "end": "2026-12-20T21:30:00+01:00",
+   "first": "15:30",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "inscritos": "https://www.fcatle.com/wp-content/uploads/2026/11/inscritos2026_renedo.pdf",
+    "info": "https://www.fcatle.com/wp-content/uploads/2026/11/previas2026_renedo.pdf"
+   }
+  },
+  {
    "id": "rfea-2026-12-20-lxii-urbana-internacional-iurreta-10k",
    "name": "LXII Urbana Internacional Iurreta 10K",
    "place": "Iurreta",
