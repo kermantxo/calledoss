@@ -53,6 +53,8 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 21/12/2026: Tresmiles de Anoeta: la previa enseña los 274 inscritos, en desplegables por ritmo elegido (uno por tiempo), en columnas masculina y femenina; la serie más rápida sale abierta. Sirve para cualquier lista grande separada por series (campo «grupo» en las fichas añadidas a mano).
+- 20/12/2026: Resultados del día: Venta de Baños (clasificación oficial; la absoluta masculina y el sub-18 femenino, de momento con el podio de la retransmisión), Iurreta 10K, Turrón de Arroyo, Manzanares y Media de Los Palacios. Piélagos sale como «Suspendida», sin resultados.
 - 20/12/2026: Europeo de cross: los españoles salen separados por categoría y género (primero hombres) y cada carrera lleva su clasificación «Por equipos» con la medalla o el puesto de España. Nuevos resultados: Gijón, Ávila, Negreira, Gran Canaria, Belarmino, 24 horas de Barcelona, Marcha de invierno (Castro Urdiales), Córdoba, Short Track máster por clubes.
 - 20/12/2026: Resultados de cross y ruta en España: si hay extranjeros en el podio general, se añade el podio español («Primeros españoles» / «Primeras españolas», con su puesto en la general). Se hace solo al guardar resultados; añadido a 10 carreras ya pasadas. En las páginas de resultados, primero masculino.
 - 20/12/2026: Más resultados de 2026: Campeonatos de Madrid (Absoluto, Sub-23 y Sub-18 en pista cubierta, Sub-18/Sub-23 al aire libre; podios de los PDF de la Federación de Madrid), Mundial de 50 km máster, Europeo y Mundial máster, Cto. de España de trail, carreras de ruta (Elche, Albacete, Jaén, Águilas…). Avisos de «Aplazada» (Cross máster de febrero) y «Suspendida» (Muñalba).
