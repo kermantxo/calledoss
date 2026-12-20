@@ -1,74 +1,113 @@
 {
- "date": "2026-12-19",
- "generated": "2026-12-19T23:31:21+01:00",
+ "date": "2026-12-20",
+ "generated": "2026-12-20T12:18:31+01:00",
  "active_day": true,
  "windows": [
   {
-   "id": "cronomancha-ev809",
-   "name": "XX Carrera de Navidad Jareña. Memorial Ramón Alegría",
+   "id": "cronomancha-ev808",
+   "name": "CARRERA DE NAVIDAD DE MANZANARES 2026",
    "place": "",
    "source": "Cronomancha",
-   "start": "2026-12-19T07:00:00+01:00",
-   "end": "2026-12-19T23:00:00+01:00",
+   "start": "2026-12-20T07:00:00+01:00",
+   "end": "2026-12-20T23:00:00+01:00",
    "first": null,
    "last": null,
    "schedule_known": false,
    "poll": true,
    "intl": false,
    "links": {
-    "info": "https://timingsys.com/event/809",
-    "inscritos": "https://timingsys.com/event/809/participants",
-    "resultados": "https://timingsys.com/resultdata/809"
+    "info": "https://timingsys.com/event/808",
+    "inscritos": "https://timingsys.com/event/808/participants",
+    "resultados": "https://timingsys.com/resultdata/808"
    }
   },
   {
-   "id": "rfea-2026-12-19-v-trofeu-nadal",
-   "name": "V Trofeu Nadal",
-   "place": "Castellón-mgh",
+   "id": "rfea-2026-12-20-xlvi-cross-internacional-de-venta-de-banos",
+   "name": "XLVI Cross Internacional de Venta de Baños",
+   "place": "Venta de Baños",
    "source": "RFEA",
-   "start": "2026-12-19T09:00:00+01:00",
-   "end": "2026-12-19T14:50:00+01:00",
-   "first": "10:00",
-   "last": "12:50",
+   "start": "2026-12-20T08:00:00+01:00",
+   "end": "2026-12-20T15:00:00+01:00",
+   "first": "9:00",
+   "last": null,
    "schedule_known": true,
    "poll": true,
    "intl": false,
    "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/v-trofeu-nadal",
-    "directo": "https://conersyslive.es/Results/Schedule?chid=2026CVA70362"
+    "info": "https://atletismorfea.es/calendario/campeonato/xlvi-cross-internacional-de-venta-de-banos",
+    "web": "https://www.ventadebanos.es",
+    "adoc": "https://www.adocasociacion.es/Organizacion/10/Venta-de-Banos-Palencia",
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xlvi-cross-internacional-de-venta-de-banos/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/xlvi-cross-internacional-de-venta-de-banos/clasificaciones/"
    }
   },
   {
-   "id": "rfea-2026-12-19-campeonato-de-espana-de-short-track-sub-20-por-clubes-trofeo",
-   "name": "Campeonato de España de Short Track sub-20 por Clubes - Trofeo Antonio Ferrer",
-   "place": "Zaragoza (i)",
+   "id": "manual-2026-12-20-xxxi-carrera-de-navidad-de-pielagos",
+   "name": "XXXI Carrera de Navidad de Piélagos",
+   "place": "Renedo de Piélagos",
+   "source": "Manual",
+   "start": "2026-12-20T14:30:00+01:00",
+   "end": "2026-12-20T21:30:00+01:00",
+   "first": "15:30",
+   "last": null,
+   "schedule_known": true,
+   "poll": true,
+   "intl": false,
+   "links": {
+    "resultados": "https://www.fcatle.com/wp-content/uploads/2026/12/resultados2026_renedo.pdf",
+    "inscritos": "https://www.fcatle.com/wp-content/uploads/2026/11/inscritos2026_renedo.pdf",
+    "info": "https://www.fcatle.com/wp-content/uploads/2026/11/previas2026_renedo.pdf"
+   }
+  },
+  {
+   "id": "rfea-2026-12-20-lxii-urbana-internacional-iurreta-10k",
+   "name": "LXII Urbana Internacional Iurreta 10K",
+   "place": "Iurreta",
    "source": "RFEA",
-   "start": "2026-12-19T07:00:00+01:00",
-   "end": "2026-12-19T23:00:00+01:00",
+   "start": "2026-12-20T07:00:00+01:00",
+   "end": "2026-12-20T23:00:00+01:00",
    "first": null,
    "last": null,
    "schedule_known": false,
    "poll": false,
-   "intl": false,
+   "intl": true,
    "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/campeonato-de-espana-de-short-track-sub-20-por-clubes-trofeo-antonio-ferrer"
+    "info": "https://atletismorfea.es/calendario/campeonato/lxii-urbana-internacional-iurreta-10k",
+    "inscritos": "https://inscripcion.kirolprobak.com/inscripcion/xlii-iurreta-hiri-proba-urbana-iurreta-10k/"
    }
   },
   {
-   "id": "avaibook-xxiii-carrera-popular-venta-de-banos",
-   "name": "XXIII Carrera Popular Venta de Baños",
+   "id": "avaibook-xxx-carrera-del-turron-y-del-polvoron-arroyo-de-la-encomienda",
+   "name": "XXX Carrera del Turron y del Polvorón -arroyo de la Encomienda",
    "place": "",
    "source": "AvaiBook (Runvasport)",
-   "start": "2026-12-19T11:15:00+01:00",
-   "end": "2026-12-19T18:15:00+01:00",
-   "first": "12:15",
+   "start": "2026-12-20T09:00:00+01:00",
+   "end": "2026-12-20T16:00:00+01:00",
+   "first": "10:00",
    "last": null,
    "schedule_known": true,
    "poll": false,
    "intl": false,
    "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xxiii-carrera-popular-venta-de-banos/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/xxiii-carrera-popular-venta-de-banos/clasificaciones/"
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xxx-carrera-del-turron-y-del-polvoron-arroyo-de-la-encomienda/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/xxx-carrera-del-turron-y-del-polvoron-arroyo-de-la-encomienda/clasificaciones/"
+   }
+  },
+  {
+   "id": "rfea-2026-12-20-47-edicion-media-maraton-sevilla-los-palacios",
+   "name": "47 Edición Media Maratón Sevilla Los Palacios",
+   "place": "Sevilla",
+   "source": "RFEA",
+   "start": "2026-12-20T10:00:00+01:00",
+   "end": "2026-12-20T17:00:00+01:00",
+   "first": "11:00",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/47-edicion-media-maraton-sevilla-los-palacios",
+    "web": "https://mediamaratonlospalacios.com"
    }
   }
  ]
