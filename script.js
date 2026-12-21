@@ -5231,6 +5231,33 @@ function refreshFilters(){
 /* ============================================================
    PREVIAS — destacados de cada lista de inscritos
    ============================================================ */
+// Series con hora (p. ej. Tresmiles de Anoeta): una tarjeta por serie en el orden en que se corren, igual que en
+// la página de la competición (pipeline/static_pages.py, _timeline)
+function previaSeries(ev){
+  const HORA = /(\d{1,2}:\d\d) h/;
+  const todos = [...(ev.M||[]).map(a => [a, 'M']), ...(ev.F||[]).map(a => [a, 'F'])];
+  if(!todos.length || !todos.every(([a]) => a.grupo && HORA.test(a.grupo))) return '';
+  const series = {};
+  todos.forEach(([a, sx]) => { (series[a.grupo] = series[a.grupo] || {sx, ath: []}).ath.push(a); });
+  const min = g => { const [h, m] = HORA.exec(g)[1].split(':').map(Number); return h * 60 + m; };
+  const orden = Object.keys(series).sort((a, b) => min(a) - min(b));
+  const esLiebre = a => (a.reasons || []).includes('Liebre');
+  const cards = orden.map(g => {
+    const {sx, ath} = series[g];
+    const liebres = ath.filter(esLiebre), corren = ath.filter(a => !esLiebre(a));
+    const num = (/Serie (\S+(?: [AB])?)/.exec(g) || [,''])[1];
+    const ritmo = g.includes('ritmo') ? g.split('ritmo')[1].trim() : '';
+    const lista = [...liebres, ...corren].map(a => `<div class="sc-ath${esLiebre(a) ? ' liebre' : ''}"><b>${esc(a.name)}</b>${a.club || esLiebre(a) ? `<small>${esLiebre(a) ? t('Liebre') + (a.club ? ' · ' : '') : ''}${esc(a.club || '')}</small>` : ''}</div>`).join('');
+    return `<details class="serie-card ${sx === 'M' ? 'm' : 'f'}"><summary><span class="sc-hora">${HORA.exec(g)[1]}</span>
+      <span class="sc-main"><span class="sc-title">${t('Serie')} ${esc(num)} · ${sx === 'M' ? t('Masculino') : t('Femenino')}</span>${ritmo ? `<span class="sc-pace">${t('ritmo')} ${esc(ritmo)}</span>` : ''}</span>
+      <span class="sc-n"><b>${corren.length}</b>${t('atletas')}</span></summary><div class="sc-list">${lista}</div></details>`;
+  }).join('');
+  const n = sx => new Set((ev[sx] || []).filter(a => !esLiebre(a)).map(a => a.name)).size;
+  return `<div class="previa-event"><h3>${t('Horario por series')}</h3>
+    <div class="sc-legend"><span class="m">${t('Masculino')} · ${n('M')}</span><span class="f">${t('Femenino')} · ${n('F')}</span><span>${orden.length} ${t('series')} · ${t('pulsa una serie para ver quién corre')}</span></div>
+    <div class="serie-timeline">${cards}</div></div>`;
+}
+
 function previaAth(a){
   return `
     <div class="previa-ath"><b>${esc(a.name)}</b>${a.nat && a.nat!=='ESP' ? ` <small style="color:var(--gray)">${esc(a.nat)}</small>` : ''}
@@ -5281,7 +5308,7 @@ function previaBody(p){
       ${(ch.altas_destacadas||[]).length ? `<br>⭐ ${t('Nuevos destacados:')} ${ch.altas_destacadas.map(esc).join(', ')}` : ''}
       ${(ch.bajas_destacadas||[]).length ? `<br>✖ ${t('Bajas destacadas:')} ${ch.bajas_destacadas.map(esc).join(', ')}` : ''}
       ${(p.sources||[]).length ? `<br><a href="${esc(p.sources[0])}" target="_blank" rel="noopener">${t('Ver la lista de inscritos original')}</a>` : ''}</div>
-    ${evs.map(e=>`
+    ${evs.map(e=> previaSeries(e) || `
       <div class="previa-event"><h3>${esc(td(e.name))}${e.n ? ` <small style="color:var(--gray);font-size:14px;">· ${t('{n} inscritos', {n: e.n})}</small>` : ''}</h3>
         <div class="previa-grid${sexos.length === 1 ? ' single' : ''}">${sexos.map(sx => sx === 'F' ? previaCol(t('Femenino'), e.F) : previaCol(t('Masculino'), e.M)).join('')}</div>
         ${e.otros.length ? previaCol(t('Sin sexo indicado en la lista'), e.otros) : ''}
