@@ -3760,7 +3760,17 @@ const WA_URL = id => `https://worldathletics.org/en/competitions/calendar-result
 const WA = {cal:null, res:null, hoy:null, pidiendo:{}, cache:{}};
 const ESP_HOY_DESDE = '2027-01-01';
 
+// Página propia de cada competición de World Athletics (calledoss.com/<nombre-corto>, solo en castellano)
+let WA_CORTAS = null, WA_CORTAS_PIDIENDO = false;
+function waPagina(waId){ return LANG !== 'en' && WA_CORTAS && WA_CORTAS[waId] ? '/' + WA_CORTAS[waId] : ''; }
+function waCortasCargar(alAcabar){
+  if(WA_CORTAS || WA_CORTAS_PIDIENDO || LANG === 'en') return;
+  WA_CORTAS_PIDIENDO = true;
+  fetch('/competiciones-wa.json').then(r => r.ok ? r.json() : null).then(d => { if(d){ WA_CORTAS = d; alAcabar(); } }).catch(() => {});
+}
+
 function waCargar(clave, fichero, alAcabar){
+  waCortasCargar(alAcabar);
   if(WA[clave] || WA.pidiendo[clave]) return;
   WA.pidiendo[clave] = true;
   loadData(fichero).then(d => {
@@ -3813,7 +3823,7 @@ function waCard(ev, todayStr){
   const isPast = (ev.end_date || ev.date) < todayStr;
   const isToday = ev.date <= todayStr && todayStr <= (ev.end_date || ev.date);
   const wd = new Date(ev.date + 'T12:00:00').toLocaleDateString(LOCALE, {weekday:'short'}).replace('.', '');
-  return `<a class="cal-card is-wa ${isPast ? 'is-past' : ''} ${isToday ? 'is-today' : ''} ${ev.cancelada ? 'is-cancelled' : ''}" href="${WA_URL(ev.waId)}" target="_blank" rel="noopener">
+  return `<a class="cal-card is-wa ${isPast ? 'is-past' : ''} ${isToday ? 'is-today' : ''} ${ev.cancelada ? 'is-cancelled' : ''}" href="${waPagina(ev.waId) || WA_URL(ev.waId)}"${waPagina(ev.waId) ? '' : ' target="_blank" rel="noopener"'}>
     <span class="cal-when"><span class="wd">${esc(wd)}</span><span class="dd">${d}</span><span class="mm">${MESES[parseInt(m,10)-1].slice(0,3)}</span></span>
     <span class="cal-info">
       <h4>${esc(ev.name)}</h4>
@@ -3822,7 +3832,7 @@ function waCard(ev, todayStr){
         ${ev.end_date && ev.end_date !== ev.date ? `<span>${t('hasta el {fecha}', {fecha: fechaCorta(ev.end_date)})}</span>` : ''}
       </span>
       ${ev.cancelada ? `<span class="cancel-tag">${t('Cancelada')}</span>` : ''}
-      <span class="type-tag wa-tag"><span class="dot"></span>World Athletics ↗</span>
+      <span class="type-tag wa-tag"><span class="dot"></span>World Athletics${waPagina(ev.waId) ? '' : ' ↗'}</span>
     </span>
   </a>`;
 }
@@ -3875,7 +3885,7 @@ function renderEspHoy(){
   let html = '';
   if(con.length){
     html += `<div class="esp-hoy-grid">` + con.map(c => `
-      <a class="esp-hoy-card" href="${WA_URL(c.i)}" target="_blank" rel="noopener">
+      <a class="esp-hoy-card" href="${waPagina(c.i) || WA_URL(c.i)}"${waPagina(c.i) ? '' : ' target="_blank" rel="noopener"'}>
         <span class="esp-hoy-comp">${esc(c.n)}</span>
         <span class="esp-hoy-place">📍 ${esc(c.p || '')}</span>
         ${c.atletas.map(a => `<span class="esp-hoy-ath"><b>${esc(a.n)}</b> ${espPruebas(a.pruebas)}</span>`).join('')}
@@ -4802,7 +4812,8 @@ function renderResultsSeason(){
   list.querySelectorAll('[data-res-id]').forEach(row=>{
     row.addEventListener('click', ()=>{
       const id = row.dataset.resId;
-      const pagina = compPageHref(filtered.find(x => x.id === id));   // a la página de la competición
+      const evF = filtered.find(x => x.id === id);
+      const pagina = evF && evF.waExtra ? waPagina(evF.waId) : compPageHref(evF);   // a la página de la competición
       if(pagina){ location.href = pagina; return; }
       openResultRow = (openResultRow === id) ? null : id;
       renderResultsSeason();

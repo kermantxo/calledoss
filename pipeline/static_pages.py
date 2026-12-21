@@ -314,6 +314,7 @@ def run():
                 os.remove(os.path.join(folder, f))
     pages = [p for p in pages if "/en/results/" in p[0]]  # en castellano, la página de cada competición es la corta
     pages += run_comps(comp_items, old_short)
+    pages += run_wa()
     sitemap(pages)
     return len(keep)
 
@@ -631,7 +632,7 @@ def _previa(pv, lang):
     return out
 
 
-def render_comp(item, pv, res_item, lang="es", res=None, today=""):
+def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None, noindex=False):
     T, R = CTXT[lang], TXT[lang]
     name, date = item["name"], item["date"]
     con_res = bool(res and res.get("events"))
@@ -656,7 +657,9 @@ def render_comp(item, pv, res_item, lang="es", res=None, today=""):
                  % (e(links[k]), lab) for k, lab in T["L"].items() if links.get(k) and k != "resultados")
     if lk:
         info.append(lk)
-    if con_res:
+    if body_wa is not None:
+        body = body_wa
+    elif con_res:
         # ya disputada y con resultados: la página pasa a ser la de resultados
         source, note, esp_block = _res_parts(res_item, res, lang)
         tl = _timeline_results(pv, res, lang)
@@ -675,7 +678,7 @@ def render_comp(item, pv, res_item, lang="es", res=None, today=""):
     nav = "".join('<a href="%s">%s</a>' % (h, t) for h, t in NAV[lang])
     sw_text, sw_lang, sw_label = R["switch"]
     nav += '<a class="lang-switch" href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>' % (
-        (url_en if lang == "es" else url_es)[len(BASE):], sw_lang, sw_lang, sw_label, sw_text)
+        "/en/calendar" if body_wa is not None else (url_en if lang == "es" else url_es)[len(BASE):], sw_lang, sw_lang, sw_label, sw_text)
     return """<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -683,7 +686,7 @@ def render_comp(item, pv, res_item, lang="es", res=None, today=""):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
+{robots}<link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="es" href="{url_es}">
 <link rel="alternate" hreflang="en" href="{url_en}">
 <link rel="alternate" hreflang="x-default" href="{url_es}">
@@ -725,7 +728,8 @@ def render_comp(item, pv, res_item, lang="es", res=None, today=""):
            sec=TXT[lang]["results"] if con_res or pasada else T["comps"], lang=lang, title=e(title), desc=e(desc), url=e(url), url_es=e(url_es), url_en=e(url_en), base=BASE,
            v=STYLE_VERSION, ld=json.dumps(ld, ensure_ascii=False), home=NAV[lang][0][0], home_label=R["home"],
            sections=R["sections"], nav=nav, when=e(when), h1=e(name),
-           place=e(place), body=body, all=TXT[lang]["all"] if con_res or pasada else T["all"])
+           place=e(place), body=body, all=TXT[lang]["all"] if con_res or pasada else T["all"],
+           robots='<meta name="robots" content="noindex, follow">\n' if noindex else "")
 
 
 def _comp_items():
@@ -845,3 +849,106 @@ def load_json_file(path):
             return json.load(f)
     except (OSError, ValueError):
         return None
+
+
+# ------------------------------------------------------------------ COMPETICIONES DE WORLD ATHLETICS (Kerman, 21/12/2026)
+# «Cuando digo todos es todos»: también cada competición internacional del calendario de World Athletics
+# (wa_calendario.json, lo que viene) y de sus resultados del año (wa_resultados.json) tiene su página en
+# calledoss.com/<nombre-corto>, con el mismo diseño. Solo en castellano (en inglés serían el doble de archivos
+# y Cloudflare admite 20.000). Las que no tienen españoles no se indexan en Google (páginas casi vacías).
+WA_SHORT_FILE = os.path.join(ROOT, "public", "competiciones-wa.json")
+WA_URL = "https://worldathletics.org/en/competitions/calendar-results/results/%s"
+
+
+def _wa_body(x, pasada):
+    T = CTXT["es"]
+    corta = lambda d: fecha(d, "es").rsplit(" ", 2)[0]
+    tiles = [("📅", T["f_date"], corta(x["d"]) + (" – " + corta(x["e"]) if x.get("e") and x["e"] != x["d"] else ""), "")]
+    lugar = x.get("p") or ""
+    m = re.search(r"\(([A-Z]{3})\)\s*$", lugar)
+    if lugar:
+        sin_pais = re.sub(r"\s*-?\s*\([A-Z]{3}\)\s*$", "", lugar)
+        tiles.append(("📍", T["f_place"], sin_pais.split(",")[-1].strip() or lugar, sin_pais if "," in sin_pais else ""))
+    if m:
+        tiles.append(("🌍", "País", m.group(1), ""))
+    esp = x.get("esp")
+    if pasada and esp:
+        tiles.append(("🇪🇸", "Españoles", str(len({r["n"] for r in esp})), "en los resultados oficiales"))
+    body = '<div class="comp-facts">%s</div>' % "".join(
+        '<div class="cf"><span class="cf-l">%s %s</span><span class="cf-v">%s</span>%s</div>'
+        % (ic, lab, e(v), '<span class="cf-s">%s</span>' % e(sub) if sub else "") for ic, lab, v, sub in tiles)
+    links = '<a class="ext-link" href="%s" target="_blank" rel="noopener">🌐 World Athletics<span class="ext-arrow" aria-hidden="true">↗</span></a>' % (WA_URL % x["i"])
+    if x.get("w"):
+        links += ' <a class="ext-link" href="%s" target="_blank" rel="noopener">🌐 Web oficial<span class="ext-arrow" aria-hidden="true">↗</span></a>' % e(x["w"])
+    body += '<p class="data-note">%s</p>' % links
+    if x.get("x"):
+        body += '<p class="data-note">⚠️ <b>Cancelada</b> según World Athletics.</p>'
+    if not pasada:
+        return body + ('<h2>Españoles</h2><p class="data-note">🌍 Competición internacional del calendario de World Athletics. '
+                       'Cuando se dispute, aquí aparecerán los resultados de los atletas españoles que participen.</p>')
+    body += "<h2>Resultados de los españoles</h2>"
+    if x.get("s") == "p":
+        return body + '<p class="data-note">🔎 <b>Revisando resultados.</b> World Athletics ya ha publicado los resultados; se están leyendo para buscar a los españoles.</p>'
+    if x.get("s") == "v" or esp is None:
+        return body + '<p class="data-note">World Athletics no ha publicado la clasificación completa de esta competición.</p>'
+    if not esp:
+        return body + '<p class="data-note">Ningún atleta con nacionalidad española aparece en los resultados oficiales.</p>'
+    por = {}
+    for r in esp:
+        por.setdefault(r["n"], []).append(r)
+    cards = ""
+    for n, rs in por.items():
+        filas = "".join('<div class="sc-ath res"><span class="sc-pos%s">%s</span><span class="sc-who"><b>%s</b><span class="sc-why">%s</span></span><small></small><span class="sc-mark">%s</span></div>'
+                        % (" m%s" % r["pos"] if r.get("pos") in ("1", "2", "3") else "", e(r.get("pos") or "–"), e(r.get("ev") or ""),
+                           e(r["r"]) if r.get("r") and not re.match(r"^final$", r["r"], re.I) else "", e(r.get("m") or "")) for r in rs)
+        sx = "f" if any("Mujeres" in (r.get("ev") or "") for r in rs) else "m"
+        cards += ('<details class="serie-card %s" open><summary><span class="sc-hora">🇪🇸</span><span class="sc-main"><span class="sc-title">%s</span>'
+                  '<span class="sc-sub">%d %s</span></span><span class="sc-n"></span></summary><div class="sc-list">%s</div></details>'
+                  % (sx, e(n), len(rs), "prueba" if len(rs) == 1 else "pruebas", filas))
+    return body + '<div class="serie-timeline">%s</div>' % cards
+
+
+def run_wa(today=None):
+    import datetime as dt
+    today = today or dt.date.today().isoformat()
+    cal = (load_json("wa_calendario.json", {}) or {}).get("items", [])
+    res = (load_json("wa_resultados.json", {}) or {}).get("items", [])
+    todos = {}
+    for x in res + cal:  # si está en los dos, manda la de resultados
+        todos.setdefault(x["i"], x)
+    old = {int(k): v for k, v in (load_json_file(WA_SHORT_FILE) or {}).items()}
+    used = set(RESERVED) | set(SHORT.values())
+    short = {}
+    for i, v in old.items():
+        if i in todos and v not in used:
+            short[i] = v
+            used.add(v)
+    for x in sorted(todos.values(), key=lambda x: (x["d"], x["i"])):
+        if x["i"] in short:
+            continue
+        s_ = short_slug(x["n"])[:60].strip("-") or "competicion"
+        for cand in (s_, "%s-%s" % (s_, x["d"][:4]), "%s-%s" % (s_, x["d"]), "%s-%s" % (s_, x["i"])):
+            if cand not in used:
+                break
+        used.add(cand)
+        short[x["i"]] = cand
+    pub = os.path.join(ROOT, "public")
+    pages = []
+    for i, x in todos.items():
+        pasada = (x.get("e") or x["d"]) < today or "s" in x or "esp" in x
+        item = {"id": "wa-%s" % i, "name": x["n"], "date": x["d"], "end_date": x.get("e"), "place": x.get("p") or ""}
+        SHORT[item["id"]] = short[i]
+        con_esp = bool(x.get("esp"))
+        html = render_comp(item, None, None, "es", today=today if pasada else "0000", body_wa=_wa_body(x, pasada), noindex=not con_esp)
+        path = os.path.join(pub, short[i] + ".html")
+        if not os.path.exists(path) or open(path, encoding="utf-8").read() != html:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(html)
+        if con_esp:
+            pages.append(("%s/%s" % (BASE, short[i]), x["d"]))
+    for i, v in old.items():  # las que ya no están en los datos de World Athletics
+        if i not in short and v not in SHORT.values() and v not in RESERVED and os.path.exists(os.path.join(pub, v + ".html")):
+            os.remove(os.path.join(pub, v + ".html"))
+    with open(WA_SHORT_FILE, "w", encoding="utf-8") as f:
+        json.dump({str(k): v for k, v in sorted(short.items())}, f, ensure_ascii=False, separators=(",", ":"))
+    return pages
