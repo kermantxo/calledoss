@@ -1389,3 +1389,18 @@ a.cal-card{text-decoration:none;color:inherit;}
   .sc-title{font-size:19px;}
   .comp-facts .cf-v{font-size:26px;}
 }
+/* resultados por series (misma tarjeta que la previa) */
+.sc-win{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.15;}
+.sc-win small{font-family:'Roboto Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray);}
+.sc-win b{font-size:17px;color:var(--ink);}
+.sc-win span{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--ink);}
+.sc-win::after{content:'+';font-size:20px;color:var(--brand);font-weight:700;}
+.serie-card.f .sc-win::after{color:var(--teal);}
+.serie-card[open] .sc-win::after{content:'−';}
+.sc-ath.res{grid-template-columns:30px 1fr auto auto;}
+.sc-ath.res::before{display:none;}
+.sc-pos{font-family:'Roboto Mono',monospace;font-size:13px;font-weight:700;color:var(--gray);text-align:right;}
+.sc-pos.m1{color:var(--medal-1);} .sc-pos.m2{color:var(--medal-2);} .sc-pos.m3{color:var(--medal-3);}
+.sc-mark{font-family:'Roboto Mono',monospace;font-weight:700;font-size:15px;color:var(--ink);min-width:64px;text-align:right;}
+.res-general{margin-top:40px;}
+@media (max-width:560px){ .sc-ath.res{grid-template-columns:24px 1fr auto;} .sc-ath.res small{grid-column:2;grid-row:2;} .sc-win b{font-size:15px;} }

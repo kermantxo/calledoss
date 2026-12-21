@@ -337,6 +337,8 @@ CTXT = {
            "schedule": "Horario por series", "serie": "Serie", "pace": "ritmo", "runners": "atletas", "heats": "series",
            "tap": "pulsa una serie para ver quién corre", "pacer": "Liebre", "f_date": "Fecha", "f_place": "Lugar",
            "f_time": "Horario", "f_regs": "Inscritos", "men_s": "hombres", "women_s": "mujeres",
+           "winner": "Ganador", "winner_f": "Ganadora", "res_heats": "Resultados por series", "tap_res": "pulsa una serie para ver todos los tiempos",
+           "general": "Clasificación general",
            "L": {"inscritos": "📋 Inscritos", "resultados": "🏁 Resultados", "directo": "🔴 Directo", "streaming": "📺 Streaming",
                  "horario": "🕒 Horario", "web": "🌐 Web oficial", "info": "ℹ️ Ficha oficial"}},
     "en": {"title": "%s%s: entries, schedule and preview · Calledoss", "comps": "Upcoming", "comps_href": "/en/upcoming",
@@ -350,6 +352,8 @@ CTXT = {
            "schedule": "Schedule by heat", "serie": "Heat", "pace": "pace", "runners": "runners", "heats": "heats",
            "tap": "tap a heat to see who runs", "pacer": "Pacemaker", "f_date": "Date", "f_place": "Venue",
            "f_time": "Schedule", "f_regs": "Entries", "men_s": "men", "women_s": "women",
+           "winner": "Winner", "winner_f": "Winner", "res_heats": "Results by heat", "tap_res": "tap a heat to see all the times",
+           "general": "Overall results",
            "L": {"inscritos": "📋 Entries", "resultados": "🏁 Results", "directo": "🔴 Live", "streaming": "📺 Streaming",
                  "horario": "🕒 Schedule", "web": "🌐 Official website", "info": "ℹ️ Official page"}},
 }
@@ -454,6 +458,80 @@ def _timeline(M, F, lang):
     return '<h2>%s</h2>%s<div class="serie-timeline">%s</div>' % (T["schedule"], leyenda, "".join(cards))
 
 
+def _secs(mark):
+    """«8:05.23» -> 485.23 (para ordenar por tiempo); None si no es un tiempo."""
+    m = re.match(r"^(?:(\d+):)?(\d+)(?:[.,](\d+))?$", (mark or "").strip())
+    if not m:
+        return None
+    return int(m.group(1) or 0) * 60 + int(m.group(2)) + float("0." + m.group(3)) if m.group(3) else int(m.group(1) or 0) * 60 + int(m.group(2))
+
+
+def _timeline_results(pv, res, lang):
+    """Resultados de una competición por series con hora (Tresmiles de Anoeta): las mismas tarjetas que la
+    previa, pero con el ganador de cada serie y su lista ordenada por tiempo. Cada atleta se coloca en su
+    serie por el nombre (de la lista de series de la previa)."""
+    from .common import norm
+    if not pv or pv.get("status") != "publicados":
+        return ""
+    series, sx_of, by_key = {}, {}, {}
+    for ev in pv.get("events") or []:
+        for sx in ("M", "F"):
+            for a in ev.get(sx) or []:
+                g = a.get("grupo") or ""
+                if not HORA_GRUPO.search(g) or "Liebre" in (a.get("reasons") or []):
+                    continue
+                series.setdefault(g, [])
+                sx_of[g] = sx
+                by_key[frozenset(norm(a["name"]).split())] = (g, a)
+    if not series:
+        return ""
+
+    def buscar(name):
+        k = frozenset(norm(name).split())
+        if k in by_key:
+            return by_key[k]
+        cand = [v for kk, v in by_key.items() if len(k & kk) >= 2 and (k <= kk or kk <= k)]
+        return cand[0] if len(cand) == 1 else None
+    vistos, total, puestos = set(), 0, 0
+    for ev in res.get("events") or []:
+        for rnd in (ev.get("rounds") if ev.get("rounds") is not None else [ev]):
+            for r in rnd.get("rows") or []:
+                k = norm(r.get("name", ""))
+                if not k or k in vistos:
+                    continue
+                vistos.add(k)
+                total += 1
+                hit = buscar(r["name"])
+                if hit:
+                    puestos += 1
+                    series[hit[0]].append(dict(r, club=r.get("club") or hit[1].get("club", "")))
+    if not total or puestos < total * 0.5:
+        return ""  # los resultados no casan con la lista de series: se queda la clasificación normal
+    T = CTXT[lang]
+    cards = []
+    for g in sorted(series, key=lambda g: tuple(int(x) for x in HORA_GRUPO.search(g).group(1).split(":"))):
+        rows = sorted(series[g], key=lambda r: (_secs(r.get("mark")) is None, _secs(r.get("mark")) or 0))
+        if not rows:
+            continue
+        sx = sx_of[g]
+        m = re.match(r"Serie (\S+(?: [AB])?)", g)
+        ritmo = g.split("ritmo", 1)[1].strip() if "ritmo" in g else ""
+        lista = "".join('<div class="sc-ath res"><span class="sc-pos%s">%d</span><b>%s</b><small>%s</small><span class="sc-mark">%s</span></div>'
+                        % (" m%d" % (i + 1) if i < 3 and _secs(r.get("mark")) is not None else "", i + 1, e(r["name"]),
+                           e(r.get("club") or ""), e(r.get("mark") or "—")) for i, r in enumerate(rows))
+        w = rows[0]
+        cards.append(
+            '<details class="serie-card %s"><summary><span class="sc-hora">%s</span>'
+            '<span class="sc-main"><span class="sc-title">%s %s · %s</span>%s</span>'
+            '<span class="sc-win"><small>🏆 %s</small><b>%s</b><span>%s</span></span></summary><div class="sc-list">%s</div></details>'
+            % ("m" if sx == "M" else "f", HORA_GRUPO.search(g).group(1), T["serie"], e(m.group(1) if m else ""),
+               T["men"] if sx == "M" else T["women"], '<span class="sc-pace">%s %s</span>' % (T["pace"], e(ritmo)) if ritmo else "",
+               T["winner"] if sx == "M" else T["winner_f"], e(w["name"]), e(w.get("mark") or ""), lista))
+    leyenda = ('<div class="sc-legend"><span class="m">%s</span><span class="f">%s</span><span>%d %s · %s</span></div>'
+               % (T["men"], T["women"], len(cards), T["heats"], T["tap_res"]))
+    return '<h2>%s</h2>%s<div class="serie-timeline">%s</div>' % (T["res_heats"], leyenda, "".join(cards))
+
+
 def _facts(item, pv, lang):
     """Franja de datos clave arriba de la página: fecha, lugar, horario e inscritos."""
     T = CTXT[lang]
@@ -535,7 +613,11 @@ def render_comp(item, pv, res_item, lang="es", res=None, today=""):
     if con_res:
         # ya disputada y con resultados: la página pasa a ser la de resultados
         source, note, esp_block = _res_parts(res_item, res, lang)
-        body = '<p class="data-note">🏁 <b>%s</b> · %s</p>%s%s%s' % (TXT[lang]["results"], source, note, esp_block, _events(res.get("events", []), lang))
+        tl = _timeline_results(pv, res, lang)
+        general = _events(res.get("events", []), lang)
+        if tl:  # por series (como la previa) y debajo la clasificación general
+            general = '<h2 class="res-general">%s</h2>%s' % (T["general"], general)
+        body = '<p class="data-note">🏁 <b>%s</b> · %s</p>%s%s%s%s' % (TXT[lang]["results"], source, note, esp_block, tl, general)
         if lk:
             body += '<p class="data-note">%s</p>' % lk
     else:
