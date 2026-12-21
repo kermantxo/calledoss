@@ -438,7 +438,7 @@ def _timeline(M, F, lang):
         corredores = [a for a in ath if a not in liebres]
         chips = "".join('<div class="sc-ath%s"><b>%s</b>%s</div>' % (
             " liebre" if a in liebres else "", e(a["name"]),
-            '<small>%s%s</small>' % ("🐇 " + T["pacer"] + (" · " if a.get("club") else "") if a in liebres else "", e(a.get("club") or ""))
+            '<small>%s%s</small>' % (T["pacer"] + (" · " if a.get("club") else "") if a in liebres else "", e(a.get("club") or ""))
             if a.get("club") or a in liebres else "") for a in liebres + corredores)
         cards.append(
             '<details class="serie-card %s"><summary>'
