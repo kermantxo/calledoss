@@ -79,7 +79,7 @@ jobs:
           git config user.name "calledoss-bot"
           git config user.email "calledoss-bot@users.noreply.github.com"
           # también la página de cada competición (calledoss.com/<nombre>, en public/) y su lista de direcciones cortas
-          git add -A public/resultados public/en/results public/en/competitions public/competiciones-cortas.json public/sitemap.xml sitemap.xml
+          git add -A public/resultados public/en/results public/en/competitions public/competiciones-cortas.json public/_redirects pipeline/redirecciones-cortas.json public/sitemap.xml sitemap.xml
           git add -A -- 'public/*.html'
           if git diff --cached --quiet; then echo "Sin cambios en las páginas"; exit 0; fi
           git commit -q -m "Páginas de resultados (automático)"

@@ -1415,3 +1415,5 @@ a.cal-card{text-decoration:none;color:inherit;}
 .sc-nat{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--bg-elevated);color:var(--gray);margin-left:6px;vertical-align:middle;}
 .sc-who > b + .sc-nat{margin-top:0;}
 .previa-event + .previa-event{margin-top:26px;}
+.it-link{cursor:pointer;}
+.it-link:hover span{text-decoration:underline;text-underline-offset:3px;}

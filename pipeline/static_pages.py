@@ -812,7 +812,31 @@ def run_comps(items, old, today=None):
         os.rmdir(OUT_C)
     with open(SHORT_FILE, "w", encoding="utf-8") as f:
         json.dump(dict(sorted(SHORT.items())), f, ensure_ascii=False, indent=0)
+    _redirects(items, old)
     return pages
+
+
+REDIR_FILE = os.path.join(ROOT, "pipeline", "redirecciones-cortas.json")
+
+
+def _redirects(items, old):
+    """Si una competición cambia de dirección corta (p. ej. se le pone un nombre a mano como /sansileonesa),
+    la dirección anterior sigue funcionando y lleva a la nueva (public/_redirects de Cloudflare)."""
+    red = load_json_file(REDIR_FILE) or {}
+    for k, v in old.items():
+        if k in SHORT and SHORT[k] != v:
+            red[v] = SHORT[k]
+    for it, _ in items:  # la dirección automática de las que tienen un nombre puesto a mano
+        auto = short_slug(it["name"])
+        if it["id"] in SHORT and auto != SHORT[it["id"]] and auto not in SHORT.values():
+            red[auto] = SHORT[it["id"]]
+    vivos = set(SHORT.values())
+    red = {a: b for a, b in red.items() if a not in vivos and b in vivos and a not in RESERVED}
+    with open(REDIR_FILE, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(red.items())), f, ensure_ascii=False, indent=0)
+    with open(os.path.join(ROOT, "public", "_redirects"), "w", encoding="utf-8") as f:
+        f.write("# Direcciones cortas antiguas de competiciones -> la actual (lo genera pipeline/static_pages.py)\n")
+        f.writelines("/%s /%s 301\n" % (a, b) for a, b in sorted(red.items()))
 
 
 def load_json_file(path):

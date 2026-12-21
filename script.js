@@ -5390,7 +5390,11 @@ function renderHome(){
   const [, fin] = proximasRango();
   const next = CALENDAR.filter(c => c.date > hoy && c.date <= fin && !alertaDe(c)).sort((a,b) => a.date.localeCompare(b.date) || (a.time||'99').localeCompare(b.time||'99'));
   const last = RESULTS_INDEX.filter(r => r.date && r.date <= hoy).sort((a,b) => b.date.localeCompare(a.date));
-  const line = (b, t) => `<span class="it"><b>${esc(b)}</b><span>${esc(t)}</span></span>`;
+  // cada competición de la portada lleva a su página (calledoss.com/<nombre-corto>)
+  const line = (b, t, href) => href
+    ? `<span class="it it-link" role="link" tabindex="0" onclick="event.stopPropagation();location.href='${href}'"><b>${esc(b)}</b><span>${esc(t)}</span></span>`
+    : `<span class="it"><b>${esc(b)}</b><span>${esc(t)}</span></span>`;
+  const resHref = r => compPageHref({id: r.cal_id || r.id, date: r.date, name: r.name}) || compPageHref({id: r.id, date: r.date, name: r.name});
 
   const avisos = ALERTAS.filter(a => a.date >= hoy && a.portada !== false);
   el('homeAlertas').hidden = !avisos.length;
@@ -5403,15 +5407,15 @@ function renderHome(){
   el('nowToday').innerHTML = today.length
     ? today.slice(0,4).map(c => (live[c.id] || {}).status === 'en directo'
         ? `<span class="it"><span class="pill-live"><span class="live-dot"></span>${t('DIRECTO')}</span><span>${esc(c.name)}</span></span>`
-        : line(c.time || t('Hoy'), c.name)).join('') + (today.length > 4 ? `<span class="it"><b></b><span>${t('y {n} más', {n: today.length - 4})}</span></span>` : '')
+        : line(c.time || t('Hoy'), c.name, compPageHref(c))).join('') + (today.length > 4 ? `<span class="it"><b></b><span>${t('y {n} más', {n: today.length - 4})}</span></span>` : '')
     : `<span class="now-empty">${t('Hoy no hay competiciones.')}</span>`;
   el('nowNextN').textContent = next.length;
   el('nowNext').innerHTML = next.length
-    ? next.slice(0,4).map(c => line(fechaCorta(c.date), c.name)).join('') + (next.length > 4 ? `<span class="it"><b></b><span>${t('y {n} más', {n: next.length - 4})}</span></span>` : '')
+    ? next.slice(0,4).map(c => line(fechaCorta(c.date), c.name, compPageHref(c))).join('') + (next.length > 4 ? `<span class="it"><b></b><span>${t('y {n} más', {n: next.length - 4})}</span></span>` : '')
     : `<span class="now-empty">${t('No hay citas en los próximos 7 días.')}</span>`;
   el('nowResN').textContent = last.length;
   el('nowRes').innerHTML = last.length
-    ? last.slice(0,4).sort((a,b)=> a.date.localeCompare(b.date) || a.name.localeCompare(b.name)).map(r => line(fechaCorta(r.date), r.name)).join('')   // los 4 más recientes, del más antiguo al más nuevo
+    ? last.slice(0,4).sort((a,b)=> a.date.localeCompare(b.date) || a.name.localeCompare(b.name)).map(r => line(fechaCorta(r.date), r.name, resHref(r))).join('')   // los 4 más recientes, del más antiguo al más nuevo
     : `<span class="now-empty">${t('Todavía no hay resultados.')}</span>`;
 }
 
