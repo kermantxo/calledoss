@@ -12,6 +12,10 @@
 // 3. Disparador de directo (cron cada 3 min): si live_plan.json dice que hay una ventana de
 //    directo activa, lanza el workflow "Directo" de GitHub. Si no, no hace nada.
 //
+// 4. Contador de clics de los banners de patrocinadores: GET /ir/<marca>?c=<competición> suma un clic
+//    (KV «CLICS», clave marca|día|competición) y lleva a la web de la marca con ?utm_source=calledoss.
+//    Las marcas y sus webs salen de https://calledoss.com/patrocinios.json. GET /api/clics (con clave) da los totales.
+//
 // Secretos (wrangler secret put ...): PANEL_PASSWORD, GITHUB_TOKEN
 // Variables (wrangler.toml): REPO, DATA_BRANCH, ALLOWED_ORIGINS
 
@@ -28,12 +32,18 @@ export default {
       if (url.pathname.startsWith("/data/") && request.method === "GET") {
         return await dataFile(url, env, ctx);
       }
+      if (url.pathname.startsWith("/ir/") && request.method === "GET") {
+        return await irPatrocinador(url, env, ctx, request);
+      }
       if (!url.pathname.startsWith("/api/")) {
         return json({ ok: true, service: "calledoss-panel" }, 200, cors);
       }
       if (!(await authorized(request, env))) {
         await sleep(800); // frena intentos de adivinar la clave
         return json({ ok: false, error: "Clave incorrecta" }, 401, cors);
+      }
+      if (url.pathname === "/api/clics" && request.method === "GET") {
+        return json({ ok: true, clics: await clicsTodos(env) }, 200, cors);
       }
       if (url.pathname === "/api/login" && request.method === "POST") {
         return json({ ok: true }, 200, cors);
@@ -228,3 +238,53 @@ function json(data, status, headers) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+
+// ---------------------------------------------------------------- banners de patrocinadores
+async function patrocinios(ctx) {
+  const cache = caches.default;
+  const key = new Request("https://calledoss.com/patrocinios.json");
+  let r = await cache.match(key);
+  if (!r) {
+    r = await fetch(key.url, { cf: { cacheTtl: 300 } });
+    if (r.ok) ctx.waitUntil(cache.put(key, new Response(r.clone().body, { headers: { "Cache-Control": "max-age=300" } })));
+  }
+  return r.ok ? r.json() : {};
+}
+
+async function irPatrocinador(url, env, ctx, request) {
+  const marca = url.pathname.slice("/ir/".length).replace(/\/+$/, "").toLowerCase();
+  const comp = (url.searchParams.get("c") || "web").slice(0, 80).replace(/[^a-z0-9-]/gi, "");
+  const lista = await patrocinios(ctx);
+  const p = Object.values(lista).find((x) => x && x.marca_corta === marca && x.url);
+  if (!p) return Response.redirect("https://calledoss.com/", 302);
+  const dest = new URL(p.url);
+  dest.searchParams.set("utm_source", "calledoss");
+  dest.searchParams.set("utm_medium", "banner");
+  dest.searchParams.set("utm_campaign", comp);
+  const bot = /bot|crawl|spider|preview|facebookexternalhit|slurp/i.test(request.headers.get("User-Agent") || "");
+  if (env.CLICS && !bot) {
+    const dia = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+    const k = `${marca}|${dia}|${comp}`;
+    ctx.waitUntil((async () => {
+      const n = parseInt((await env.CLICS.get(k)) || "0", 10);
+      await env.CLICS.put(k, String(n + 1));
+    })());
+  }
+  return new Response(null, { status: 302, headers: { Location: dest.toString(), "Cache-Control": "no-store" } });
+}
+
+async function clicsTodos(env) {
+  if (!env.CLICS) return [];
+  const out = [];
+  let cursor;
+  do {
+    const l = await env.CLICS.list({ cursor });
+    for (const k of l.keys) {
+      const [marca, dia, comp] = k.name.split("|");
+      out.push({ marca, dia, comp, n: parseInt((await env.CLICS.get(k.name)) || "0", 10) });
+    }
+    cursor = l.list_complete ? null : l.cursor;
+  } while (cursor);
+  return out.sort((a, b) => (a.marca + a.dia).localeCompare(b.marca + b.dia));
+}

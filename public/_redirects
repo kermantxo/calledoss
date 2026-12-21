@@ -1,3 +1,5 @@
 # Direcciones cortas antiguas de competiciones -> la actual (lo genera pipeline/static_pages.py)
 /san-silvestre-popular-ciudad-de-leon /sansileonesa 301
 /tresmiles-de-anoeta /tresmiles 301
+# Banners de patrocinadores: cada clic pasa por el contador (worker) y va a la web de la marca
+/ir/:marca/:comp https://calledoss-panel.kermantxo.workers.dev/ir/:marca?c=:comp 302

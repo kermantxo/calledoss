@@ -1417,3 +1417,9 @@ a.cal-card{text-decoration:none;color:inherit;}
 .previa-event + .previa-event{margin-top:26px;}
 .it-link{cursor:pointer;}
 .it-link:hover span{text-decoration:underline;text-underline-offset:3px;}
+/* banner del patrocinador de una competición */
+.sponsor{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-family:'Roboto Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray);}
+.sponsor img{height:28px;width:auto;display:block;}
+.sponsor b{color:var(--ink);}
+.sponsor-banner{display:block;margin:0 0 22px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.sponsor-banner img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;}

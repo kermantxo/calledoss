@@ -632,6 +632,31 @@ def _previa(pv, lang):
     return out
 
 
+PATRO_FILE = os.path.join(ROOT, "pipeline", "patrocinios.json")
+_PATRO = None
+
+
+def patrocinios():
+    """Patrocinadores activos (con web y banner), por id de competición."""
+    global _PATRO
+    if _PATRO is None:
+        d = load_json_file(PATRO_FILE) or {}
+        _PATRO = {k: v for k, v in d.items() if not k.startswith("_") and v.get("url") and v.get("banner") and v.get("marca_corta")}
+    return _PATRO
+
+
+def _sponsor(cid, lang):
+    p = patrocinios().get(cid)
+    if not p:
+        return ""
+    href = "/ir/%s/%s" % (p["marca_corta"], SHORT.get(cid) or "web")
+    lab = "Cobertura patrocinada por" if lang == "es" else "Coverage sponsored by"
+    logo = ('<img src="/%s" alt="%s" height="28">' % (e(p["logo"].lstrip("/")), e(p.get("marca") or "")) if p.get("logo") else "<b>%s</b>" % e(p.get("marca") or ""))
+    return ('<div class="sponsor"><span class="sponsor-l">%s</span><a href="%s" target="_blank" rel="sponsored noopener">%s</a></div>'
+            '<a class="sponsor-banner" href="%s" target="_blank" rel="sponsored noopener"><img src="/%s" alt="%s" width="1200" height="300" loading="lazy"></a>'
+            % (lab, href, logo, href, e(p["banner"].lstrip("/")), e(p.get("marca") or "")))
+
+
 def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None, noindex=False):
     T, R = CTXT[lang], TXT[lang]
     name, date = item["name"], item["date"]
@@ -675,6 +700,10 @@ def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None,
         info = [x for x in info if not x.startswith("🕒")]  # la hora ya va en la franja de datos
         body = _facts(item, pv, lang) + "".join('<p class="data-note">%s</p>' % x for x in info)
         body += "<h2>%s</h2>%s" % (T["previa"], _previa(pv, lang))
+    spon = _sponsor(item["id"], lang)
+    if spon:  # banner del patrocinador, justo debajo de la franja de datos
+        k = body.find('<p class="data-note">')
+        body = body[:k] + spon + body[k:] if k >= 0 else spon + body
     nav = "".join('<a href="%s">%s</a>' % (h, t) for h, t in NAV[lang])
     sw_text, sw_lang, sw_label = R["switch"]
     nav += '<a class="lang-switch" href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a>' % (
@@ -817,6 +846,8 @@ def run_comps(items, old, today=None):
     with open(SHORT_FILE, "w", encoding="utf-8") as f:
         json.dump(dict(sorted(SHORT.items())), f, ensure_ascii=False, indent=0)
     _redirects(items, old)
+    with open(os.path.join(pub, "patrocinios.json"), "w", encoding="utf-8") as f:  # lo lee el contador de clics
+        json.dump({k: {x: v[x] for x in ("marca", "marca_corta", "url")} for k, v in patrocinios().items()}, f, ensure_ascii=False)
     return pages
 
 
@@ -841,6 +872,8 @@ def _redirects(items, old):
     with open(os.path.join(ROOT, "public", "_redirects"), "w", encoding="utf-8") as f:
         f.write("# Direcciones cortas antiguas de competiciones -> la actual (lo genera pipeline/static_pages.py)\n")
         f.writelines("/%s /%s 301\n" % (a, b) for a, b in sorted(red.items()))
+        f.write("# Banners de patrocinadores: cada clic pasa por el contador (worker) y va a la web de la marca\n"
+                "/ir/:marca/:comp https://calledoss-panel.kermantxo.workers.dev/ir/:marca?c=:comp 302\n")
 
 
 def load_json_file(path):
