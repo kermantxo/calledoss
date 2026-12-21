@@ -4057,6 +4057,8 @@ function renderEventBlocks(compId, events){
 function showCompetitionDetail(calId){
   const ev = CALENDAR.find(c=>c.id===calId);
   if(!ev) return;
+  const pagina = compPageHref(ev);   // cada competición tiene su página (calledoss.com/<nombre-corto>)
+  if(pagina){ location.href = pagina; return; }
 
   const fecha = fechaLarga(ev.date, ev.end_date);
   const comp = COMPETITIONS.find(c=>c.id===calId);
@@ -4594,6 +4596,8 @@ function renderCompAccordion(){
   }).join('');
   wrap.querySelectorAll('.comp-pill[data-id]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
+      const pagina = compPageHref(lista.find(x => x.id === btn.dataset.id));   // a la página de la competición
+      if(pagina){ location.href = pagina; return; }
       openComp = (openComp === btn.dataset.id) ? null : btn.dataset.id;
       renderCompAccordion();
     });
@@ -4798,6 +4802,8 @@ function renderResultsSeason(){
   list.querySelectorAll('[data-res-id]').forEach(row=>{
     row.addEventListener('click', ()=>{
       const id = row.dataset.resId;
+      const pagina = compPageHref(filtered.find(x => x.id === id));   // a la página de la competición
+      if(pagina){ location.href = pagina; return; }
       openResultRow = (openResultRow === id) ? null : id;
       renderResultsSeason();
     });
