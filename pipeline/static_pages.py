@@ -334,6 +334,9 @@ CTXT = {
            "all": "← Todas las próximas competiciones", "regs": "%d inscritos", "none": "Sin destacados según los criterios.",
            "desc": "%s (%s%s): horario, enlaces oficiales e inscritos.",
            "pending": "Ya se ha disputado. Los resultados aparecerán aquí en cuanto se publiquen.",
+           "schedule": "Horario por series", "serie": "Serie", "pace": "ritmo", "runners": "atletas", "heats": "series",
+           "tap": "pulsa una serie para ver quién corre", "pacer": "Liebre", "f_date": "Fecha", "f_place": "Lugar",
+           "f_time": "Horario", "f_regs": "Inscritos", "men_s": "hombres", "women_s": "mujeres",
            "L": {"inscritos": "📋 Inscritos", "resultados": "🏁 Resultados", "directo": "🔴 Directo", "streaming": "📺 Streaming",
                  "horario": "🕒 Horario", "web": "🌐 Web oficial", "info": "ℹ️ Ficha oficial"}},
     "en": {"title": "%s%s: entries, schedule and preview · Calledoss", "comps": "Upcoming", "comps_href": "/en/upcoming",
@@ -344,6 +347,9 @@ CTXT = {
            "all": "← All upcoming competitions", "regs": "%d entries", "none": "No athletes to watch by our criteria.",
            "desc": "%s (%s%s): schedule, official links and entries.",
            "pending": "Already held. The results will appear here as soon as they are published.",
+           "schedule": "Schedule by heat", "serie": "Heat", "pace": "pace", "runners": "runners", "heats": "heats",
+           "tap": "tap a heat to see who runs", "pacer": "Pacemaker", "f_date": "Date", "f_place": "Venue",
+           "f_time": "Schedule", "f_regs": "Entries", "men_s": "men", "women_s": "women",
            "L": {"inscritos": "📋 Entries", "resultados": "🏁 Results", "directo": "🔴 Live", "streaming": "📺 Streaming",
                  "horario": "🕒 Schedule", "web": "🌐 Official website", "info": "ℹ️ Official page"}},
 }
@@ -407,6 +413,70 @@ def _col(title, lst, lang):
     return '<div class="previa-col"><h4>%s</h4>%s</div>' % (title, "".join(_ath(a, lang) for a in lst))
 
 
+HORA_GRUPO = re.compile(r"(\d{1,2}:\d\d) h")
+
+
+def _timeline(M, F, lang):
+    """Series con hora (p. ej. Tresmiles de Anoeta): una tarjeta por serie, en el orden en que se corren,
+    con la hora grande, el sexo en color, el ritmo y los atletas dentro (desplegable)."""
+    todos = [(a, "M") for a in M] + [(a, "F") for a in F]
+    if not todos or not all(a.get("grupo") and HORA_GRUPO.search(a["grupo"]) for a, _ in todos):
+        return ""
+    T = CTXT[lang]
+    series = {}
+    for a, sx in todos:
+        series.setdefault(a["grupo"], {"sx": sx, "ath": []})["ath"].append(a)
+    orden = sorted(series, key=lambda g: tuple(int(x) for x in HORA_GRUPO.search(g).group(1).split(":")))
+    cards = []
+    for g in orden:
+        sx, ath = series[g]["sx"], series[g]["ath"]
+        hora = HORA_GRUPO.search(g).group(1)
+        m = re.match(r"Serie (\S+(?: [AB])?)", g)
+        num = m.group(1) if m else ""
+        ritmo = g.split("ritmo", 1)[1].strip() if "ritmo" in g else ""
+        liebres = [a for a in ath if "Liebre" in (a.get("reasons") or [])]
+        corredores = [a for a in ath if a not in liebres]
+        chips = "".join('<div class="sc-ath%s"><b>%s</b>%s</div>' % (
+            " liebre" if a in liebres else "", e(a["name"]),
+            '<small>%s%s</small>' % ("🐇 " + T["pacer"] + (" · " if a.get("club") else "") if a in liebres else "", e(a.get("club") or ""))
+            if a.get("club") or a in liebres else "") for a in liebres + corredores)
+        cards.append(
+            '<details class="serie-card %s"><summary>'
+            '<span class="sc-hora">%s</span>'
+            '<span class="sc-main"><span class="sc-title">%s %s · %s</span>%s</span>'
+            '<span class="sc-n"><b>%d</b>%s</span></summary><div class="sc-list">%s</div></details>'
+            % ("m" if sx == "M" else "f", hora, T["serie"], e(num), T["men"] if sx == "M" else T["women"],
+               '<span class="sc-pace">%s %s</span>' % (T["pace"], e(ritmo)) if ritmo else "",
+               len(corredores), T["runners"], chips))
+    nM, nF = [len({a["name"] for a in L if "Liebre" not in (a.get("reasons") or [])}) for L in (M, F)]  # sin liebres
+    leyenda = ('<div class="sc-legend"><span class="m">%s · %d</span><span class="f">%s · %d</span><span>%d %s · %s</span></div>'
+               % (T["men"], nM, T["women"], nF, len(orden), T["heats"], T["tap"]))
+    return '<h2>%s</h2>%s<div class="serie-timeline">%s</div>' % (T["schedule"], leyenda, "".join(cards))
+
+
+def _facts(item, pv, lang):
+    """Franja de datos clave arriba de la página: fecha, lugar, horario e inscritos."""
+    T = CTXT[lang]
+    tiles = [("📅", T["f_date"], fecha(item["date"], lang).rsplit(" ", 2)[0] if lang == "es" else fecha(item["date"], lang).rsplit(" ", 1)[0], "")]
+    if item.get("place"):
+        tiles.append(("📍", T["f_place"], item["place"], ""))
+    if item.get("time"):
+        h = item["time"] + ("–" + item["time_end"] if item.get("time_end") and item["time_end"] != item["time"] else "")
+        tiles.append(("🕒", T["f_time"], h, ""))
+    if pv and pv.get("status") == "publicados":
+        n = sum(e_.get("n") or 0 for e_ in pv.get("events") or []) or pv.get("n_inscritos")
+        corre = lambda l: [a for a in (l or []) if "Liebre" not in (a.get("reasons") or [])]  # sin las liebres
+        nM = sum(len(corre(e_.get("M"))) for e_ in pv.get("events") or [])
+        nF = sum(len(corre(e_.get("F"))) for e_ in pv.get("events") or [])
+        if pv.get("lista_completa") and nM + nF:
+            n = nM + nF
+        if n:
+            tiles.append(("👟", T["f_regs"], str(n), "%d %s · %d %s" % (nM, T["men_s"], nF, T["women_s"]) if pv.get("lista_completa") and nM and nF else ""))
+    return '<div class="comp-facts">%s</div>' % "".join(
+        '<div class="cf"><span class="cf-l">%s %s</span><span class="cf-v">%s</span>%s</div>'
+        % (ic, lab, e(v), '<span class="cf-s">%s</span>' % e(sub) if sub else "") for ic, lab, v, sub in tiles)
+
+
 def _previa(pv, lang):
     T = CTXT[lang]
     if not pv or pv.get("status") != "publicados":
@@ -425,6 +495,10 @@ def _previa(pv, lang):
     for ev in pv.get("events") or []:
         M, F, O = ver(ev.get("M")), ver(ev.get("F")), ver(ev.get("otros"))
         if not (M or F or O):
+            continue
+        tl = _timeline(M, F, lang)
+        if tl:
+            out += tl
             continue
         cols = ([] if solo_f else [_col(T["men"], M, lang)]) + [_col(T["women"], F, lang)]
         out += ('<div class="previa-event"><h3>%s%s</h3><div class="previa-grid%s">%s</div>%s</div>'
@@ -467,7 +541,8 @@ def render_comp(item, pv, res_item, lang="es", res=None, today=""):
     else:
         if pasada:
             info.insert(0, "🏁 " + T["pending"])
-        body = "".join('<p class="data-note">%s</p>' % x for x in info)
+        info = [x for x in info if not x.startswith("🕒")]  # la hora ya va en la franja de datos
+        body = _facts(item, pv, lang) + "".join('<p class="data-note">%s</p>' % x for x in info)
         body += "<h2>%s</h2>%s" % (T["previa"], _previa(pv, lang))
     nav = "".join('<a href="%s">%s</a>' % (h, t) for h, t in NAV[lang])
     sw_text, sw_lang, sw_label = R["switch"]

@@ -1347,3 +1347,41 @@ a.cal-card{text-decoration:none;color:inherit;}
 .esp-hoy-place{color:var(--gray);font-size:14px;}
 .esp-hoy-ath{font-size:15px;line-height:1.35;}
 .esp-hoy-ath b{display:block;color:var(--wa);}
+
+/* ---------- página de cada competición: franja de datos y horario por series ---------- */
+.comp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 22px;}
+.comp-facts .cf{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:2px;border-top:3px solid var(--brand);}
+.comp-facts .cf-l{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);}
+.comp-facts .cf-v{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1.05;color:var(--ink);letter-spacing:0.02em;}
+.comp-facts .cf-s{font-size:14px;color:var(--gray);}
+.sc-legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:-4px 0 14px;font-family:'Roboto Mono',monospace;font-size:12px;color:var(--gray);}
+.sc-legend .m,.sc-legend .f{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);}
+.sc-legend .m::before,.sc-legend .f::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--brand);}
+.sc-legend .f::before{background:var(--teal);}
+.serie-timeline{display:flex;flex-direction:column;gap:10px;position:relative;}
+.serie-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-left:6px solid var(--brand);overflow:hidden;}
+.serie-card.f{border-left-color:var(--teal);}
+.serie-card summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:14px 18px;cursor:pointer;list-style:none;}
+.serie-card summary::-webkit-details-marker{display:none;}
+.serie-card summary:hover{background:var(--card-hover);}
+.sc-hora{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;color:var(--ink);min-width:86px;}
+.sc-main{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.sc-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.03em;color:var(--ink);}
+.sc-pace{align-self:flex-start;font-family:'Roboto Mono',monospace;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brand-tint);color:var(--brand-dark);}
+.serie-card.f .sc-pace{background:var(--teal-tint);color:var(--teal);}
+.sc-n{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:var(--gray);text-align:right;}
+.sc-n b{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;color:var(--ink);}
+.sc-n::after{content:'+';font-size:20px;color:var(--brand);font-weight:700;margin-top:2px;}
+.serie-card.f .sc-n::after{color:var(--teal);}
+.serie-card[open] .sc-n::after{content:'−';}
+.sc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:4px 18px 18px;border-top:1px solid var(--line);padding-top:14px;}
+.sc-ath{background:var(--bg);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;}
+.sc-ath b{font-size:17px;color:var(--ink);}
+.sc-ath small{font-size:13px;color:var(--gray);}
+.sc-ath.liebre{background:#FFF4D6;}
+@media (max-width:560px){
+  .serie-card summary{gap:12px;padding:12px 14px;}
+  .sc-hora{font-size:32px;min-width:64px;}
+  .sc-title{font-size:19px;}
+  .comp-facts .cf-v{font-size:26px;}
+}
