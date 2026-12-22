@@ -8798,5 +8798,41 @@
    "Marta Garcia Alonso"
   ],
   "_fuente": "La lista de Runvasport tiene una «MARTA GARCIA ALONSO» en la carrera popular, sin club: casi seguro un homónimo de la campeona de España de 3.000 m (Kerman, 19/12/2026, duda de que corra aquí). No se destaca."
+ },
+ "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
+  "_fuente": "Sport Life, 22/12/2026, «Primeras estrellas confirmadas»; Kerman pasó el enlace y pidió añadirlos. Aún sin lista oficial ni mujeres anunciadas.",
+  "fuente": "https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html",
+  "atletas": [
+   {
+    "name": "Jesús Ramos",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Anunciado en prensa (Sport Life): 2.º en la edición anterior (27:57) y 3.º en 2022; campeón de España de 10K (2022, 2023 y 2025)"
+   },
+   {
+    "name": "Aarón Las Heras",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Anunciado en prensa (Sport Life): 3.º en la edición anterior; campeón de Europa sub-20; 1:00:08 en su debut en media maratón (Valencia)"
+   },
+   {
+    "name": "Yago Rojo",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Anunciado en prensa (Sport Life): 2:07:42 en el Maratón de Valencia de este año; 5.º en la Vallecana de 2023"
+   },
+   {
+    "name": "Fernando Carro",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Anunciado en prensa (Sport Life): Plusmarquista de España de 3.000 m obstáculos"
+   },
+   {
+    "name": "Adrián Ben",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Anunciado en prensa (Sport Life): Campeón de Europa en pista cubierta de 800 m; 10.º en su debut en la Vallecana (28:56)"
+   }
+  ]
  }
 }
