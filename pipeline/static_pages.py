@@ -784,6 +784,11 @@ def _comp_items():
     return out
 
 
+def _fijas(alias, old):
+    """Direcciones de las competiciones con patrocinador: para siempre (ni se borran ni se dan a otra)."""
+    return {alias.get(k) or old.get(k) for k in patrocinios()} - {None, ""}
+
+
 def build_short(items):
     """Dirección corta de cada competición (calledoss.com/<nombre>). Una vez dada no cambia nunca
     (se guarda en competiciones-cortas.json); las puestas a mano (urls_cortas.json) mandan."""
@@ -796,6 +801,7 @@ def build_short(items):
         if k in ids:
             SHORT[k] = v
             used.add(v)
+    used |= _fijas(alias, old)  # las páginas con patrocinador no ceden nunca su dirección
     for k, v in old.items():
         if k in ids and k not in SHORT and v not in used:
             SHORT[k] = v
@@ -833,7 +839,8 @@ def run_comps(items, old, today=None):
             with open(path, "w", encoding="utf-8") as f:
                 f.write(render_comp(it, pv, r, lang, res=res, today=today))
             pages.append((comp_url(it, lang), ((r or {}).get("fetched") or (pv or {}).get("updated") or it["date"])[:10]))
-    for s_ in set(old.values()) - set(SHORT.values()):
+    fijas = _fijas({k: v for k, v in (load_json_file(os.path.join(ROOT, "pipeline", "urls_cortas.json")) or {}).items() if not k.startswith("_")}, old)
+    for s_ in set(old.values()) - set(SHORT.values()) - fijas:  # una página con patrocinador no se borra nunca
         if s_ not in RESERVED and os.path.exists(os.path.join(pub, s_ + ".html")):
             os.remove(os.path.join(pub, s_ + ".html"))
     for f in os.listdir(OUT_C_EN):
