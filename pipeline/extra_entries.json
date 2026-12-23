@@ -9015,6 +9015,9 @@
     "note": "Atleta confirmada",
     "bib": 20
    }
+  ],
+  "excluir_pruebas": [
+   "SUB10"
   ]
  }
 }
