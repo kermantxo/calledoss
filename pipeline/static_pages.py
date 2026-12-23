@@ -651,7 +651,7 @@ def _sponsor(cid, lang):
         return ""
     href = "/ir/%s/%s" % (p["marca_corta"], SHORT.get(cid) or "web")
     lab = "Cobertura patrocinada por" if lang == "es" else "Coverage sponsored by"
-    logo = ('<img src="/%s" alt="%s" height="28">' % (e(p["logo"].lstrip("/")), e(p.get("marca") or "")) if p.get("logo") else "<b>%s</b>" % e(p.get("marca") or ""))
+    logo = ('<img src="/%s" alt="%s" height="48">' % (e(p["logo"].lstrip("/")), e(p.get("marca") or "")) if p.get("logo") else "<b>%s</b>" % e(p.get("marca") or ""))
     return ('<div class="sponsor"><span class="sponsor-l">%s</span><a href="%s" target="_blank" rel="sponsored noopener">%s</a></div>'
             '<a class="sponsor-banner" href="%s" target="_blank" rel="sponsored noopener"><img src="/%s" alt="%s" width="1200" height="300" loading="lazy"></a>'
             % (lab, href, logo, href, e(p["banner"].lstrip("/")), e(p.get("marca") or "")))

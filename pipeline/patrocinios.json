@@ -1,10 +1,10 @@
 {
-  "_info": "Banners de patrocinadores, uno por competición (clave = id de la competición). Sale en su página cuando tiene url y banner. marca_corta: la del enlace con contador (calledoss.com/ir/<marca_corta>/<competición>). banner y logo: rutas dentro de images/patrocinios/.",
-  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
-    "marca": "",
-    "marca_corta": "raul",
-    "url": "",
-    "banner": "",
-    "logo": ""
-  }
+ "_info": "Banners de patrocinadores, uno por competición (clave = id de la competición). Sale en su página cuando tiene url y banner. marca_corta: la del enlace con contador (calledoss.com/ir/<marca_corta>/<competición>). banner y logo: rutas dentro de images/patrocinios/.",
+ "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
+  "marca": "The Running Boy",
+  "marca_corta": "therunningboy",
+  "url": "https://therunningboy.com/",
+  "banner": "images/patrocinios/banner-the-running-boy.jpg",
+  "logo": "images/patrocinios/logo-the-running-boy.png"
+ }
 }
