@@ -8851,5 +8851,170 @@
     "note": "Atleta confirmado: Campeón de Europa en pista cubierta de 800 m; 10.º en su debut en la Vallecana (28:56)"
    }
   ]
+ },
+ "rfea-2026-12-27-amurrioko-viii-nazioarteko-krosa-viii-cross-internacional-de": {
+  "_fuente": "Previa que pasó Kerman el 23/12/2026 (texto de prensa pegado). Kerman prefiere «Atleta confirmado» sin citar la fuente (como en la Vallecana). Absoluto: mujeres 12:25, hombres 13:15, 9.000 m, ETB1.",
+  "atletas": [
+   {
+    "name": "Brian Kiptoo",
+    "sex": "M",
+    "nat": "KEN",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado: 2.º el domingo en Venta de Baños y 2.º aquí el año pasado",
+    "bib": 1
+   },
+   {
+    "name": "Kelvin Kiptoo",
+    "sex": "M",
+    "nat": "KEN",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado",
+    "bib": 2
+   },
+   {
+    "name": "Mark Kipkoech",
+    "sex": "M",
+    "nat": "KEN",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado: viene de ganar la media maratón de Sevilla",
+    "bib": 3
+   },
+   {
+    "name": "Daniel Kiptoo",
+    "sex": "M",
+    "nat": "KEN",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado",
+    "bib": 4
+   },
+   {
+    "name": "Zakaria Boufaljat",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado: 2.º del Trofeo ADOC",
+    "bib": 5
+   },
+   {
+    "name": "Chiqui Pérez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado: líder del Trofeo ADOC",
+    "bib": 6
+   },
+   {
+    "name": "Jaime Migallón",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado",
+    "bib": 7
+   },
+   {
+    "name": "Urko Herrán",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado",
+    "bib": 8
+   },
+   {
+    "name": "Ander Aramendi Aginaga",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado",
+    "bib": 9
+   },
+   {
+    "name": "Joseba Diaz",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 MASCULINO",
+    "note": "Atleta confirmado",
+    "bib": 10
+   },
+   {
+    "name": "Dorcus Chepkwemoi",
+    "sex": "F",
+    "nat": "KEN",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada: ganadora el año pasado; viene de ganar en Venta de Baños",
+    "bib": 11
+   },
+   {
+    "name": "Scovia Cheptoek",
+    "sex": "F",
+    "nat": "KEN",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada: 5.ª en la última Santurce-Bilbao; ganó el domingo la media maratón de Sevilla",
+    "bib": 12
+   },
+   {
+    "name": "Carla Arce",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada: ganó el cross de Cantimpalos",
+    "bib": 13
+   },
+   {
+    "name": "Cristina Ruiz",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada: 3.ª en Venta de Baños",
+    "bib": 14
+   },
+   {
+    "name": "Azucena Díaz",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada",
+    "bib": 15
+   },
+   {
+    "name": "Irene Pelayo",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada",
+    "bib": 16
+   },
+   {
+    "name": "Mariajo Pérez",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada",
+    "bib": 17
+   },
+   {
+    "name": "Lidia Campo",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada",
+    "bib": 18
+   },
+   {
+    "name": "Queralt Criado",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada",
+    "bib": 19
+   },
+   {
+    "name": "Clara Baiocchi",
+    "sex": "F",
+    "nat": "ARG",
+    "event": "ABSOLUTO | SUB23 FEMENINO",
+    "note": "Atleta confirmada",
+    "bib": 20
+   }
+  ]
  }
 }
