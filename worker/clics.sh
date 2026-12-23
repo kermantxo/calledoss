@@ -2,16 +2,47 @@
 # Clics de los banners de patrocinadores (almacén CLICS del worker).
 # Uso: sh clics.sh            -> total por marca y día
 #      sh clics.sh aviso N    -> guarda que ya se avisó hasta N clics
-cd "$(dirname "$0")"
 #      sh clics.sh visto N    -> guarda que ya se le dijo a Kerman que iban N clics
-if [ "$1" = "aviso" ] || [ "$1" = "visto" ]; then
-  npx wrangler kv key put "$1|therunningboy" "$2" --binding CLICS --remote >/dev/null 2>&1 && echo "$1 guardado: $2"
-  exit 0
-fi
-for k in $(npx wrangler kv key list --binding CLICS --remote 2>/dev/null | grep -o '"name": "[^"]*"' | cut -d'"' -f4); do
-  echo "$k	$(npx wrangler kv key get "$k" --binding CLICS --remote 2>/dev/null | tail -1)"
-done | awk -F'\t' '
-  /^aviso\|/ { split($1,a,"|"); aviso[a[2]]=$2; next }
-  /^visto\|/ { split($1,a,"|"); visto[a[2]]=$2; next }
-  { split($1,a,"|"); tot[a[1]]+=$2; print "  " a[1] "  " a[2] "  " a[3] ": " $2 }
-  END { for (m in tot) print "TOTAL " m " " tot[m] " (avisado hasta " (aviso[m]+0) ", visto " (visto[m]+0) ")" }'
+# Si Cloudflare falla, escribe «ERROR» y no da un total (nunca un número falso).
+cd "$(dirname "$0")"
+exec python3 - "$@" <<'EOF'
+import json, re, subprocess, sys
+
+def wr(*args, tries=3):
+    for _ in range(tries):
+        try:
+            p = subprocess.run(["npx", "wrangler", "kv", *args, "--binding", "CLICS", "--remote"],
+                               capture_output=True, text=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            continue
+        if p.returncode == 0:
+            return p.stdout
+    return None
+
+a = sys.argv[1:]
+if a and a[0] in ("aviso", "visto"):
+    ok = wr("key", "put", "%s|therunningboy" % a[0], a[1])
+    print("%s guardado: %s" % (a[0], a[1]) if ok is not None else "ERROR al guardar")
+    sys.exit(0)
+
+out = wr("key", "list")
+m = re.search(r"\[.*\]", out or "", re.S)
+if not m:
+    print("ERROR: Cloudflare no responde"); sys.exit(1)
+keys = [k["name"] for k in json.loads(m.group(0))]
+tot, marca = {}, {}
+for k in keys:
+    v = wr("key", "get", k)
+    v = (v or "").strip().splitlines()[-1:] or [""]
+    if not re.fullmatch(r"\d+", v[0]):
+        print("ERROR: no se pudo leer %s" % k); sys.exit(1)
+    n = int(v[0]); p = k.split("|")
+    if p[0] in ("aviso", "visto"):
+        marca.setdefault(p[1], {})[p[0]] = n
+    else:
+        tot[p[0]] = tot.get(p[0], 0) + n
+        print("  %s  %s  %s: %d" % (p[0], p[1], p[2], n))
+for m_, n in tot.items():
+    d = marca.get(m_, {})
+    print("TOTAL %s %d (avisado hasta %d, visto %d)" % (m_, n, d.get("aviso", 0), d.get("visto", 0)))
+EOF
