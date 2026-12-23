@@ -13,3 +13,8 @@ ALLOWED_ORIGINS = "*"
 
 [triggers]
 crons = ["*/3 * * * *"]
+
+# Clics en los banners de patrocinadores (calledoss.com/ir/<marca>/<carrera>)
+[[kv_namespaces]]
+binding = "CLICS"
+id = "7ac0974ce2a1471e826f933bf2395e0e"
