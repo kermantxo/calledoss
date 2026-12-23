@@ -9023,5 +9023,17 @@
   "excluir_pruebas": [
    "SUB10"
   ]
+ },
+ "rfea-2027-01-28-meeting-maraton-valencia": {
+  "_fuente": "Instagram oficial del meeting (@meeting.valencia): Martín Segurola, 10/12/2026 (https://www.instagram.com/meeting.valencia/p/DgxbbnotXkn/) y 22/12/2026. Kerman prefiere «Atleta confirmado» sin citar la fuente. Revisadas todas las publicaciones hasta el 22/12/2026.",
+  "atletas": [
+   {
+    "name": "Martín Segurola",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "1.500 m masculino",
+    "note": "Atleta confirmado: irá a por el récord de España de 1.500 m en pista cubierta (3:33.28)"
+   }
+  ]
  }
 }
