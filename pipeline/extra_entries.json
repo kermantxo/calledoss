@@ -8818,7 +8818,7 @@
   "_fuente": "La lista de Runvasport tiene una «MARTA GARCIA ALONSO» en la carrera popular, sin club: casi seguro un homónimo de la campeona de España de 3.000 m (Kerman, 19/12/2026, duda de que corra aquí). No se destaca."
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
-  "_fuente": "Sport Life, 22/12/2026 (https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html). Kerman pidió poner solo «Atleta confirmado», sin citar la fuente.",
+  "_fuente": "Sport Life, 22/12/2026 (https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html). Kerman pidió poner solo «Atleta confirmado», sin citar la fuente. Marta García: Instagram oficial @ssvallecana, 23/12/2026 (https://www.instagram.com/p/DhSeJQRh7Dc/).",
   "atletas": [
    {
     "name": "Jesús Ramos",
@@ -8849,6 +8849,13 @@
     "sex": "M",
     "event": "10 km masculino",
     "note": "Atleta confirmado: Campeón de Europa en pista cubierta de 800 m; 10.º en su debut en la Vallecana (28:56)"
+   },
+   {
+    "name": "Marta García",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km femenino",
+    "note": "Atleta confirmada: ganadora de las dos últimas ediciones"
    }
   ]
  },
