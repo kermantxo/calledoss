@@ -8818,7 +8818,7 @@
   "_fuente": "La lista de Runvasport tiene una «MARTA GARCIA ALONSO» en la carrera popular, sin club: casi seguro un homónimo de la campeona de España de 3.000 m (Kerman, 19/12/2026, duda de que corra aquí). No se destaca."
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
-  "_fuente": "Sport Life, 22/12/2026 (https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html). Kerman pidió poner solo «Atleta confirmado», sin citar la fuente. Marta García: Instagram oficial @ssvallecana, 23/12/2026 (https://www.instagram.com/p/DhSeJQRh7Dc/). Los 5 hombres, confirmados también por la organización (Instagram @ssvallecana, 23/12/2026: https://www.instagram.com/p/DhSgeBmCrE6/). Élite a las 19:55.",
+  "_fuente": "Sport Life, 22/12/2026 (https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html). Kerman pidió poner solo «Atleta confirmado», sin citar la fuente. Marta García: Instagram oficial @ssvallecana, 23/12/2026 (https://www.instagram.com/p/DhSeJQRh7Dc/). Los 5 hombres, confirmados también por la organización (Instagram @ssvallecana, 23/12/2026: https://www.instagram.com/p/DhSgeBmCrE6/). Élite a las 19:55. Adrián Ben, baja por lesión (Kerman, 24/12/2026).",
   "atletas": [
    {
     "name": "Jesús Ramos",
@@ -8845,18 +8845,15 @@
     "note": "Atleta confirmado: Plusmarquista de España de 3.000 m obstáculos"
    },
    {
-    "name": "Adrián Ben",
-    "sex": "M",
-    "event": "10 km masculino",
-    "note": "Atleta confirmado: Campeón de Europa en pista cubierta de 800 m; 10.º en su debut en la Vallecana (28:56)"
-   },
-   {
     "name": "Marta García",
     "sex": "F",
     "nat": "ESP",
     "event": "10 km femenino",
     "note": "Atleta confirmada: ganadora de las dos últimas ediciones"
    }
+  ],
+  "excluir": [
+   "Adrián Ben"
   ]
  },
  "rfea-2026-12-27-amurrioko-viii-nazioarteko-krosa-viii-cross-internacional-de": {
