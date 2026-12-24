@@ -5681,3 +5681,32 @@ const AVISO_INICIO = [];
     });
   });
 })();
+
+// Felicitación de Navidad: ventana emergente en la portada (en castellano), una vez por visitante, hasta el 6 de enero de 2027
+(function () {
+  if (document.body.dataset.view !== 'home' || document.documentElement.lang !== 'es') return;
+  if (new Date() >= new Date('2027-01-07T00:00:00+01:00')) return;
+  const KEY = 'calledoss-navidad-2026';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  const caja = document.createElement('div');
+  caja.className = 'popup-navidad';
+  caja.setAttribute('role', 'dialog');
+  caja.setAttribute('aria-modal', 'true');
+  caja.setAttribute('aria-label', 'Feliz Navidad');
+  caja.innerHTML = '<div class="pn-caja"><button class="pn-cerrar" type="button" aria-label="Cerrar">×</button>' +
+    '<img src="/images/feliz-navidad-2026.jpg" alt="Feliz Navidad y que el 2027 sea un año espectacular. Calledoss" width="900" height="1600"></div>';
+  const cerrar = () => {
+    caja.classList.remove('visible');
+    setTimeout(() => caja.remove(), 250);
+    document.removeEventListener('keydown', esc);
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  };
+  const esc = (ev) => { if (ev.key === 'Escape') cerrar(); };
+  caja.addEventListener('click', (ev) => { if (ev.target === caja || ev.target.classList.contains('pn-cerrar')) cerrar(); });
+  document.addEventListener('keydown', esc);
+  setTimeout(() => {
+    document.body.appendChild(caja);
+    requestAnimationFrame(() => caja.classList.add('visible'));
+    caja.querySelector('.pn-cerrar').focus();
+  }, 600);
+})();
