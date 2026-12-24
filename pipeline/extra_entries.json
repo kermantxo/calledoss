@@ -5620,7 +5620,7 @@
   ]
  },
  "rfea-2026-12-27-xxix-san-silvestre-popular-ciudad-de-leon-2026": {
-  "_fuente": "Instagram oficial de la carrera (@sansileon): revisadas las 22 publicaciones del 7/11 al 17/12/2026 (textos, imágenes y etiquetadas), pasado por Kerman el 17/12/2026. Atletas anunciados por la organización: Marta García (7/12), Fernando Carro (12/12), Mariano García (16/12) Idaira Prieto (17/12) Aarón Las Heras (21/12) Jorge Blanco (22/12) y Roberto Alaiz (24/12). Hombres primero; 'bib' es ese orden, no el dorsal. 7 km: la publicación del 11/12 dice «La carrera de 7km» (las otras son la popular de 2,5 km y la Peque).",
+  "_fuente": "Instagram oficial de la carrera (@sansileon): revisadas las 22 publicaciones del 7/11 al 17/12/2026 (textos, imágenes y etiquetadas), pasado por Kerman el 17/12/2026. Atletas anunciados por la organización: Marta García (7/12), Fernando Carro (12/12), Mariano García (16/12) Idaira Prieto (17/12) Aarón Las Heras (21/12) Jorge Blanco (22/12) y Roberto Alaiz (24/12). Hombres primero; 'bib' es ese orden, no el dorsal. 7 km: la publicación del 11/12 dice «La carrera de 7km» (las otras son la popular de 2,5 km y la Peque). María Viciosa: lista de ocho élites publicada el 24/12 por Diario de León, Heraldo de León, El Español y Leonoticias (Kerman pidió buscar en internet).",
   "fuente": [
    "https://www.instagram.com/sansileon/reel/Dg2EWYAt_Tm/",
    "https://www.instagram.com/sansileon/reel/DhAciOCzH8X/",
@@ -5628,7 +5628,8 @@
    "https://www.instagram.com/sansileon/reel/DhFZi6rzNA0/",
    "https://www.instagram.com/sansileon/reel/DhPrrCnzpJ2/",
    "https://www.instagram.com/sansileon/reel/DhQqooKtHpo/",
-   "https://www.instagram.com/sansileon/reel/DhVvaIotwR5/"
+   "https://www.instagram.com/sansileon/reel/DhVvaIotwR5/",
+   "https://www.diariodeleon.es/deportes/261224/2107130/leon-prepara-san-silvestre-historica-9-000-corredores-tomaran-calles-domingo.html"
   ],
   "solo_anunciados": true,
   "max_por_sexo": 30,
@@ -5687,6 +5688,13 @@
     "event": "7 km femenino",
     "note": "Anunciada por la organización: subcampeona en 2025",
     "bib": 7
+   },
+   {
+    "name": "María Viciosa",
+    "sex": "F",
+    "event": "7 km femenino",
+    "note": "Atleta confirmada: una de las ocho figuras del atletismo anunciadas en la carrera",
+    "bib": 8
    }
   ]
  },
