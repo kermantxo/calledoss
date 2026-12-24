@@ -5620,14 +5620,15 @@
   ]
  },
  "rfea-2026-12-27-xxix-san-silvestre-popular-ciudad-de-leon-2026": {
-  "_fuente": "Instagram oficial de la carrera (@sansileon): revisadas las 22 publicaciones del 7/11 al 17/12/2026 (textos, imágenes y etiquetadas), pasado por Kerman el 17/12/2026. Atletas anunciados por la organización: Marta García (7/12), Fernando Carro (12/12), Mariano García (16/12) Idaira Prieto (17/12) Aarón Las Heras (21/12) y Jorge Blanco (22/12). Hombres primero; 'bib' es ese orden, no el dorsal. 7 km: la publicación del 11/12 dice «La carrera de 7km» (las otras son la popular de 2,5 km y la Peque).",
+  "_fuente": "Instagram oficial de la carrera (@sansileon): revisadas las 22 publicaciones del 7/11 al 17/12/2026 (textos, imágenes y etiquetadas), pasado por Kerman el 17/12/2026. Atletas anunciados por la organización: Marta García (7/12), Fernando Carro (12/12), Mariano García (16/12) Idaira Prieto (17/12) Aarón Las Heras (21/12) Jorge Blanco (22/12) y Roberto Alaiz (24/12). Hombres primero; 'bib' es ese orden, no el dorsal. 7 km: la publicación del 11/12 dice «La carrera de 7km» (las otras son la popular de 2,5 km y la Peque).",
   "fuente": [
    "https://www.instagram.com/sansileon/reel/Dg2EWYAt_Tm/",
    "https://www.instagram.com/sansileon/reel/DhAciOCzH8X/",
    "https://www.instagram.com/sansileon/reel/DgqQpQNtoKZ/",
    "https://www.instagram.com/sansileon/reel/DhFZi6rzNA0/",
    "https://www.instagram.com/sansileon/reel/DhPrrCnzpJ2/",
-   "https://www.instagram.com/sansileon/reel/DhQqooKtHpo/"
+   "https://www.instagram.com/sansileon/reel/DhQqooKtHpo/",
+   "https://www.instagram.com/sansileon/reel/DhVvaIotwR5/"
   ],
   "solo_anunciados": true,
   "max_por_sexo": 30,
@@ -5665,12 +5666,19 @@
     "bib": 4
    },
    {
+    "name": "Roberto Alaiz",
+    "sex": "M",
+    "event": "7 km masculino",
+    "note": "Anunciado por la organización: se despide del atletismo profesional en esta carrera; uno de los mejores atletas leoneses de la historia",
+    "bib": 5
+   },
+   {
     "name": "Marta García",
     "sex": "F",
     "nat": "ESP",
     "event": "7 km femenino",
     "note": "Anunciada por la organización: ganadora en 2024 y 2025",
-    "bib": 5
+    "bib": 6
    },
    {
     "name": "Idaira Prieto",
@@ -5678,7 +5686,7 @@
     "nat": "ESP",
     "event": "7 km femenino",
     "note": "Anunciada por la organización: subcampeona en 2025",
-    "bib": 6
+    "bib": 7
    }
   ]
  },
