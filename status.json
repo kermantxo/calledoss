@@ -70,21 +70,21 @@
   },
   "results": {
    "label": "Resultados (todas las fuentes)",
-   "last_run": "2026-12-25T17:18:39+01:00",
+   "last_run": "2026-12-25T22:51:46+01:00",
    "ok": true,
-   "last_ok": "2026-12-25T17:20:05+01:00",
+   "last_ok": "2026-12-25T22:53:11+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   },
   "rfea_results": {
    "label": "RFEA · índice de resultados (PDF)",
-   "last_run": "2026-12-25T17:18:39+01:00",
+   "last_run": "2026-12-25T22:51:46+01:00",
    "ok": false,
    "last_ok": "2026-11-17T14:33:48+01:00",
-   "fails_in_a_row": 99,
+   "fails_in_a_row": 100,
    "last_count": 0,
    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
-   "last_error_at": "2026-12-25T17:18:48+01:00"
+   "last_error_at": "2026-12-25T22:51:55+01:00"
   },
   "backfill": {
    "label": "Carga histórica de resultados 2026",
@@ -140,9 +140,9 @@
   },
   "podcast": {
    "label": "Pódcast (último programa en Spotify)",
-   "last_run": "2026-12-25T17:21:35+01:00",
+   "last_run": "2026-12-25T22:54:41+01:00",
    "ok": true,
-   "last_ok": "2026-12-25T17:21:36+01:00",
+   "last_ok": "2026-12-25T22:54:41+01:00",
    "fails_in_a_row": 0,
    "last_count": 1,
    "last_error": "KeyError: 'state'",
@@ -150,38 +150,63 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-25T19:00:27+01:00",
+   "last_run": "2026-12-25T22:54:41+01:00",
    "ok": true,
-   "last_ok": "2026-12-25T19:00:28+01:00",
+   "last_ok": "2026-12-25T22:54:42+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   },
   "wa_mundo_cal": {
    "label": "World Athletics · calendario completo",
-   "last_run": "2026-12-25T17:20:05+01:00",
+   "last_run": "2026-12-25T22:53:11+01:00",
    "ok": true,
-   "last_ok": "2026-12-25T17:20:21+01:00",
+   "last_ok": "2026-12-25T22:53:28+01:00",
    "fails_in_a_row": 0,
    "last_count": 2664
   },
   "wa_resultados": {
    "label": "World Athletics · resultados con españoles",
-   "last_run": "2026-12-25T17:20:21+01:00",
+   "last_run": "2026-12-25T22:53:28+01:00",
    "ok": true,
-   "last_ok": "2026-12-25T17:21:35+01:00",
+   "last_ok": "2026-12-25T22:54:41+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   },
   "espanoles_hoy": {
    "label": "World Athletics · españoles que compiten hoy",
-   "last_run": "2026-12-25T17:21:35+01:00",
+   "last_run": "2026-12-25T22:54:41+01:00",
    "ok": true,
-   "last_ok": "2026-12-25T17:21:35+01:00",
+   "last_ok": "2026-12-25T22:54:41+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   }
  },
  "log": [
+  {
+   "at": "2026-12-25T22:53:43+01:00",
+   "level": "warning",
+   "source": "wa_resultados",
+   "msg": "18. Karel Leetsari mälestusvõistlus: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-25T22:53:38+01:00",
+   "level": "warning",
+   "source": "wa_resultados",
+   "msg": "Christmas Handicap: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-25T22:53:33+01:00",
+   "level": "warning",
+   "source": "wa_resultados",
+   "msg": "Miting božićnih darova Mladosti - dvoranski miting: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-25T22:51:55+01:00",
+   "level": "error",
+   "source": "rfea_results",
+   "msg": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
+   "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 212, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/results.py\", line 262, in rfea_pdf_index\n    for link in rfea.results_index(http):\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/rfea.py\", line 239, in results_index\n    soup = BeautifulSoup(http.get(url).text, \"lxml\")\n                         ^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados\n"
+  },
   {
    "at": "2026-12-25T18:23:18+01:00",
    "level": "warning",
@@ -646,31 +671,7 @@
    "level": "warning",
    "source": "wa_calendar",
    "msg": "Programa de Amurrioko VIII Nazioarteko Krosa - VIII Cross Internacional de Amurrio no disponible: 404 Client Error: Not Found for url: https://www.worldathlet"
-  },
-  {
-   "at": "2026-12-22T18:42:19+01:00",
-   "level": "warning",
-   "source": "wa_calendar",
-   "msg": "Programa de Tresmiles de Anoeta no disponible: 404 Client Error: Not Found for url: https://www.worldathlet"
-  },
-  {
-   "at": "2026-12-22T17:34:36+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Christmas Handicap: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-22T17:34:31+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "National Combined Events Competitions: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-22T17:33:25+01:00",
-   "level": "warning",
-   "source": "wa_resultados",
-   "msg": "Taipei Half Marathon: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
   }
  ],
- "updated": "2026-12-25T19:00:28+01:00"
+ "updated": "2026-12-25T22:54:42+01:00"
 }
