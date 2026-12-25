@@ -5682,10 +5682,10 @@ const AVISO_INICIO = [];
   });
 })();
 
-// Felicitación de Navidad: ventana emergente en la portada (en castellano), una vez por visitante, hasta el 6 de enero de 2027
+// Felicitación de Navidad: ventana emergente en la portada (en castellano), una vez por visitante, hasta el 25 de diciembre de 2026 a las 23:59 (hora de Madrid)
 (function () {
   if (document.body.dataset.view !== 'home' || document.documentElement.lang !== 'es') return;
-  if (new Date() >= new Date('2027-01-07T00:00:00+01:00')) return;
+  if (new Date() >= new Date('2026-12-26T00:00:00+01:00')) return;
   const KEY = 'calledoss-navidad-2026';
   try { if (localStorage.getItem(KEY)) return; } catch (e) {}
   const caja = document.createElement('div');
