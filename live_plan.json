@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "generated": "2026-12-26T00:33:38+01:00",
+ "generated": "2026-12-26T17:39:07+01:00",
  "active_day": true,
  "windows": [
   {
@@ -9,15 +9,18 @@
    "place": "San Sebastián (i)",
    "source": "RFEA",
    "start": "2026-12-26T13:20:00+01:00",
-   "end": "2026-12-26T21:32:00+01:00",
+   "end": "2026-12-26T21:45:00+01:00",
    "first": "14:20",
-   "last": "19:32",
+   "last": "19:45",
    "schedule_known": true,
    "poll": true,
    "intl": false,
    "links": {
     "info": "https://atletismorfea.es/calendario/campeonato/tresmiles-de-anoeta",
-    "inscritos": "https://docs.google.com/spreadsheets/d/1uQax5vQ5gF_1Rqh_NrzX64XzH0sqonxP/edit?gid=1524663769#gid=1524663769"
+    "inscritos": "https://docs.google.com/spreadsheets/d/1uQax5vQ5gF_1Rqh_NrzX64XzH0sqonxP/edit?gid=1524663769#gid=1524663769",
+    "streaming": "https://www.youtube.com/watch?v=Tyw_3ieDAbM",
+    "directo": "https://rfealive.me/Results/Schedule?chid=2026PVA71089",
+    "resultados": "https://rfealive.me/Results/Schedule?chid=2026PVA71089"
    }
   },
   {
