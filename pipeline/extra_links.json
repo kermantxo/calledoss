@@ -5053,7 +5053,8 @@
     "kind": "rfealive",
     "chid": "2026PVA71089",
     "base": "https://rfealive.me",
-    "finalizada": true
+    "finalizada": true,
+    "todas": true
    }
   ]
  },

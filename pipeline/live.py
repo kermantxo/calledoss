@@ -312,9 +312,10 @@ def _poll_one(http, it, at, lv):
                     nodisp.add(e["results_url"])  # todos los inscritos «DNS»: no se llegó a disputar
                     continue
                 if r["rows"] and (oficial or any(re.search(r"\d", x.get("mark") or "") for x in r["rows"])):
-                    filas[e["results_url"]] = (oficial, r["rows"][:8])
+                    tope = None if lv.get("todas") else 8  # «todas»: cada serie entera (Tresmiles de Anoeta)
+                    filas[e["results_url"]] = (oficial, r["rows"][:tope])
                     events.append({"name": e["event"], "round": e["round"] if oficial else "%s · provisional" % e["round"],
-                                   "time": e["time"], "rows": r["rows"][:8]})
+                                   "time": e["time"], "rows": r["rows"][:tope]})
             events.sort(key=lambda x: (x["time"] or "").strip().zfill(5), reverse=True)  # la más reciente, arriba
             nxt = [e for e in today_evs if e not in done and e not in en_marcha]
             # horario prueba a prueba: hora, prueba, ronda, estado y su clasificación en cuanto la hay
