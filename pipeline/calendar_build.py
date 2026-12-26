@@ -416,7 +416,9 @@ def add_extra_links(items):
                 it[k] = v
             elif k == "live":  # fuentes de directo / resultados añadidas a mano (cronometradores)
                 for lv in v:
-                    if lv not in it.setdefault("live", []):
+                    # la misma fuente con otras opciones (p. ej. «todas» añadida después): manda la de extra_links
+                    it["live"] = [x for x in it.get("live") or [] if not (x.get("kind") == lv.get("kind") and x.get("chid") and x.get("chid") == lv.get("chid"))]
+                    if lv not in it["live"]:
                         it["live"].append(lv)
             else:
                 it.setdefault("links", {})[k] = v
