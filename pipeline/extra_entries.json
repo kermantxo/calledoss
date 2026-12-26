@@ -8834,7 +8834,7 @@
   "_fuente": "La lista de Runvasport tiene una «MARTA GARCIA ALONSO» en la carrera popular, sin club: casi seguro un homónimo de la campeona de España de 3.000 m (Kerman, 19/12/2026, duda de que corra aquí). No se destaca."
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
-  "_fuente": "Sport Life, 22/12/2026 (https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html). Kerman pidió poner solo «Atleta confirmado», sin citar la fuente. Marta García: Instagram oficial @ssvallecana, 23/12/2026 (https://www.instagram.com/p/DhSeJQRh7Dc/). Los 5 hombres, confirmados también por la organización (Instagram @ssvallecana, 23/12/2026: https://www.instagram.com/p/DhSgeBmCrE6/). Élite a las 19:55. Adrián Ben, baja por lesión (Kerman, 24/12/2026).",
+  "_fuente": "Sport Life, 22/12/2026 (https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html). Kerman pidió poner solo «Atleta confirmado», sin citar la fuente. Marta García: Instagram oficial @ssvallecana, 23/12/2026 (https://www.instagram.com/p/DhSeJQRh7Dc/). Los 5 hombres, confirmados también por la organización (Instagram @ssvallecana, 23/12/2026: https://www.instagram.com/p/DhSgeBmCrE6/). Élite a las 19:55. Adrián Ben, baja por lesión (Kerman, 24/12/2026). 26/12/2026: Jorge González, Jorge Blanco, Daniel Mateo, Sergio Paniagua, Alejandro Quijada y Filmon Tesfu, de Sport Life (https://www.sportlife.es/soycorredor/noticias/jorge-gonzalez-dani-mateo-jorge-blanco-paniagua-refuerzan-la-armada-espanola-en-vallecana_338337_102.html), a petición de Kerman.",
   "atletas": [
    {
     "name": "Jesús Ramos",
@@ -8859,6 +8859,43 @@
     "sex": "M",
     "event": "10 km masculino",
     "note": "Atleta confirmado: Plusmarquista de España de 3.000 m obstáculos"
+   },
+   {
+    "name": "Jorge González",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: campeón de España de medio maratón en 2025 y 2026; 28:36 en 10 km"
+   },
+   {
+    "name": "Jorge Blanco",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: campeón de España de maratón en 2022; 27:51 en 10 km"
+   },
+   {
+    "name": "Daniel Mateo",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: plusmarquista de España de la hora, olímpico en Tokio y 6.º en la Vallecana de 2021"
+   },
+   {
+    "name": "Sergio Paniagua",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: rozó el podio en la Vallecana de 2022 (28:00)"
+   },
+   {
+    "name": "Alejandro Quijada",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: 8.º en la edición anterior (28:30)"
+   },
+   {
+    "name": "Filmon Tesfu",
+    "sex": "M",
+    "nat": "NED",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: 9.º en el Maratón de Valencia y 7.º en el de Róterdam; 27:45 en 10 km"
    },
    {
     "name": "Marta García",
