@@ -1,6 +1,58 @@
 {
- "date": "2026-12-25",
- "generated": "2026-12-25T18:23:42+01:00",
- "active_day": false,
- "windows": []
+ "date": "2026-12-26",
+ "generated": "2026-12-26T00:33:38+01:00",
+ "active_day": true,
+ "windows": [
+  {
+   "id": "rfea-2026-12-26-tresmiles-de-anoeta",
+   "name": "Tresmiles de Anoeta",
+   "place": "San Sebastián (i)",
+   "source": "RFEA",
+   "start": "2026-12-26T13:20:00+01:00",
+   "end": "2026-12-26T21:32:00+01:00",
+   "first": "14:20",
+   "last": "19:32",
+   "schedule_known": true,
+   "poll": true,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/tresmiles-de-anoeta",
+    "inscritos": "https://docs.google.com/spreadsheets/d/1uQax5vQ5gF_1Rqh_NrzX64XzH0sqonxP/edit?gid=1524663769#gid=1524663769"
+   }
+  },
+  {
+   "id": "avaibook-vii-carrera-popular-benefica-toral-de-los-guzmanes",
+   "name": "VII Carrera Popular Benéfica Toral de los Guzmanes",
+   "place": "",
+   "source": "AvaiBook (Runvasport)",
+   "start": "2026-12-26T10:30:00+01:00",
+   "end": "2026-12-26T17:30:00+01:00",
+   "first": "11:30",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/vii-carrera-popular-benefica-toral-de-los-guzmanes/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/vii-carrera-popular-benefica-toral-de-los-guzmanes/clasificaciones/"
+   }
+  },
+  {
+   "id": "avaibook-xii-carrera-de-navidad",
+   "name": "XII Carrera de Navidad",
+   "place": "",
+   "source": "AvaiBook (Runvasport)",
+   "start": "2026-12-26T17:30:00+01:00",
+   "end": "2026-12-27T00:30:00+01:00",
+   "first": "18:30",
+   "last": null,
+   "schedule_known": true,
+   "poll": false,
+   "intl": false,
+   "links": {
+    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xii-carrera-de-navidad/",
+    "resultados": "https://www.avaibooksports.com/inscripcion/xii-carrera-de-navidad/clasificaciones/"
+   }
+  }
+ ]
 }
