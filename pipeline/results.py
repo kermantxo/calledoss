@@ -293,15 +293,16 @@ def rfea_pdf_index(http, items, health):
     return n
 
 
-def rfealive_champ(http, chid, only_official=True, base=None):
+def rfealive_champ(http, chid, only_official=True, base=None, finalizada=False):
     sc = rfealive.schedule(http, chid, base=base or rfealive.BASE)
     evs = sc["events"]
     if not evs:
         return None, False
-    complete = all((e.get("status") or "").lower().startswith("oficial") for e in evs)
+    fin = ("oficial", "finalizada") if finalizada else ("oficial",)
+    complete = all((e.get("status") or "").lower().startswith(fin) for e in evs)
     out = {}
     for e in evs:
-        if only_official and not (e.get("status") or "").lower().startswith("oficial"):
+        if only_official and not (e.get("status") or "").lower().startswith(fin):
             continue
         r = rfealive.results(http, e["results_url"])
         if not r["rows"]:
@@ -322,7 +323,7 @@ def by_item(http, it, health, final=False):
         try:
             if kind == "rfealive":
                 base = lv.get("base") or rfealive.BASE
-                res, complete = rfealive_champ(http, lv["chid"], base=base)
+                res, complete = rfealive_champ(http, lv["chid"], base=base, finalizada=lv.get("finalizada"))
                 if res and res["events"] and (complete or final):
                     return store(it, res, "RFEA Live", base + "/Results/Schedule?chid=" + lv["chid"])
             elif kind in ("irteerak", "uno", "ccnorte", "avai", "chiplevante", "cgal"):

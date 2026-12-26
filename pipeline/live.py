@@ -285,7 +285,9 @@ def _poll_one(http, it, at, lv):
         if kind == "rfealive":
             sc = rfealive.schedule(http, lv["chid"], base=lv.get("base") or rfealive.BASE)
             today_evs = [e for e in sc["events"] if e.get("date") == at.date().isoformat()] or sc["events"]
-            done = [e for e in today_evs if (e.get("status") or "").lower().startswith("oficial")]
+            # «finalizada»: algunas federaciones (Tresmiles de Anoeta, FAG) no pasan nunca la prueba a «Oficial»
+            fin = ("oficial", "finalizada") if lv.get("finalizada") else ("oficial",)
+            done = [e for e in today_evs if (e.get("status") or "").lower().startswith(fin)]
             ahora = at.strftime("%H:%M")
             # pruebas ya empezadas que aún no son oficiales: si la RFEA ya enseña clasificación, sale como provisional
             en_marcha = [e for e in today_evs if e not in done and e.get("time") and e["time"] <= ahora]

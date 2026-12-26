@@ -185,7 +185,10 @@ def results(http, url):
     head = soup.find(string=re.compile("Hora Oficial"))
     status = "Oficial" if soup.find(string=re.compile(r"\bOficial\b")) else ""
     rows = []
-    if soup.select_one("td.birthdate-results"):
+    bd = soup.select_one("td.birthdate-results")
+    # conersyslive.es pone la fecha de nacimiento en la 4.ª columna; rfealive.me (p. ej. Tresmiles de Anoeta)
+    # también la trae, pero detrás de la categoría: esa tabla es la normal de RFEA Live
+    if bd and bd.parent and bd.parent.find_all("td", recursive=False).index(bd) == 3:
         # conersyslive.es: puesto | dorsal | nombre + club | fecha de nacimiento (no se guarda) | - | marca + MMP/MMT | puntos
         for tr in soup.find_all("tr"):
             tds = tr.find_all("td")
