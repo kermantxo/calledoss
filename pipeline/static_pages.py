@@ -657,6 +657,16 @@ def _sponsor(cid, lang):
             % (lab, href, logo, href, e(p["banner"].lstrip("/")), e(p.get("marca") or "")))
 
 
+def _video(links, lang):
+    """Si hay enlace de retransmisión en YouTube: botón «Verlo en directo» que lleva a YouTube (no se incrusta el vídeo)."""
+    u = (links or {}).get("streaming") or ""
+    if not re.search(r"(?:youtube\.com|youtu\.be)/", u):
+        return ""
+    lab = "Verlo en directo" if lang == "es" else "Watch live"
+    return ('<div class="video-directo"><a class="btn-directo" href="%s" target="_blank" rel="noopener">🔴 %s'
+            '<span class="ext-arrow" aria-hidden="true">↗</span></a></div>' % (e(u), lab))
+
+
 def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None, noindex=False):
     T, R = CTXT[lang], TXT[lang]
     name, date = item["name"], item["date"]
@@ -700,6 +710,12 @@ def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None,
         info = [x for x in info if not x.startswith("🕒")]  # la hora ya va en la franja de datos
         body = _facts(item, pv, lang) + "".join('<p class="data-note">%s</p>' % x for x in info)
         body += "<h2>%s</h2>%s" % (T["previa"], _previa(pv, lang))
+    vid = _video(links, lang)
+    if vid and body_wa is None:  # botón a la retransmisión, justo debajo de la franja de datos
+        lk_s = re.compile(r'<a class="ext-link" href="[^"]*" target="_blank" rel="noopener">%s<span class="ext-arrow" aria-hidden="true">↗</span></a>' % re.escape(T["L"]["streaming"]))
+        body = lk_s.sub("", body)
+        k = body.find('<p class="data-note">')
+        body = body[:k] + vid + body[k:] if k >= 0 else vid + body
     spon = _sponsor(item["id"], lang)
     if spon:  # banner del patrocinador, justo debajo de la franja de datos
         k = body.find('<p class="data-note">')

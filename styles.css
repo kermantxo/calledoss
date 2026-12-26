@@ -1432,3 +1432,8 @@ a.cal-card{text-decoration:none;color:inherit;}
 .pn-caja img{display:block;width:100%;height:auto;max-height:calc(100vh - 40px);object-fit:contain;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
 .pn-cerrar{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#1B1A19;font-size:28px;line-height:40px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);}
 .pn-cerrar:hover{background:#fff;}
+
+/* Botón «Verlo en directo» (lleva a la retransmisión en YouTube) en la página de una competición */
+.video-directo{margin:0 0 18px;}
+.btn-directo{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#D7263D;color:#fff !important;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;letter-spacing:0.02em;text-decoration:none !important;box-shadow:0 4px 14px rgba(215,38,61,.3);}
+.btn-directo:hover{background:#B81F33;}
