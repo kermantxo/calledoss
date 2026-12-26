@@ -519,7 +519,7 @@ def _timeline_results(pv, res, lang):
     from .common import norm
     if not pv or pv.get("status") != "publicados":
         return ""
-    series, sx_of, by_key = {}, {}, {}
+    series, sx_of, by_key, inscritos = {}, {}, {}, {}
     for ev in pv.get("events") or []:
         for sx in ("M", "F"):
             for a in ev.get(sx) or []:
@@ -527,6 +527,7 @@ def _timeline_results(pv, res, lang):
                 if not HORA_GRUPO.search(g) or "Liebre" in (a.get("reasons") or []):
                     continue
                 series.setdefault(g, [])
+                inscritos.setdefault(g, []).append(a)  # las que aún no se han corrido enseñan su lista de salida
                 sx_of[g] = sx
                 by_key[frozenset(norm(a["name"]).split())] = (g, a)
     if not series:
@@ -538,9 +539,16 @@ def _timeline_results(pv, res, lang):
             return by_key[k]
         cand = [v for kk, v in by_key.items() if len(k & kk) >= 2 and (k <= kk or kk <= k)]
         return cand[0] if len(cand) == 1 else None
+    # cada serie tiene su hora: si la clasificación trae la hora de una serie, va entera a esa serie
+    # (aunque alguien haya cambiado de serie a última hora); si no, cada atleta a la suya por el nombre
+    por_hora = {}
+    for g in series:
+        por_hora.setdefault((sx_of[g], HORA_GRUPO.search(g).group(1).zfill(5)), []).append(g)
     vistos, total, puestos = set(), 0, 0
     for ev in res.get("events") or []:
         for rnd in (ev.get("rounds") if ev.get("rounds") is not None else [ev]):
+            sx_ev = "F" if re.search(r"(?i)\bfem|women|mujer", ev.get("name") or "") else "M"
+            gs = por_hora.get((sx_ev, (rnd.get("time") or "").strip().zfill(5))) or []
             for r in rnd.get("rows") or []:
                 k = norm(r.get("name", ""))
                 if not k or k in vistos:
@@ -548,7 +556,10 @@ def _timeline_results(pv, res, lang):
                 vistos.add(k)
                 total += 1
                 hit = buscar(r["name"])
-                if hit:
+                if len(gs) == 1:
+                    puestos += 1
+                    series[gs[0]].append(dict(r, club=r.get("club") or (hit[1].get("club", "") if hit else "")))
+                elif hit:
                     puestos += 1
                     series[hit[0]].append(dict(r, club=r.get("club") or hit[1].get("club", "")))
     if not total or puestos < total * 0.5:
@@ -556,12 +567,24 @@ def _timeline_results(pv, res, lang):
     T = CTXT[lang]
     cards = []
     for g in sorted(series, key=lambda g: tuple(int(x) for x in HORA_GRUPO.search(g).group(1).split(":"))):
+        for r in series[g]:  # «11:19.4- MMP» -> «11:19.4» (la RFEA pega el récord personal a la marca)
+            r["mark"] = re.sub(r"-$", "", ((r.get("mark") or "").split() or [""])[0])
         rows = sorted(series[g], key=lambda r: (_secs(r.get("mark")) is None, _secs(r.get("mark")) or 0))
-        if not rows:
-            continue
         sx = sx_of[g]
         m = re.match(r"Serie (\S+(?: [AB])?)", g)
         ritmo = g.split("ritmo", 1)[1].strip() if "ritmo" in g else ""
+        if not rows:  # todavía sin correr: hora, ritmo y quién sale, como en la previa
+            ins = inscritos.get(g) or []
+            lista = "".join('<div class="sc-ath"><b>%s</b>%s</div>' % (e(a["name"]), '<small>%s</small>' % e(a["club"]) if a.get("club") else "")
+                            for a in ins)
+            cards.append(
+                '<details class="serie-card %s pend"><summary><span class="sc-hora">%s</span>'
+                '<span class="sc-main"><span class="sc-title">%s %s · %s</span>%s</span>'
+                '<span class="sc-n"><b>%d</b>%s</span></summary><div class="sc-list">%s</div></details>'
+                % ("m" if sx == "M" else "f", HORA_GRUPO.search(g).group(1), T["serie"], e(m.group(1) if m else ""),
+                   T["men"] if sx == "M" else T["women"], '<span class="sc-pace">%s %s</span>' % (T["pace"], e(ritmo)) if ritmo else "",
+                   len(ins), T["runners"], lista))
+            continue
         lista = "".join('<div class="sc-ath res"><span class="sc-pos%s">%d</span><b>%s</b><small>%s</small><span class="sc-mark">%s</span></div>'
                         % (" m%d" % (i + 1) if i < 3 and _secs(r.get("mark")) is not None else "", i + 1, e(r["name"]),
                            e(r.get("club") or ""), e(r.get("mark") or "—")) for i, r in enumerate(rows))
