@@ -174,14 +174,98 @@
   },
   "espanoles_hoy": {
    "label": "World Athletics · españoles que compiten hoy",
-   "last_run": "2026-12-26T18:25:22+01:00",
+   "last_run": "2026-12-26T18:43:24+01:00",
    "ok": true,
-   "last_ok": "2026-12-26T18:26:31+01:00",
+   "last_ok": "2026-12-26T18:44:34+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   }
  },
  "log": [
+  {
+   "at": "2026-12-26T18:44:34+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Selahattin Yıldız Salon Kupası: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:44:29+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Oval Office Holiday Party: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:44:25+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Gouvernor Cup of Belgorod Region: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:44:19+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Triatlo Técnico Regional - Provas Extra: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:44:14+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Interregional Competitions: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:44:09+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "São Silvestre de Lisboa: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:44:04+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Interregional Competitions: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:43:59+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "10. Miting budućih šampiona: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:43:54+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Campeonato Distrital Estrada Aveiro: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:43:49+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "2de Kerstmeeting: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:43:44+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Russkaya Metelitsa: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:43:39+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Students' Christmas Cup: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:43:34+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Provas de Preparação: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-26T18:43:29+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Hong Kong Junior Athletics Challenge Cup: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
   {
    "at": "2026-12-26T18:26:31+01:00",
    "level": "warning",
@@ -577,91 +661,7 @@
    "level": "warning",
    "source": "espanoles_hoy",
    "msg": "10. Miting budućih šampiona: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:55:46+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Campeonato Distrital Estrada Aveiro: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:55:41+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "2de Kerstmeeting: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:55:37+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Russkaya Metelitsa: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:55:32+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Students' Christmas Cup: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:55:27+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Provas de Preparação: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:55:22+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Hong Kong Junior Athletics Challenge Cup: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:38:31+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Selahattin Yıldız Salon Kupası: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:38:27+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Oval Office Holiday Party: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:38:22+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Gouvernor Cup of Belgorod Region: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:38:17+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Triatlo Técnico Regional - Provas Extra: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:38:12+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Interregional Competitions: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:38:07+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "São Silvestre de Lisboa: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:38:02+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Interregional Competitions: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-26T16:37:57+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "10. Miting budućih šampiona: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
   }
  ],
- "updated": "2026-12-26T18:40:30+01:00"
+ "updated": "2026-12-26T18:44:34+01:00"
 }
