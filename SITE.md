@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 26/12/2026: Tresmiles de Anoeta con resultados de RFEA Live (rfealive.me): en Directo cada serie completa, y en su página las 22 series (las que faltan, con su lista de salida; las corridas, con ganador y todos los tiempos).
 - 26/12/2026: Botón rojo «Streaming» en la página de una competición cuando tiene enlace de retransmisión de YouTube (en extra_links, campo streaming). Lleva a YouTube; el vídeo no se incrusta. Primera vez: 3000s de Anoeta.
 - 24/12/2026: Felicitación de Navidad (images/feliz-navidad-2026.jpg) en una ventana emergente de la portada en castellano: sale una vez por visitante y deja de salir sola a las 00:00 del 26 de diciembre de 2026 (cambiado el 25/12 a petición de Kerman). Se cierra con la ×, pinchando fuera o con Esc.
 - 23/12/2026: Primer patrocinador: banner y logo de The Running Boy solo en la página de la San Silvestre Vallecana (se quedan también cuando salgan los resultados). Los clics se cuentan (sin robots) antes de llevar a therunningboy.com con la etiqueta «calledoss». Para añadir o cambiar patrocinadores: pipeline/patrocinios.json e imágenes en images/patrocinios/. Una página con patrocinador no se borra nunca ni cede su dirección a otra competición, aunque la carrera desaparezca de los datos.
