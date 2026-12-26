@@ -658,11 +658,11 @@ def _sponsor(cid, lang):
 
 
 def _video(links, lang):
-    """Si hay enlace de retransmisión en YouTube: botón «Stream» que lleva a YouTube (no se incrusta el vídeo)."""
+    """Si hay enlace de retransmisión en YouTube: botón «Streaming» que lleva a YouTube (no se incrusta el vídeo)."""
     u = (links or {}).get("streaming") or ""
     if not re.search(r"(?:youtube\.com|youtu\.be)/", u):
         return ""
-    lab = "Stream"
+    lab = "Streaming"
     return ('<div class="video-directo"><a class="btn-directo" href="%s" target="_blank" rel="noopener">🔴 %s'
             '<span class="ext-arrow" aria-hidden="true">↗</span></a></div>' % (e(u), lab))
 
@@ -711,7 +711,7 @@ def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None,
         body = _facts(item, pv, lang) + "".join('<p class="data-note">%s</p>' % x for x in info)
         body += "<h2>%s</h2>%s" % (T["previa"], _previa(pv, lang))
     vid = _video(links, lang)
-    if vid and body_wa is None:  # botón «Stream» a la retransmisión, justo debajo de la franja de datos
+    if vid and body_wa is None:  # botón «Streaming» a la retransmisión, justo debajo de la franja de datos
         lk_s = re.compile(r'<a class="ext-link" href="[^"]*" target="_blank" rel="noopener">%s<span class="ext-arrow" aria-hidden="true">↗</span></a>' % re.escape(T["L"]["streaming"]))
         body = lk_s.sub("", body)
         k = body.find('<p class="data-note">')
