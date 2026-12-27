@@ -5066,20 +5066,8 @@
   "streaming": "https://www.youtube.com/watch?v=fhwv6oUH9cM",
   "orden": ["Sub20 Masculino", "Sub16 Masculino", "Sub18 Masculino", "Sub16 / Sub18 Masculino",
             "Sub20 Femenino", "Sub16 Femenino", "Sub18 Femenino", "Sub16 / Sub18 Femenino",
-            "Sub23 / Absoluto Femenino", "Sub23 / Absoluto Masculino"],
-  "_a_mano_fuente": "Podio femenino dado por Kerman viendo la retransmisión (27/12/2026, 13:10), a falta de la clasificación oficial de Kirolprobak",
-  "a_mano": [
-   {
-    "name": "Sub23 / Absoluto Femenino",
-    "sex": "F",
-    "round": "Podio · tiempos en cuanto se publique la clasificación oficial",
-    "rows": [
-     {"pos": "1", "name": "Dorcus Chepkwemoi", "club": "", "nat": "KEN", "mark": ""},
-     {"pos": "2", "name": "Carla Arce", "club": "", "nat": "ESP", "mark": ""},
-     {"pos": "3", "name": "Cristina Ruiz", "club": "", "nat": "ESP", "mark": ""}
-    ]
-   }
-  ],
+            "Absoluta Femenino", "Sub23 Femenino", "Sub23 / Absoluta Femenino",
+            "Absoluta Masculino", "Sub23 Masculino", "Sub23 / Absoluta Masculino"],
   "live": [
    {
     "kind": "avai",
