@@ -174,14 +174,92 @@
   },
   "espanoles_hoy": {
    "label": "World Athletics · españoles que compiten hoy",
-   "last_run": "2026-12-27T19:28:37+01:00",
+   "last_run": "2026-12-27T19:46:24+01:00",
    "ok": true,
-   "last_ok": "2026-12-27T19:29:43+01:00",
+   "last_ok": "2026-12-27T19:47:27+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   }
  },
  "log": [
+  {
+   "at": "2026-12-27T19:47:27+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Novogodišnji miting AK Crvena Zvezda: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:47:22+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "The Challenge Race Goat 3: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:47:17+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Top Flight by RunThrough - Ribble Valley 10K: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:47:12+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "STAX Eindejaarsmeeting: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:47:08+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "10K End of Year Race: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:47:03+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "E. Rodionova Memorial: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:46:58+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Fuzhou Marathona: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:46:53+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Shanghai Elite 10K Race: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:46:48+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "54ème Corrida de Houilles: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:46:43+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "8. Christmas run powered by atletski klub Fit: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:46:39+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Selahattin Yıldız Salon Kupası: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:46:34+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Gouvernor Cup of Belgorod Region: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-27T19:46:29+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Students' Christmas Cup: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
   {
    "at": "2026-12-27T19:29:43+01:00",
    "level": "warning",
@@ -583,85 +661,7 @@
    "level": "warning",
    "source": "espanoles_hoy",
    "msg": "Gouvernor Cup of Belgorod Region: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:58:27+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Students' Christmas Cup: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:41:31+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Novogodišnji miting AK Crvena Zvezda: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:41:26+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "The Challenge Race Goat 3: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:41:21+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "STAX Eindejaarsmeeting: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:41:15+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Top Flight by RunThrough - Ribble Valley 10K: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:41:10+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "10K End of Year Race: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:41:05+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "E. Rodionova Memorial: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:41:00+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Fuzhou Marathona: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:40:55+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Shanghai Elite 10K Race: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:40:50+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "54ème Corrida de Houilles: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:40:45+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "8. Christmas run powered by atletski klub Fit: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:40:40+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Selahattin Yıldız Salon Kupası: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T17:40:35+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Gouvernor Cup of Belgorod Region: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
   }
  ],
- "updated": "2026-12-27T19:43:26+01:00"
+ "updated": "2026-12-27T19:47:27+01:00"
 }
