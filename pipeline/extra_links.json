@@ -5064,6 +5064,18 @@
   "resultados": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/clasificaciones/",
   "directo": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/clasificaciones/",
   "streaming": "https://www.youtube.com/watch?v=fhwv6oUH9cM",
+  "_a_mano_fuente": "Podio femenino dado por Kerman viendo la retransmisión (27/12/2026, 13:10), a falta de la clasificación oficial de Kirolprobak",
+  "a_mano": [
+   {
+    "name": "Sub23 / Absoluto Femenino",
+    "sex": "F",
+    "rows": [
+     {"pos": "1", "name": "Dorcus Chepkwemoi", "club": "", "nat": "KEN", "mark": ""},
+     {"pos": "2", "name": "Carla Arce", "club": "", "nat": "ESP", "mark": ""},
+     {"pos": "3", "name": "Cristina Ruiz", "club": "", "nat": "ESP", "mark": ""}
+    ]
+   }
+  ],
   "live": [
    {
     "kind": "avai",
