@@ -216,15 +216,27 @@ def _a_mano(it, got):
     prueba: en cuanto la fuente trae una prueba con el mismo nombre, manda la oficial."""
     try:
         with open(os.path.join(os.path.dirname(__file__), "extra_links.json"), encoding="utf-8") as f:
-            mano = (json.load(f).get(it["id"]) or {}).get("a_mano") or []
+            extra = json.load(f).get(it["id"]) or {}
     except Exception:
         return got
+    mano, orden = extra.get("a_mano") or [], extra.get("orden") or []
     if not mano:
-        return got
+        return _ordenar(got, orden)
     got = dict(got or {"events": []})
     hay = {norm(e["name"]) for e in got.get("events") or []}
     got["events"] = list(got.get("events") or []) + [dict(e, a_mano=True, round=e.get("round") or "Provisional (a falta de la clasificación oficial)")
                                                      for e in mano if norm(e["name"]) not in hay]
+    return _ordenar(got, orden)
+
+
+def _ordenar(got, orden):
+    """«orden» (extra_links): las pruebas en el orden en que se corren; en el directo, la última arriba.
+    Una prueba que no está en la lista (p. ej. una que acaba de aparecer) va la primera."""
+    if not orden or not got or not got.get("events"):
+        return got
+    pos = {norm(n): i for i, n in enumerate(orden)}
+    got = dict(got)
+    got["events"] = sorted(got["events"], key=lambda e: -pos.get(norm(e["name"]), len(orden)))
     return got
 
 
