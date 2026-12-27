@@ -46,6 +46,72 @@ def _overlaps(a, b):
 
 PRIORITY = ["Manual", "RFEA", "World Athletics", "Cronomancha", "AvaiBook (Runvasport)"]
 
+# World Athletics pone en inglés muchas competiciones españolas («Valencia Short Track Championships» =
+# «Campeonato Autonómico Absoluto Short Track Comunidad Valenciana»): son la misma si coinciden fecha
+# (±1 día), ciudad y no chocan las categorías. Se queda la de la RFEA (Kerman, 28/12/2026).
+_CATS = [("18", r"u18|sub-?\s?18|cadete"), ("20", r"u20|sub-?\s?20|junior"), ("23", r"u23|sub-?\s?23|promesa"),
+         ("16", r"u16|sub-?\s?16|infantil"), ("master", r"master|veteran"),
+         ("pc", r"combined|combinad|heptat|pentat|decat"), ("ruta", r"\b\d+\s?k\b|marat|milla|mile|road|cross")]
+_EN_ES = {"european": "europa", "championships": "campeonato", "championship": "campeonato", "indoor": "cubierta",
+          "world": "mundial", "meeting": "meeting", "international": "internacional", "race": "marcha", "walking": "marcha",
+          "u18": "sub", "u20": "sub", "u23": "sub", "andalucian": "andalucia", "basque": "euskadi", "catalonian": "catalunya",
+          "cataluna": "catalunya", "galician": "galicia", "valencian": "valenciana"}
+_REGIONES = ("andalucia", "castilla y leon", "castilla la mancha", "valencia", "catalu", "galicia", "euskadi", "madrid",
+             "aragon", "asturias", "cantabria", "navarra", "murcia", "extremadura", "canarias", "baleares", "rioja")
+
+
+def _ciudad(it):
+    p = it.get("place") or ""
+    if (it.get("source") == "World Athletics") and "," in p:
+        p = p.rsplit(",", 1)[1]
+    p = re.split(r"[(\-/]", p)[0]
+    return norm(p).strip()
+
+
+def _cats(name):
+    n = norm(re.sub(r"\((?:excepto|except)[^)]*\)", " ", name, flags=re.I))  # «(Excepto obst, Martillo, P Combinadas)»
+    return {k for k, rx in _CATS if re.search(rx, n)}
+
+
+def _misma_wa_rfea(a, b):
+    """¿Es «b» (World Athletics, en España) la misma cita que «a» (RFEA)? Ver _CATS arriba."""
+    if {a.get("source"), b.get("source")} != {"RFEA", "World Athletics"}:
+        return False
+    rf, wa = (a, b) if a.get("source") == "RFEA" else (b, a)
+    if wa.get("intl"):
+        return False
+    try:
+        d = abs((dt.date.fromisoformat(rf["date"]) - dt.date.fromisoformat(wa["date"])).days)
+    except Exception:
+        return False
+    c1, c2 = _ciudad(rf), _ciudad(wa)
+    sin = ("", "a designar", "tbc")
+    if d > 1:
+        return False
+    if c1 in sin and c2 in sin:  # sin sede todavía: misma comunidad en el nombre
+        r1 = {r for r in _REGIONES if r in _en_es(rf["name"])}
+        r2 = {r for r in _REGIONES if r in _en_es(wa["name"])}
+        if not r1 or r1 != r2:
+            return False
+    elif c1 != c2:
+        return False
+    k1, k2 = _cats(rf["name"]), _cats(wa["name"])
+    if ("pc" in k1) != ("pc" in k2) or ("ruta" in k1) != ("ruta" in k2):
+        return False
+    e1, e2 = k1 - {"pc", "ruta"}, k2 - {"pc", "ruta"}
+    return not e1 or not e2 or bool(e1 & e2)  # categorías: si las dos las dicen, que coincida alguna
+
+
+def _misma_region(a, b):
+    """Si las dos nombran comunidad, que sea la misma («Euskadi sub-18» no es «Galicia U18»)."""
+    r1 = {r for r in _REGIONES if r in _en_es(a)}
+    r2 = {r for r in _REGIONES if r in _en_es(b)}
+    return not r1 or not r2 or r1 == r2
+
+
+def _en_es(name):
+    return " ".join(_EN_ES.get(w, w) for w in norm(name).split())
+
 # "5 Km Burgos Tras las Huellas del Cid", "21K Burgos...": en Runvasport cada distancia es un evento aparte
 _DIST = re.compile(r"^\s*(\d+(?:[.,]\d+)?)\s*(?:k|km|kms)\b\.?\s+", re.I)
 
@@ -89,6 +155,18 @@ def merge(lists):
                 if _overlaps(cur, it) and similar(cur["name"], it["name"]):
                     match = cur
                     break
+            if not match and {it.get("source"), "x"} and it.get("source") in ("RFEA", "World Athletics"):
+                # el mismo nombre traducido («Campeonato Iberoamericano U18» = «... Sub-18»), aunque cambie la sede
+                match = next((cur for cur in items if {cur.get("source"), it.get("source")} == {"RFEA", "World Athletics"}
+                              and _overlaps(cur, it) and similar(_en_es(cur["name"]), _en_es(it["name"]))
+                              and _misma_region(cur["name"], it["name"])), None)
+            if not match:
+                # la misma cita en inglés (World Athletics) y en castellano (RFEA): una sola, si no hay dudas
+                cands = [cur for cur in items if _misma_wa_rfea(cur, it)]
+                if len(cands) > 1:  # varias en la misma ciudad y día: la de nombre más parecido, si destaca
+                    sc = sorted(((len(_tokens(_en_es(c["name"])) & _tokens(_en_es(it["name"]))), i) for i, c in enumerate(cands)), reverse=True)
+                    cands = [cands[sc[0][1]]] if sc[0][0] > sc[1][0] else []
+                match = cands[0] if cands else None
             d = _distancia(it)
             if not match:
                 it = dict(it)
