@@ -5059,7 +5059,18 @@
   ]
  },
  "rfea-2026-12-27-amurrioko-viii-nazioarteko-krosa-viii-cross-internacional-de": {
-  "time": "12:25"
+  "time": "10:00",
+  "time_end": "14:00",
+  "resultados": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/clasificaciones/",
+  "directo": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/clasificaciones/",
+  "streaming": "https://www.youtube.com/watch?v=fhwv6oUH9cM",
+  "live": [
+   {
+    "kind": "avai",
+    "url": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/clasificaciones/",
+    "todas": true
+   }
+  ]
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
   "time": "19:55"

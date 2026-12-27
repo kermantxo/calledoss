@@ -247,6 +247,33 @@ def kronoak(http, url, name):
 
 # ------------------------------------------------------------------ AvaiBook / Runvasport / Kirolprobak
 
+_AVAI_LINEA = re.compile(r"^(\d+)\s+(\d+)\s+(.+?)\s+(?:19|20)\d\d\s+(?:(\S*\d\S*)\s+)?(.*?)\s*(\d{1,2}:\d\d(?::\d\d)?(?:[.,]\d+)?)$")
+
+
+def _avai_lineas(content):
+    """Clasificación de Kirolprobak/AvaiBook en líneas (Cross de Amurrio): devuelve (título, filas) o None.
+    No se guardan ni el año de nacimiento ni la licencia."""
+    import io
+    import pdfplumber
+    titulo, rows = "", []
+    try:
+        with pdfplumber.open(io.BytesIO(content)) as pdf:
+            for pg in pdf.pages:
+                for ln in (pg.extract_text() or "").split("\n"):
+                    ln = clean(ln.replace("\u2010", "-"))
+                    if not titulo and ln and not ln[0].isdigit():
+                        titulo = ln
+                    m = _AVAI_LINEA.match(ln)
+                    if m:
+                        t = m.group(6)
+                        if t.startswith("0:"):  # «0:14:47» -> «14:47»
+                            t = t[2:]
+                        rows.append({"pos": m.group(1), "name": m.group(3).title(), "club": m.group(5).title(), "mark": t})
+    except Exception:
+        return None
+    return (titulo, rows) if rows else None
+
+
 def avai(http, page):
     """PDFs de clasificación publicados en /resultados/ (uno por categoría o distancia)."""
     from ..parsers import pdf_columns
@@ -267,6 +294,13 @@ def avai(http, page):
                     break
             if r is None or b"%PDF" not in r.content[:1024]:
                 continue
+            lin = _avai_lineas(r.content)
+            if lin:  # PDF en líneas «puesto dorsal NOMBRE APELLIDOS año licencia CLUB tiempo» (Kirolprobak)
+                label = lin[0] or u.rsplit("/", 1)[-1].replace("-", " ").capitalize()
+                label = re.sub(r"(?i)\bfem\w*nino\b", "Femenino", label)  # erratas de la organización («Femnino»)
+                sx = "F" if re.search(r"fem|mujer|emakume", label, re.I) else "M" if re.search(r"mascul|hombre|gizon", label, re.I) else ""
+                out.append({"name": label, "sex": sx, "rows": _cut(lin[1]), "finished": len(lin[1])})
+                continue
             for ev in pdf_columns.parse(r.content, full=True):
                 label = ev.get("name") or u.rsplit("/", 1)[-1].replace("-", " ")
                 for rnd in ev.get("rounds") or []:
@@ -284,7 +318,7 @@ def avai(http, page):
 
 # ------------------------------------------------------------------ PDFs en la web de la organización
 
-def pdfweb(http, page, pattern=""):
+def pdfweb(http, page, pattern="", todas=False):
     """Clasificaciones en PDF que la organización sube a su web al terminar cada carrera (p. ej. cdzornotza.eus/sailkapenak):
     una tabla «puesto [orden] dorsal APELLIDOS, Nombre año club [licencia] tiempo» por carrera."""
     s = http.get(page, timeout=30).text
@@ -292,38 +326,52 @@ def pdfweb(http, page, pattern=""):
     stem = {u: re.sub(r"\.pdf$", "", u.rsplit("/", 1)[-1].lower()) for u in links}
     toks = {u: set(stem[u].split("-")) for u in links}
     # las clasificaciones por categoría (sub18-masculina) ya van dentro de la de su carrera (sub18-sub20-masculina)
-    carreras = [u for u in links if not any(v != u and toks[u] < toks[v] for v in links)]
+    # (con «todas», también cada categoría por separado)
+    carreras = links if todas else [u for u in links if not any(v != u and toks[u] < toks[v] for v in links)]
     # lo ya leído se guarda: la web corta (HTTP 429) si se le piden todos los PDF en cada vuelta del directo
     from ..common import load_json, save_json
     cache = load_json("state/pdfweb.json", {}) or {}
     out = []
+    import time
     for u in carreras:
-        try:
-            h = http.request("HEAD", u, retries=0, allow_redirects=False)
-        except Exception:
-            continue
-        if h.status_code != 200:
-            continue  # todavía no subido (la web redirige a su página de error)
-        firma = "%s|%s" % (h.headers.get("last-modified", ""), h.headers.get("content-length", ""))
-        if (cache.get(u) or {}).get("firma") == firma and firma != "|":
-            rows = cache[u]["rows"]
+        c = cache.get(u) or {}
+        if c.get("rows") and time.time() - c.get("visto", 0) < 900:
+            rows = c["rows"]  # leído hace menos de 15 minutos: no se vuelve a preguntar
         else:
-            try:
-                r = http.get(u, timeout=60, retries=0)
-                if b"%PDF" not in r.content[:1024]:
-                    continue
-                rows = _pdfweb_rows(r.content, stem[u])
-            except Exception:
-                continue
-            if rows:
-                cache[u] = {"firma": firma, "rows": rows}
-                save_json("state/pdfweb.json", cache, compact=True)
+            rows = _pdfweb_get(http, u, stem[u], cache)
         if not rows:
             continue
         name = re.sub(r"\bsub(\d+)", r"Sub\1", stem[u].replace("-", " ")).capitalize().replace("sub", "Sub").replace("Paralimpica", "Paralímpica")
         sx = "F" if re.search(r"femen", stem[u]) else "M" if re.search(r"mascul", stem[u]) else ""
         out.append({"name": name, "sex": sx, "rows": _cut(rows), "finished": len(rows)})
     return out
+
+
+def _pdfweb_get(http, u, stem, cache):
+    import time
+    from ..common import save_json
+    try:
+        h = http.request("HEAD", u, retries=0, allow_redirects=False)
+    except Exception:
+        return (cache.get(u) or {}).get("rows")  # la web corta a veces (HTTP 429): vale lo último leído
+    if h.status_code != 200:
+        return None  # todavía no subido (la web redirige a su página de error)
+    firma = "%s|%s" % (h.headers.get("last-modified", ""), h.headers.get("content-length", ""))
+    c = cache.get(u) or {}
+    if c.get("firma") == firma and firma != "|" and c.get("rows"):
+        rows = c["rows"]
+    else:
+        try:
+            r = http.get(u, timeout=60, retries=0)
+            if b"%PDF" not in r.content[:1024]:
+                return c.get("rows")
+            rows = _pdfweb_rows(r.content, stem)
+        except Exception:
+            return c.get("rows")
+    if rows:
+        cache[u] = {"firma": firma, "rows": rows, "visto": time.time()}
+        save_json("state/pdfweb.json", cache, compact=True)
+    return rows
 
 
 def _pdfweb_rows(content, stem=""):
@@ -355,7 +403,7 @@ def _pdfweb_rows(content, stem=""):
                         lines.setdefault(round(w["top"]), []).append(w)
                 for top in sorted(lines):
                     txt = clean(" ".join(w["text"] for w in sorted(lines[top], key=lambda w: w["x0"])))
-                    m = re.match(r"^(\d+)\s+(?:\d+\s+)?\d+\s+([^\d,]+,[^\d]+?)\s+(?:19|20)\d\d\s+(.*?)\s*(\d{1,2}:\d\d(?::\d\d)?)(?:\s|$)", txt)
+                    m = re.match(r"^(\d+)\s+(?:\d+\s+)?\d+\s+([^\d,]+,[^\d]+?)\s+(?:19|20)\d\d\s*(.*?)\s*(\d{1,2}:\d\d(?::\d\d)?)(?:\s|$)", txt)
                     if not m or (m.group(1), m.group(2)) in vistos:
                         continue
                     vistos.add((m.group(1), m.group(2)))
@@ -500,7 +548,7 @@ def poll(http, lv, it):
         evs = avai(http, lv["url"])
         return (evs, True, "Clasificaciones oficiales (PDF)", lv["url"]) if evs else None
     if kind == "pdfweb":
-        evs = pdfweb(http, lv["url"], lv.get("pattern") or "")
+        evs = pdfweb(http, lv["url"], lv.get("pattern") or "", lv.get("todas"))
         return (evs, True, "Clasificaciones oficiales de la organización (PDF)", lv["url"]) if evs else None
     if kind == "cgal":
         evs = cgal(http, lv["comp"])

@@ -338,7 +338,7 @@ def _poll_one(http, it, at, lv):
                 evs, final, source, url = got
                 return {"events": [{"name": timing.label(e),
                                     "round": "Clasificación" if final else "Provisional · %d llegados" % e.get("finished", len(e["rows"])),
-                                    "rows": e["rows"][:8]} for e in evs],
+                                    "rows": e["rows"] if lv.get("todas") else e["rows"][:8]} for e in evs],
                         "store": {"events": timing.to_store(evs), "source": source, "url": url}}
             continue
         if kind == "smarttrack":
