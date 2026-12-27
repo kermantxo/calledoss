@@ -5127,6 +5127,66 @@
   "time": "17:00"
  },
  "rfea-2026-12-27-xxix-san-silvestre-popular-ciudad-de-leon-2026": {
-  "time": "17:15"
+  "time": "17:15",
+  "time_end": "20:00",
+  "_a_mano_fuente": "Podios dados por Kerman (27/12/2026), a falta de la clasificación oficial de CCNorte (que bloquea al programa)",
+  "a_mano": [
+   {
+    "name": "7 km masculino",
+    "sex": "M",
+    "round": "Podio",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Aarón Las Heras",
+      "club": "",
+      "nat": "ESP",
+      "mark": "19:35"
+     },
+     {
+      "pos": "2",
+      "name": "Fernando Carro",
+      "club": "",
+      "nat": "ESP",
+      "mark": ""
+     },
+     {
+      "pos": "3",
+      "name": "Mariano García",
+      "club": "",
+      "nat": "ESP",
+      "mark": ""
+     }
+    ]
+   },
+   {
+    "name": "7 km femenino",
+    "sex": "F",
+    "round": "Podio",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Marta García",
+      "club": "",
+      "nat": "ESP",
+      "mark": "22:16"
+     },
+     {
+      "pos": "2",
+      "name": "Idaira Prieto",
+      "club": "",
+      "nat": "ESP",
+      "mark": ""
+     },
+     {
+      "pos": "3",
+      "name": "María Viciosa",
+      "club": "",
+      "nat": "ESP",
+      "mark": ""
+     }
+    ]
+   }
+  ]
  }
 }
