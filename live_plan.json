@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "generated": "2026-12-27T00:00:25+01:00",
+ "generated": "2026-12-27T18:06:12+01:00",
  "active_day": true,
  "windows": [
   {
@@ -8,10 +8,10 @@
    "name": "Amurrioko VIII Nazioarteko Krosa - VIII Cross Internacional de Amurrio",
    "place": "Amurrio",
    "source": "RFEA",
-   "start": "2026-12-27T11:25:00+01:00",
-   "end": "2026-12-27T18:25:00+01:00",
-   "first": "12:25",
-   "last": null,
+   "start": "2026-12-27T09:00:00+01:00",
+   "end": "2026-12-27T20:30:00+01:00",
+   "first": "10:00",
+   "last": "18:30",
    "schedule_known": true,
    "poll": true,
    "intl": false,
@@ -19,7 +19,30 @@
     "info": "https://atletismorfea.es/calendario/campeonato/amurrioko-viii-nazioarteko-krosa-viii-cross-internacional-de-amurrio",
     "web": "https://www.atletismo-oinkariak.com",
     "adoc": "https://www.adocasociacion.es/Organizacion/15/Amurrio-Alava",
-    "inscritos": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/participantes/"
+    "inscritos": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/participantes/",
+    "resultados": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/clasificaciones/",
+    "directo": "https://inscripcion.kirolprobak.com/inscripcion/amurrioko-nazioarteko-viii-krosa-viii-cross-internacional-de-amurrio/clasificaciones/",
+    "streaming": "https://www.youtube.com/watch?v=fhwv6oUH9cM",
+    "orden": [
+     "Corto Adaptado",
+     "Largo Adaptado Femenino",
+     "Largo Adaptado Masculino",
+     "Sub20 Masculino",
+     "Sub16 Masculino",
+     "Sub18 Masculino",
+     "Sub16 / Sub18 Masculino",
+     "Sub20 Femenino",
+     "Sub16 Femenino",
+     "Sub18 Femenino",
+     "Sub16 / Sub18 Femenino",
+     "Absoluta Femenino",
+     "Sub23 Femenino",
+     "Sub23 / Absoluta Femenino",
+     "Absoluta Masculino",
+     "Sub23 Masculino",
+     "Primeros españoles (absoluta masculina)",
+     "Sub23 / Absoluta Masculino"
+    ]
    }
   },
   {
@@ -45,9 +68,9 @@
    "place": "León",
    "source": "RFEA",
    "start": "2026-12-27T16:15:00+01:00",
-   "end": "2026-12-27T23:15:00+01:00",
+   "end": "2026-12-27T22:00:00+01:00",
    "first": "17:15",
-   "last": null,
+   "last": "20:00",
    "schedule_known": true,
    "poll": false,
    "intl": false,
