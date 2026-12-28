@@ -130,8 +130,11 @@ def calendar(http, start=None, end=None, past=False):
 # ------------------------------------------------------------------ resultados (acción de servidor)
 
 def fuera_de_espana(item):
-    """Competición de World Athletics fuera de España (lugar con código de país que no es ESP)."""
-    return bool(item and item.get("intl") and not re.search(r"\(ESP\)", item.get("place") or ""))
+    """Internacional de World Athletics: las que salen en azul en la web (su fuente es World Athletics)
+    o cualquiera fuera de España (lugar con código de país que no es ESP)."""
+    if not item:
+        return False
+    return item.get("source") == "World Athletics" or bool(item.get("intl") and not re.search(r"\(ESP\)", item.get("place") or ""))
 
 
 def solo_espanoles(res):
