@@ -53,7 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
-- 28/12/2026: **Inocentada** en calledoss.com/milla-donostia-2027 (`milla-donostia-2027.html`, copiada a public/ por paginas.py): «Donostia tendrá la mejor milla de España en 2027», una recta sin giros por La Concha; el último párrafo dice que es una inocentada. Sin indexar en Google (noindex) y fuera del sitemap.
+- 29/12/2026: Quitada la inocentada de la milla de Donostia (página borrada).
 - 28/12/2026: **Internacionales de World Athletics (las azules): solo españoles.** En la previa, en el directo y en los resultados solo salen los españoles (ni el podio extranjero). La previa dice «Españoles que participan» (y «N españoles participan» en la tarjeta); si los atletas son anunciados (no de la lista oficial), no pone «según la lista oficial». Añadido el CMCM Luxembourg Indoor Meeting (17/01/2027) con Quique Llopis, Jaël Bestué y Blanca Hervás.
 - 26/12/2026: Tresmiles de Anoeta con resultados de RFEA Live (rfealive.me): en Directo cada serie completa, y en su página las 22 series (las que faltan, con su lista de salida; las corridas, con ganador y todos los tiempos).
 - 26/12/2026: Botón rojo «Streaming» en la página de una competición cuando tiene enlace de retransmisión de YouTube (en extra_links, campo streaming). Lleva a YouTube; el vídeo no se incrusta. Primera vez: 3000s de Anoeta.
