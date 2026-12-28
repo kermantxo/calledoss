@@ -353,6 +353,8 @@ def by_item(http, it, health, final=False):
                     return store(it, {"events": events}, "RFEA (SmartTrack)", smarttrack.WEB + lv["chid"])
             elif kind == "wa":
                 res = worldathletics.results(http, lv["id"])
+                if res and worldathletics.fuera_de_espana(it):
+                    res = worldathletics.solo_espanoles(res)
                 if res and res["events"]:
                     return store(it, res, "World Athletics", it["links"].get("info"))
             elif kind == "cronomancha":

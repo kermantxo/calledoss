@@ -129,6 +129,24 @@ def calendar(http, start=None, end=None, past=False):
 
 # ------------------------------------------------------------------ resultados (acción de servidor)
 
+def fuera_de_espana(item):
+    """Competición de World Athletics fuera de España (lugar con código de país que no es ESP)."""
+    return bool(item and item.get("intl") and not re.search(r"\(ESP\)", item.get("place") or ""))
+
+
+def solo_espanoles(res):
+    """Kerman (28/12/2026): en las internacionales, en los resultados solo los españoles (sin podio extranjero)."""
+    if not res:
+        return res
+    evs = []
+    for e in res.get("events", []):
+        rounds = [dict(r, rows=[x for x in r["rows"] if x.get("nat") == "ESP"]) for r in e.get("rounds", [])]
+        rounds = [r for r in rounds if r["rows"]]
+        if rounds:
+            evs.append(dict(e, rounds=rounds))
+    return dict(res, events=evs)
+
+
 ACTION_NAME = "getCompetitionResultsView"
 _ACTION = {}
 

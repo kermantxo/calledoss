@@ -392,6 +392,8 @@ def _poll_one(http, it, at, lv):
             start = dt.date.fromisoformat(it["date"])
             day = (at.date() - start).days + 1
             res = worldathletics.results(http, lv["id"], only_day=day)
+            if res and worldathletics.fuera_de_espana(it):
+                res = worldathletics.solo_espanoles(res)
             if res and res["events"]:
                 evs = []
                 for ev in res["events"]:
