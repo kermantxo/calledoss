@@ -9099,8 +9099,32 @@
   "fuente": [
    "https://1001rss.com/article/4832738-blanca-en-navidad-no-me-corto-ni-un-pelo-a-la-hora-de-comer-en-estos-dias"
   ],
-  "_fuente": "Entrevista en ABC (28/12/2026): la propia atleta dice que debuta el 17 de enero en Luxemburgo en 200 m. Kerman pidió ponerla (28/12/2026).",
+  "_fuente": "Entrevista en ABC (28/12/2026): la propia atleta dice que debuta el 17 de enero en Luxemburgo en 200 m. Kerman pidió ponerla (28/12/2026). Kerman añadió (28/12/2026): Jaël Bestué en 200 m y 60 m; Quique Llopis y Carlos Sáez debutan (Llopis en 60 m vallas; Sáez, prueba sin decir).",
   "atletas": [
+   {
+    "name": "Quique Llopis",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "60 m vallas",
+    "club": "",
+    "note": "Debuta en la temporada de pista cubierta"
+   },
+   {
+    "name": "Carlos Sáez",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "Prueba por confirmar",
+    "club": "",
+    "note": "Debuta en la temporada de pista cubierta"
+   },
+   {
+    "name": "Jaël Bestué",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "60 m",
+    "club": "",
+    "note": "Debuta en la temporada de pista cubierta"
+   },
    {
     "name": "Blanca Hervás",
     "sex": "F",
@@ -9108,6 +9132,14 @@
     "event": "200 m",
     "club": "",
     "note": "Anunciado por la propia atleta en ABC: debuta en la temporada de pista cubierta en los 200 m"
+   },
+   {
+    "name": "Jaël Bestué",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "200 m",
+    "club": "",
+    "note": "Debuta en la temporada de pista cubierta"
    }
   ]
  }
