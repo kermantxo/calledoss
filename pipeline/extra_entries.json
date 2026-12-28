@@ -8897,12 +8897,12 @@
     "event": "10 km masculino",
     "note": "Atleta confirmado: 9.º en el Maratón de Valencia y 7.º en el de Róterdam; 27:45 en 10 km"
    },
-  {
-   "name": "Ramón Rodríguez",
-   "sex": "M",
-   "event": "10 km masculino",
-   "note": "Atleta confirmado: ganador del Cross Nacional de Alcalá de Henares (13/12/2026, 18:55)"
-  },
+   {
+    "name": "Ramón Rodríguez",
+    "sex": "M",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: ganador del Cross Nacional de Alcalá de Henares (13/12/2026, 18:55)"
+   },
    {
     "name": "Marta García",
     "sex": "F",
@@ -9092,6 +9092,22 @@
     "nat": "ESP",
     "event": "1.500 m masculino",
     "note": "Atleta confirmado: irá a por el récord de España de 1.500 m en pista cubierta (3:33.28)"
+   }
+  ]
+ },
+ "wa-7244492": {
+  "fuente": [
+   "https://1001rss.com/article/4832738-blanca-en-navidad-no-me-corto-ni-un-pelo-a-la-hora-de-comer-en-estos-dias"
+  ],
+  "_fuente": "Entrevista en ABC (28/12/2026): la propia atleta dice que debuta el 17 de enero en Luxemburgo en 200 m. Kerman pidió ponerla (28/12/2026).",
+  "atletas": [
+   {
+    "name": "Blanca Hervás",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "200 m",
+    "club": "",
+    "note": "Anunciado por la propia atleta en ABC: debuta en la temporada de pista cubierta en los 200 m"
    }
   ]
  }
