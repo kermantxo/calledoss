@@ -919,7 +919,7 @@ def _redirects(items, old):
         f.write("# Direcciones cortas antiguas de competiciones -> la actual (lo genera pipeline/static_pages.py)\n")
         f.writelines("/%s /%s 301\n" % (a, b) for a, b in sorted(red.items()))
         f.write("# Banners de patrocinadores: cada clic pasa por el contador (worker) y va a la web de la marca\n"
-                "/ir/:marca/:comp https://calledoss-panel.kermantxo.workers.dev/ir/:marca?c=:comp 302\n"
+                "/ir/:marca/:comp https://calledoss-panel.kermantxo.workers.dev/ir/:marca?c=:comp 302\n")
         f.write("# Páginas retiradas\n/milla-donostia-2027 / 301\n/milla-donostia-2027.html / 301\n")
 
 
