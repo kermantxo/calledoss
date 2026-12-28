@@ -8834,7 +8834,7 @@
   "_fuente": "La lista de Runvasport tiene una «MARTA GARCIA ALONSO» en la carrera popular, sin club: casi seguro un homónimo de la campeona de España de 3.000 m (Kerman, 19/12/2026, duda de que corra aquí). No se destaca."
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
-  "_fuente": "Sport Life, 22/12/2026 (https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html). Kerman pidió poner solo «Atleta confirmado», sin citar la fuente. Marta García: Instagram oficial @ssvallecana, 23/12/2026 (https://www.instagram.com/p/DhSeJQRh7Dc/). Los 5 hombres, confirmados también por la organización (Instagram @ssvallecana, 23/12/2026: https://www.instagram.com/p/DhSgeBmCrE6/). Élite a las 19:55. Adrián Ben, baja por lesión (Kerman, 24/12/2026). 26/12/2026: Jorge González, Jorge Blanco, Daniel Mateo, Sergio Paniagua, Alejandro Quijada y Filmon Tesfu, de Sport Life (https://www.sportlife.es/soycorredor/noticias/jorge-gonzalez-dani-mateo-jorge-blanco-paniagua-refuerzan-la-armada-espanola-en-vallecana_338337_102.html), a petición de Kerman. Los 6 confirmados después por la organización (Instagram @ssvallecana: https://www.instagram.com/p/DhaMiRrCnvM/). Ramón Rodríguez: confirmado por el propio atleta a Kerman (26/12/2026); su victoria en el Cross de Alcalá, de la clasificación oficial (TimingLap).",
+  "_fuente": "Sport Life, 22/12/2026 (https://www.sportlife.es/soycorredor/noticias/primeras-estrellas-confirmadas-nationale-nederlanden-san-silvestre-vallecana_338212_102.html). Kerman pidió poner solo «Atleta confirmado», sin citar la fuente. Marta García: Instagram oficial @ssvallecana, 23/12/2026 (https://www.instagram.com/p/DhSeJQRh7Dc/). Los 5 hombres, confirmados también por la organización (Instagram @ssvallecana, 23/12/2026: https://www.instagram.com/p/DhSgeBmCrE6/). Élite a las 19:55. Adrián Ben, baja por lesión (Kerman, 24/12/2026). 26/12/2026: Jorge González, Jorge Blanco, Daniel Mateo, Sergio Paniagua, Alejandro Quijada y Filmon Tesfu, de Sport Life (https://www.sportlife.es/soycorredor/noticias/jorge-gonzalez-dani-mateo-jorge-blanco-paniagua-refuerzan-la-armada-espanola-en-vallecana_338337_102.html), a petición de Kerman. Los 6 confirmados después por la organización (Instagram @ssvallecana: https://www.instagram.com/p/DhaMiRrCnvM/). Ramón Rodríguez: confirmado por el propio atleta a Kerman (26/12/2026); su victoria en el Cross de Alcalá, de la clasificación oficial (TimingLap). 28/12/2026: élite femenina internacional confirmada por la organización (Instagram @ssvallecana: https://www.instagram.com/p/DhfuTtkCo7Z/); la élite femenina tiene salida propia a las 19:55.",
   "atletas": [
    {
     "name": "Jesús Ramos",
@@ -8908,7 +8908,70 @@
     "sex": "F",
     "nat": "ESP",
     "event": "10 km femenino",
-    "note": "Atleta confirmada: ganadora de las dos últimas ediciones"
+    "note": "Atleta confirmada: ganadora de las dos últimas ediciones; busca su tercera victoria seguida"
+   },
+   {
+    "name": "Klara Lukan",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "SLO",
+    "note": "Atleta confirmada: récord de Europa de 10K (29:51, Laredo 2026), primera europea por debajo de 30 minutos; campeona de Europa sub-20 y campeona mundial universitaria de 10.000 m (2025)"
+   },
+   {
+    "name": "Laura Luengo",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "ESP",
+    "note": "Atleta confirmada: plusmarquista de España de medio maratón (1:08:28); mejor española en el Maratón de Valencia 2026 (2:22:10); 31:50 en 10K"
+   },
+   {
+    "name": "Susanna Saapunki",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "FIN",
+    "note": "Atleta confirmada: campeona de Finlandia de medio maratón y 5.ª en el Maratón de Estocolmo 2026"
+   },
+   {
+    "name": "Agnieszka Chorzepa",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "POL",
+    "note": "Atleta confirmada: 9.ª en la Vallecana del año pasado (33:31)"
+   },
+   {
+    "name": "Aude Clavier",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "FRA",
+    "note": "Atleta confirmada: campeona de Francia de 5.000 m; 31:46 en 10K"
+   },
+   {
+    "name": "Mélody Julien",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "FRA",
+    "note": "Atleta confirmada: campeona de Francia de 10.000 m"
+   },
+   {
+    "name": "Laura Priego",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "ESP",
+    "note": "Atleta confirmada: una de las leyendas de la Vallecana"
+   },
+   {
+    "name": "Lucía Rodríguez",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "ESP",
+    "note": "Atleta confirmada: una de las leyendas de la Vallecana"
+   },
+   {
+    "name": "Azucena Díaz",
+    "sex": "F",
+    "event": "10 km femenino",
+    "nat": "ESP",
+    "note": "Atleta confirmada: se despide de la Vallecana como atleta de élite"
    }
   ],
   "excluir": [
