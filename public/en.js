@@ -15,6 +15,9 @@ window.CALLEDOSS_EN = {
   "Según la lista oficial de inscritos": "From the official entry list",
   "participación española pendiente de confirmar": "Spanish participation to be confirmed",
   "1 español inscrito": "1 Spaniard entered",
+  "1 español participa": "1 Spaniard competing",
+  "{n} españoles participan": "{n} Spaniards competing",
+  "Españoles que participan": "Spaniards competing",
   "{n} españoles inscritos": "{n} Spaniards entered",
   "ningún español inscrito": "no Spaniards entered",
   "Participación española pendiente de confirmar. Se revisa cada día: en cuanto haya una lista oficial de inscritos, aquí aparecerán los españoles y su prueba.": "Spanish participation to be confirmed. Checked every day: as soon as there is an official entry list, the Spanish athletes and their events will appear here.",
@@ -129,6 +132,13 @@ window.CALLEDOSS_EN = {
   "Todavía no se han encontrado resultados oficiales en ninguna fuente; se siguen buscando": "No official results have been found in any source yet; the search continues",
   "Resultados pendientes": "Results pending",
   "Disputada": "Held",
+  "No celebrada": "Not held",
+  "Aplazada": "Postponed",
+  "Por equipos": "Team classification",
+  "Sin medalla": "No medal",
+  "Plata": "Silver",
+  "Bronce": "Bronze",
+  "Suspendida": "Cancelled",
   "Página de resultados de esta competición": "Results page for this competition",
   "(para compartir o guardar)": "(to share or save)",
   "Resultados aún no publicados": "Results not published yet",
@@ -163,6 +173,14 @@ window.CALLEDOSS_EN = {
   "Mejor marca del año:": "Season's best:",
   "<b>Previa disponible</b> ({n} inscritos) en Próximas.": "<b>Preview available</b> ({n} entrants) in Upcoming.",
   "Inscritos no publicados aún.": "Entries not published yet.",
+  "Página de la competición": "Competition page",
+  "Liebre": "Pacemaker",
+  "Serie": "Heat",
+  "ritmo": "pace",
+  "atletas": "runners",
+  "series": "heats",
+  "Horario por series": "Schedule by heat",
+  "pulsa una serie para ver quién corre": "tap a heat to see who runs",
   "Datos:": "Data:",
   "Clasificación general": "Overall standings",
   "Ver clasificación completa ({n})": "See full standings ({n})",
@@ -1148,6 +1166,14 @@ window.CALLEDOSS_EN = {
   ]
  ],
  "reasons": [
+  [
+   "^Serie (\\d+(?: [AB])?) · (\\d+:\\d\\d) h · ritmo (.+)$",
+   "Heat $1 · $2 · pace $3"
+  ],
+  [
+   "^Ritmo elegido (\\d+:\\d\\d)$",
+   "Chosen pace $1"
+  ],
   [
    "^Ganador(?:a)? de la edición de (\\d{4}) \\((.+)\\)$",
    "Winner of the $1 edition (⟦$2⟧)"

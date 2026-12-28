@@ -1437,3 +1437,9 @@ a.cal-card{text-decoration:none;color:inherit;}
 .video-directo{margin:0 0 18px;}
 .btn-directo{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#D7263D;color:#fff !important;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;letter-spacing:0.02em;text-decoration:none !important;box-shadow:0 4px 14px rgba(215,38,61,.3);}
 .btn-directo:hover{background:#B81F33;}
+
+/* ---------- Noticia de los Santos Inocentes (milla-donostia-2027.html) ---------- */
+.noticia h1{font-size:clamp(34px,6vw,64px);line-height:1;}
+.noticia-entradilla{font-size:21px;font-weight:600;color:var(--ink);}
+.noticia section p{font-size:18px;line-height:1.55;}
+.noticia .noticia-inocentada{font-weight:700;}
