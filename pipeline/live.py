@@ -131,6 +131,8 @@ def tick(http, health, force=False):
         except Exception as e:
             health.note("live", "warning", "Directo de '%s': %s" % (w["name"], e))
             data = None
+        if data and worldathletics.fuera_de_espana(it):
+            data = _solo_espanoles(data)
         st["checked"] = iso_now()
         if data and data.get("store"):
             try:
@@ -174,6 +176,26 @@ def _sin_resultados(data, at, terminada=False):
         if (terminada and t.get("state") in ("en marcha", "pendiente")) or \
                 (t.get("state") == "en marcha" and (t.get("time") or "99:99").zfill(5) <= limite):
             t["state"] = "sin resultados"
+    return data
+
+
+def _solo_espanoles(data):
+    """Kerman (28/12/2026): en el directo de las internacionales de World Athletics (las azules) solo las
+    marcas de los españoles; el resto de nombres no sale. Pruebas sin ningún español: fuera."""
+    def esp(rows):
+        return [r for r in rows or [] if r.get("nat") == "ESP"]
+    data = dict(data)
+    if data.get("events") is not None:
+        evs = [dict(e, rows=esp(e.get("rows"))) for e in data["events"]]
+        data["events"] = [e for e in evs if e["rows"]]
+    if data.get("timeline"):
+        data["timeline"] = [dict(t, rows=esp(t.get("rows"))) if t.get("rows") else t for t in data["timeline"]]
+    if data.get("store"):
+        st = dict(data["store"])
+        st["events"] = [dict(e, rounds=[dict(r, rows=esp(r.get("rows"))) for r in e.get("rounds", []) if esp(r.get("rows"))])
+                        for e in st.get("events", [])]
+        st["events"] = [e for e in st["events"] if e["rounds"]]
+        data["store"] = st
     return data
 
 

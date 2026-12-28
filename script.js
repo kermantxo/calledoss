@@ -4487,19 +4487,21 @@ function esFuera(ev){
 function espInscritosEtiqueta(pv){
   if(!pv || pv.status !== 'publicados' || !pv.espanoles) return '📋 ' + t('participación española pendiente de confirmar');
   const n = new Set(pv.espanoles.map(x => x.n)).size;
-  if(n) return '🇪🇸 ' + (n === 1 ? t('1 español inscrito') : t('{n} españoles inscritos', {n}));
+  if(n) return '🇪🇸 ' + (n === 1 ? t('1 español participa') : t('{n} españoles participan', {n}));
   return pv.con_nat ? t('ningún español inscrito') : '📋 ' + t('participación española pendiente de confirmar');
 }
 function espInscritosBody(pv, ev){
   const lugar = `<div class="data-note">📍 <b>${esc(ev.place || t('Lugar por confirmar'))}</b> — ${fechaLarga(ev.date, ev.end_date)}</div>`;
   if(!pv || pv.status !== 'publicados' || !pv.espanoles)
     return lugar + `<div class="empty-state"><h3>${t('Inscritos no publicados aún')}</h3>${t('Participación española pendiente de confirmar. Se revisa cada día: en cuanto haya una lista oficial de inscritos, aquí aparecerán los españoles y su prueba.')}</div>`;
-  const fuente = (pv.sources||[]).length ? `<br><a href="${esc(pv.sources[0])}" target="_blank" rel="noopener">${t('Ver la lista de inscritos original')}</a>` : '';
+  // lista oficial (World Athletics u organizador) o atletas anunciados (prensa, la propia atleta…)
+  const oficial = (pv.sources||[]).some(u => /worldathletics\.org/.test(u)) || !(pv.events||[]).some(e => ['M','F','otros'].some(k => (e[k]||[]).some(x => x.elite_anunciada)));
+  const fuente = (pv.sources||[]).length && oficial ? `<br><a href="${esc(pv.sources[0])}" target="_blank" rel="noopener">${t('Ver la lista de inscritos original')}</a>` : '';
   if(!pv.espanoles.length)
     return lugar + `<div class="empty-state"><h3>${pv.con_nat ? t('Ningún español inscrito') : t('Participación española pendiente de confirmar')}</h3>${pv.con_nat ? t('En la lista oficial de inscritos no aparece ningún atleta con nacionalidad española.') : t('La lista de inscritos no indica la nacionalidad de los atletas.')}${fuente}</div>`;
   const porPrueba = {};
   pv.espanoles.forEach(x => (porPrueba[x.ev] = porPrueba[x.ev] || []).push(x.n));
-  return lugar + `<div class="data-note">🇪🇸 <b>${t('Españoles inscritos')}</b> · ${t('según la lista oficial de inscritos')} · ${t('actualizado')} ${pv.updated ? fechaCorta(pv.updated.slice(0,10)) + ' ' + horaDe(pv.updated) : ''}${fuente}</div>
+  return lugar + `<div class="data-note">🇪🇸 <b>${t('Españoles que participan')}</b> · ${oficial ? t('según la lista oficial de inscritos') + ' · ' : ''}${t('actualizado')} ${pv.updated ? fechaCorta(pv.updated.slice(0,10)) + ' ' + horaDe(pv.updated) : ''}${fuente}</div>
     <div class="esp-list">${Object.entries(porPrueba).map(([ev, ns]) => `
       <div class="esp-row"><b>${esc(td(ev))}</b><span>${ns.map(esc).join('<br>')}</span></div>`).join('')}</div>`;
 }
