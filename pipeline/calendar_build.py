@@ -120,7 +120,7 @@ def _distancia(it):
     """{'dist', 'slug', 'time'} si es una distancia suelta de Runvasport ("10 Km Burgos..."), si no None."""
     m = _DIST.match(it.get("name") or "")
     slug = next((re.search(r"/inscripcion/([^/]+)", v).group(1) for v in (it.get("links") or {}).values()
-                 if v and re.search(r"(avaibooksports\.com|runvasport\.es)/inscripcion/", v)), None)
+                 if isinstance(v, str) and re.search(r"(avaibooksports\.com|runvasport\.es)/inscripcion/", v)), None)
     if not m or not slug or "Runvasport" not in (it.get("source") or ""):
         return None
     return {"dist": m.group(1).replace(",", ".") + "K", "slug": slug, "time": it.get("time")}
