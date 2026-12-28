@@ -3,3 +3,6 @@
 /tresmiles-de-anoeta /tresmiles 301
 # Banners de patrocinadores: cada clic pasa por el contador (worker) y va a la web de la marca
 /ir/:marca/:comp https://calledoss-panel.kermantxo.workers.dev/ir/:marca?c=:comp 302
+# Páginas retiradas
+/milla-donostia-2027 / 301
+/milla-donostia-2027.html / 301
