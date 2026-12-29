@@ -5698,6 +5698,180 @@
    }
   ]
  },
+ "rfea-2026-12-19-v-trofeu-nadal": {
+  "_fuente": "Atletas a destacar de la nota de prensa oficial del club organizador (FACSA Playas de Castellón, 18/12/2026: 185 atletas de 36 clubes, más de 200 inscripciones). Antes salía la lista definitiva completa (Circular 70/26, 211 inscripciones; está en el historial de git): Kerman pidió el 19/12/2026 solo los destacados. 'bib' = orden, hombres primero.",
+  "fuente": [
+   "https://us14.campaign-archive.com/?u=933c6168a24039cac127e4e7b&id=7803588857",
+   "https://drive.google.com/file/d/1pkMIToLhlRQfKyYtOv14nT_Z-VXtKF1R/view"
+  ],
+  "solo_anunciados": true,
+  "lista_completa": false,
+  "max_por_sexo": 25,
+  "atletas": [
+   {
+    "name": "Daniel Monfort Moreno",
+    "sex": "M",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "3.000m Marcha masculino",
+    "note": "Intento de récord de España sub-23 de 3.000 m marcha en pista (MMP 11:18.60)",
+    "bib": 1
+   },
+   {
+    "name": "Yasmani Fernández Verdura",
+    "sex": "M",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "Martillo (7,260kg) masculino",
+    "note": "Internacional cubano: mejor marca en España de 75,43 m",
+    "bib": 2
+   },
+   {
+    "name": "Daniel González Zacarés",
+    "sex": "M",
+    "nat": "",
+    "club": "Club de Correr el Garbí",
+    "event": "Martillo (5kg) masculino",
+    "note": "Joven promesa nacional del martillo (MMP 65,64 m)",
+    "bib": 3
+   },
+   {
+    "name": "Nicolás Moreno Martínez",
+    "sex": "M",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "Martillo (6kg) masculino",
+    "note": "Joven promesa nacional del martillo (MMP 62,55 m)",
+    "bib": 4
+   },
+   {
+    "name": "Aleix Camats García",
+    "sex": "M",
+    "nat": "",
+    "club": "CA Igualada",
+    "event": "Disco (2kg) masculino",
+    "note": "55,77 m en disco",
+    "bib": 5
+   },
+   {
+    "name": "Álex López Hernández",
+    "sex": "M",
+    "nat": "",
+    "club": "C.A. Torrent",
+    "event": "Triple Salto masculino",
+    "note": "15,84 m en triple salto",
+    "bib": 6
+   },
+   {
+    "name": "Martí Adell Ferrás",
+    "sex": "M",
+    "nat": "",
+    "club": "Trops-Cueva de Nerja",
+    "event": "Longitud masculino",
+    "note": "7,74 m en longitud",
+    "bib": 7
+   },
+   {
+    "name": "Ferran Ramírez Mestre",
+    "sex": "M",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "Longitud masculino",
+    "note": "7,53 m en longitud",
+    "bib": 8
+   },
+   {
+    "name": "Marco Trasobares Álvarez",
+    "sex": "M",
+    "nat": "",
+    "club": "C. A. Sant Joan",
+    "event": "Pértiga masculino",
+    "note": "4,80 m en pértiga",
+    "bib": 9
+   },
+   {
+    "name": "Iván Carles Quesada",
+    "sex": "M",
+    "nat": "",
+    "club": "C.A. Torrent",
+    "event": "Altura masculino",
+    "note": "2,04 m en altura",
+    "bib": 10
+   },
+   {
+    "name": "Andrea Sales Valles",
+    "sex": "F",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "Martillo (4kg) femenino",
+    "note": "Plusmarquista española sub-23 de martillo (70,58 m)",
+    "bib": 11
+   },
+   {
+    "name": "Noa López Blasco",
+    "sex": "F",
+    "nat": "",
+    "club": "Sanysec - Club Ourense Atletismo",
+    "event": "Martillo (3kg) femenino",
+    "note": "Joven promesa nacional del martillo (MMP 61,03 m)",
+    "bib": 12
+   },
+   {
+    "name": "Nneka Naomey Ezenwa Campoy",
+    "sex": "F",
+    "nat": "",
+    "club": "Trops-Cueva de Nerja",
+    "event": "Disco (1kg) femenino",
+    "note": "58,79 m en disco",
+    "bib": 13
+   },
+   {
+    "name": "Gara Gumbau Soler",
+    "sex": "F",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "Peso (4kg) femenino",
+    "note": "14,81 m en peso",
+    "bib": 14
+   },
+   {
+    "name": "Paula Rodríguez Sanz",
+    "sex": "F",
+    "nat": "",
+    "club": "A.D. Marathon",
+    "event": "Jabalina (600g) femenino",
+    "note": "55,10 m en jabalina",
+    "bib": 15
+   },
+   {
+    "name": "Pepa Gombau Jorge",
+    "sex": "F",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "Longitud femenino",
+    "note": "6,31 m en longitud",
+    "bib": 16
+   },
+   {
+    "name": "Nara Elipe Esteller",
+    "sex": "F",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "3.000m femenino",
+    "note": "9:27.58 en 3.000 m",
+    "bib": 17
+   },
+   {
+    "name": "Carla Cruz Benlloch",
+    "sex": "F",
+    "nat": "",
+    "club": "Facsa - Playas de Castellón",
+    "event": "60m femenino",
+    "note": "7.51 en 60 m",
+    "bib": 18
+   }
+  ]
+ },
  "rfea-2026-12-20-lxii-urbana-internacional-iurreta-10k": {
   "_fuente": "Nota oficial del Ayuntamiento de Iurreta (16/12/2026), que presentó la carrera con el club organizador Bidezabal AT; también en su Instagram @iurretaudala. Solo la élite que nombra. 'bib' = ese orden, hombres primero. Salida conjunta 10K y 5K a las 12:00. Pablo Sánchez también está inscrito en Renedo ese día: Kerman dirá en cuál se queda (19/12/2026).",
   "fuente": [
