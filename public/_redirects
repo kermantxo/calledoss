@@ -1,10 +1,14 @@
 # Direcciones cortas antiguas de competiciones -> la actual (lo genera pipeline/static_pages.py)
+/campeonato-autonomico-sub23-short-track-comunidad-valenciana /campeonato-autonomico-sub23-short-track-comunidad-valenciana-2027 301
 /campeonato-de-andalucia-sub18-aire-libre /andalucian-u18-championships 301
+/campeonato-de-espana-de-campo-a-traves-master-individual-y-p /campeonato-de-espana-de-campo-a-traves-master-individual-y-p-2027 301
 /cto-aut-abs-excepto-marcha-obtaculos-y-martllo-gran-premio-c /castilla-y-leon-senior-championships-gran-premio-ciudad-de-l 301
 /cto-aut-sub-y-sub-al-excepto-obst-martillo-marcha-y-p-combin /castilla-y-leon-u23-u20-championships 301
 /cto-autonomico-de-sub18-a-absoluto-obst-martillo-marcha-rele /castilla-y-leon-championshipos-race-walking-hammer-steeplech 301
 /san-silvestre-popular-ciudad-de-leon /sansileonesa 301
 /tresmiles-de-anoeta /tresmiles 301
+/trofeo-corpus-meeting-promesas-del-atletismo /trofeo-corpus-meeting-promesas-del-atletismo-2027 301
+/viamed-media-maraton-ciudad-de-chiclana /viamed-media-maraton-ciudad-de-chiclana-2027 301
 # Banners de patrocinadores: cada clic pasa por el contador (worker) y va a la web de la marca
 /ir/:marca/:comp https://calledoss-panel.kermantxo.workers.dev/ir/:marca?c=:comp 302
 # Páginas retiradas
