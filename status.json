@@ -72,21 +72,21 @@
   },
   "results": {
    "label": "Resultados (todas las fuentes)",
-   "last_run": "2026-12-28T20:51:19+01:00",
+   "last_run": "2026-12-29T03:49:56+01:00",
    "ok": true,
-   "last_ok": "2026-12-28T20:53:33+01:00",
+   "last_ok": "2026-12-29T03:53:57+01:00",
    "fails_in_a_row": 0,
-   "last_count": 1
+   "last_count": 0
   },
   "rfea_results": {
    "label": "RFEA · índice de resultados (PDF)",
-   "last_run": "2026-12-28T20:51:19+01:00",
+   "last_run": "2026-12-29T03:49:56+01:00",
    "ok": false,
    "last_ok": "2026-11-17T14:33:48+01:00",
-   "fails_in_a_row": 108,
+   "fails_in_a_row": 109,
    "last_count": 0,
    "last_error": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
-   "last_error_at": "2026-12-28T20:51:28+01:00"
+   "last_error_at": "2026-12-29T03:50:05+01:00"
   },
   "backfill": {
    "label": "Carga histórica de resultados 2026",
@@ -142,9 +142,9 @@
   },
   "podcast": {
    "label": "Pódcast (último programa en Spotify)",
-   "last_run": "2026-12-28T20:55:03+01:00",
+   "last_run": "2026-12-29T03:55:43+01:00",
    "ok": true,
-   "last_ok": "2026-12-28T20:55:04+01:00",
+   "last_ok": "2026-12-29T03:55:43+01:00",
    "fails_in_a_row": 0,
    "last_count": 1,
    "last_error": "KeyError: 'state'",
@@ -152,38 +152,87 @@
   },
   "porra": {
    "label": "Porra Valencia (entry list y podio español)",
-   "last_run": "2026-12-28T22:32:15+01:00",
+   "last_run": "2026-12-29T03:55:43+01:00",
    "ok": true,
-   "last_ok": "2026-12-28T22:32:16+01:00",
+   "last_ok": "2026-12-29T03:55:44+01:00",
    "fails_in_a_row": 0,
    "last_count": 32
   },
   "wa_mundo_cal": {
    "label": "World Athletics · calendario completo",
-   "last_run": "2026-12-28T20:53:33+01:00",
+   "last_run": "2026-12-29T03:53:57+01:00",
    "ok": true,
-   "last_ok": "2026-12-28T20:53:50+01:00",
+   "last_ok": "2026-12-29T03:54:14+01:00",
    "fails_in_a_row": 0,
-   "last_count": 2755
+   "last_count": 2759
   },
   "wa_resultados": {
    "label": "World Athletics · resultados con españoles",
-   "last_run": "2026-12-28T20:53:50+01:00",
+   "last_run": "2026-12-29T03:54:14+01:00",
    "ok": true,
-   "last_ok": "2026-12-28T20:55:03+01:00",
+   "last_ok": "2026-12-29T03:55:28+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   },
   "espanoles_hoy": {
    "label": "World Athletics · españoles que compiten hoy",
-   "last_run": "2026-12-28T20:55:03+01:00",
+   "last_run": "2026-12-29T03:55:28+01:00",
    "ok": true,
-   "last_ok": "2026-12-28T20:55:03+01:00",
+   "last_ok": "2026-12-29T03:55:43+01:00",
    "fails_in_a_row": 0,
    "last_count": 0
   }
  },
  "log": [
+  {
+   "at": "2026-12-29T03:55:43+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Sidste Chancen: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-29T03:55:38+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "UTE Rúdugró versenye: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-29T03:55:33+01:00",
+   "level": "warning",
+   "source": "espanoles_hoy",
+   "msg": "Sylwestrowy mityng: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-29T03:54:29+01:00",
+   "level": "warning",
+   "source": "wa_resultados",
+   "msg": "Top Flight by RunThrough - Ribble Valley 10K: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-29T03:54:24+01:00",
+   "level": "warning",
+   "source": "wa_resultados",
+   "msg": "STAX Eindejaarsmeeting: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-29T03:54:19+01:00",
+   "level": "warning",
+   "source": "wa_resultados",
+   "msg": "The Challenge Race Goat 3: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
+  },
+  {
+   "at": "2026-12-29T03:53:57+01:00",
+   "level": "warning",
+   "source": "results",
+   "msg": "Búsqueda de podios de 'XXIX San Silvestre Popular Ciudad de Leon 2026': expected string or bytes-like object, got 'list'"
+  },
+  {
+   "at": "2026-12-29T03:50:05+01:00",
+   "level": "error",
+   "source": "rfea_results",
+   "msg": "HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados",
+   "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 212, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/results.py\", line 262, in rfea_pdf_index\n    for link in rfea.results_index(http):\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/rfea.py\", line 239, in results_index\n    soup = BeautifulSoup(http.get(url).text, \"lxml\")\n                         ^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://atletismorfea.es/atletismo-plus/categoria/resultados\n"
+  },
   {
    "at": "2026-12-28T22:06:23+01:00",
    "level": "warning",
@@ -619,55 +668,7 @@
    "level": "warning",
    "source": "espanoles_hoy",
    "msg": "54ème Corrida de Houilles: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T20:05:08+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "8. Christmas run powered by atletski klub Fit: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T20:05:03+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Selahattin Yıldız Salon Kupası: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T20:04:58+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Gouvernor Cup of Belgorod Region: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T20:04:53+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Students' Christmas Cup: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T19:47:27+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Novogodišnji miting AK Crvena Zvezda: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T19:47:22+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "The Challenge Race Goat 3: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T19:47:17+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "Top Flight by RunThrough - Ribble Valley 10K: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
-  },
-  {
-   "at": "2026-12-27T19:47:12+01:00",
-   "level": "warning",
-   "source": "espanoles_hoy",
-   "msg": "STAX Eindejaarsmeeting: 404 Client Error: Not Found for url: https://www.worldathletics.org/en/competiti"
   }
  ],
- "updated": "2026-12-28T22:32:16+01:00"
+ "updated": "2026-12-29T03:55:44+01:00"
 }
