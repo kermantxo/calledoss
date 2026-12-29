@@ -127,6 +127,9 @@ class Http:
         # Falla igual que con su «403» de antes, sin llegar a llamar; lo de la RFEA se mete a mano.
         if re.match(r"https?://([^/]+\.)?atletismorfea\.es(/|$)", url):
             raise requests.HTTPError("RFEA desactivada (bloquea al programa): %s" % url)
+        # World Athletics: tampoco se le pide nada desde el 29/12/2026 (decisión de Kerman). Lo internacional se mete a mano.
+        if re.match(r"https?://([^/]+\.)?worldathletics\.org(/|$)", url):
+            raise requests.HTTPError("World Athletics desactivada: %s" % url)
         err = None
         for attempt in range(retries + 1):
             self._wait(url)
