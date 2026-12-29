@@ -9204,5 +9204,95 @@
     "note": "Debuta en la temporada de pista cubierta"
    }
   ]
+ },
+ "rfea-2027-01-23-antequera-indoor-match-1": {
+  "_fuente": "Instagram oficial @antequeraindoormatch (diciembre de 2026), a petición de Kerman (29/12/2026). Attaoui: prueba sin anunciar todavía.",
+  "solo_anunciados": true,
+  "atletas": [
+   {
+    "name": "Mohamed Attaoui",
+    "sex": "M",
+    "event": "Prueba por confirmar",
+    "note": "Atleta confirmado: plusmarquista de España de 800 m (1:42.04), subcampeón de Europa y 5.º en los Juegos de París 2024"
+   },
+   {
+    "name": "Sergio López Barranco",
+    "sex": "M",
+    "event": "60 m masculino",
+    "note": "Atleta confirmado: cinco veces campeón de España absoluto (dos en 60 m y tres en 100 m); 6.64 en 60 m. Vuelve a competir tras una grave lesión en el tendón de Aquiles"
+   },
+   {
+    "name": "André Dos Prazeres",
+    "sex": "M",
+    "nat": "POR",
+    "event": "60 m masculino",
+    "note": "Atleta confirmado: campeón de Portugal; 6.72 en 60 m y bronce con Portugal en los Relevos Mundiales de 2021"
+   },
+   {
+    "name": "Marco Rufo Pérez",
+    "sex": "M",
+    "event": "800 m masculino",
+    "note": "Atleta confirmado: cinco veces campeón de España; 1:47.29 en 800 m. Vuelve a su distancia tras una lesión"
+   },
+   {
+    "name": "David García",
+    "sex": "M",
+    "nat": "POR",
+    "event": "800 m masculino",
+    "note": "Atleta confirmado: campeón de Portugal al aire libre y dos veces en pista cubierta; 1:46.88 en 800 m (1:47.95 en pista cubierta)"
+   },
+   {
+    "name": "Daniel López Vergel",
+    "sex": "M",
+    "event": "1500 m masculino",
+    "note": "Atleta confirmado: 3:41.62 en 1500 m; plata en el Campeonato de España de Milla en Ruta 2026"
+   },
+   {
+    "name": "Mario Palencia",
+    "sex": "M",
+    "event": "1500 m masculino",
+    "note": "Atleta confirmado: campeón de España sub-20 de 1500 m y oro en 2000 m obstáculos en el Festival Olímpico de la Juventud Europea 2022; 3:39.47 en 1500 m (3:49.10 en pista cubierta)"
+   },
+   {
+    "name": "Anicet Kozar",
+    "sex": "M",
+    "nat": "FRA",
+    "event": "1500 m masculino",
+    "note": "Atleta confirmado: bronce en el Campeonato de Francia absoluto en pista cubierta de 2025 y 2026; 3:34.29 en 1500 m y 1:45.54 en 800 m"
+   },
+   {
+    "name": "Dmytrii Nikolaichuk",
+    "sex": "M",
+    "nat": "UKR",
+    "event": "1500 m masculino",
+    "note": "Atleta confirmado: 3:39.63 en 1500 m (3:43.79 en pista cubierta) y 1:48.30 en 800 m"
+   },
+   {
+    "name": "Andrea Rodríguez",
+    "sex": "F",
+    "event": "800 m femenino",
+    "note": "Atleta confirmado: campeona de España sub-20 (aire libre y pista cubierta) y sub-23 en pista cubierta; 4.ª en el Campeonato de España absoluto 2026; 2:00.72 en 800 m"
+   },
+   {
+    "name": "María Viciosa",
+    "sex": "F",
+    "event": "1500 m femenino",
+    "note": "Atleta confirmado: 4:08.69 en 1500 m; estuvo en el Campeonato de Europa sub-18 de 2022 (2000 m obstáculos)"
+   },
+   {
+    "name": "Maria Miguel Avelino",
+    "sex": "F",
+    "nat": "POR",
+    "event": "1500 m femenino",
+    "note": "Atleta confirmado: dos veces campeona de Portugal en pista cubierta (2024 y 2025); 4:05.26 en 1500 m y 2:03.35 en 800 m"
+   },
+   {
+    "name": "Holly Dixon",
+    "sex": "F",
+    "nat": "GBR",
+    "event": "1500 m femenino",
+    "note": "Atleta confirmado: bronce con Gran Bretaña en el relevo mixto del Europeo de Cross 2025; 4:05.14 en 1500 m (4:10.65 en pista cubierta)"
+   }
+  ]
  }
 }
