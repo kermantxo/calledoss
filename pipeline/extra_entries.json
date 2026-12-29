@@ -9301,5 +9301,39 @@
     "note": "Atleta confirmado: bronce con Gran Bretaña en el relevo mixto del Europeo de Cross 2025; 4:05.14 en 1500 m (4:10.65 en pista cubierta)"
    }
   ]
+ },
+ "manual-2027-01-16-noche-de-san-anton": {
+  "_fuente": "Cuenta oficial de la carrera en X, @JaenAtletismo, 29/12/2026 (https://x.com/JaenAtletismo/status/2137945285133263039), a petición de Kerman. Fecha: jaenciudaddelatletismo.es.",
+  "solo_anunciados": true,
+  "atletas": [
+   {
+    "name": "Abderrahmane Aferdi",
+    "sex": "M",
+    "nat": "MAR",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: vigente campeón de la carrera"
+   },
+   {
+    "name": "Soufiane El Bakkali",
+    "sex": "M",
+    "nat": "MAR",
+    "event": "10 km masculino",
+    "note": "Atleta confirmado: doble campeón olímpico y mundial de 3000 m obstáculos"
+   },
+   {
+    "name": "Mekedes Alemeshete",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "10 km femenino",
+    "note": "Atleta confirmada: ganadora de las dos últimas ediciones"
+   },
+   {
+    "name": "Beatrice Chepkoech",
+    "sex": "F",
+    "nat": "KEN",
+    "event": "10 km femenino",
+    "note": "Atleta confirmada: plusmarquista mundial de 3000 m obstáculos; debuta en la carrera"
+   }
+  ]
  }
 }
