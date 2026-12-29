@@ -123,6 +123,10 @@ class Http:
         self._last[host] = time.time()
 
     def request(self, method, url, retries=2, timeout=40, **kw):
+        # atletismorfea.es bloquea al programa desde el 16/12/2026: ya no se le pide nada (decisión de Kerman, 29/12/2026).
+        # Falla igual que con su «403» de antes, sin llegar a llamar; lo de la RFEA se mete a mano.
+        if re.match(r"https?://([^/]+\.)?atletismorfea\.es(/|$)", url):
+            raise requests.HTTPError("RFEA desactivada (bloquea al programa): %s" % url)
         err = None
         for attempt in range(retries + 1):
             self._wait(url)
