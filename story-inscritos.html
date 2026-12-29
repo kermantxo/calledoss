@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   /* Story de Instagram (1080×1920) con los atletas destacados de una carrera. Se abre como
-     story-inscritos.html?id=<id del calendario>&hora=12:00 (hora opcional: la de la carrera principal; hora=- la quita). Diseño fijo de las stories de inscritos. */
+     story-inscritos.html?id=<id del calendario>&hora=12:00 (hora opcional: la de la carrera principal; hora=- la quita). Diseño fijo de las stories de inscritos.
+     Para anuncios de la organización: &k=Atletas confirmados (cambia «Inscritos») y &siguiente=1 (cierra con «¿Quién será el siguiente?»). */
   :root {
     --brand:#D9603F; --brand-dark:#B5482A; --teal:#1E7A80;
     --ink:#1B1A19; --bg:#F7F4F0; --line:#E8E2DA; --gray:#6A645C;
@@ -55,6 +56,7 @@
   .por .pr { color:var(--brand-dark); font-weight:700; }
   .grupo.f .por .pr { color:var(--teal); }
 
+  .siguiente { font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:calc(84px * var(--s)); line-height:1; letter-spacing:2px; color:var(--brand); text-align:center; background:var(--bg); padding:6px 72px 40px; }
   .pie { background:var(--ink); color:#fff; padding:36px 72px 190px; display:flex; justify-content:space-between; align-items:center; }
   .pie b { font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:58px; letter-spacing:3px; color:var(--brand); }
   .pie span { font-size:36px; font-weight:600; color:#E8E2DA; text-align:right; line-height:1.15; }
@@ -82,11 +84,12 @@
   // nombres que vienen sin tildes de las listas en mayúsculas: solo se arregla lo que es seguro
   const tilde = n => n.replace(/\b(Gonzalez|Gomez|Sanchez|Gutierrez|Fernandez|Rodriguez|Lopez|Perez|Martinez|Garcia|Diez|Hernandez|Jimenez|Alvarez|Ramirez|Dominguez|Vazquez|Marquez|Suarez|Mendez|Benitez|Velazquez|Lazaro|Ines|Maria|Ruben|Ivan|Oscar|Adrian|Jose|Angel|Raul|Martin|Andres)\b/g,
     w => ({Gonzalez:'González',Gomez:'Gómez',Sanchez:'Sánchez',Gutierrez:'Gutiérrez',Fernandez:'Fernández',Rodriguez:'Rodríguez',Lopez:'López',Perez:'Pérez',Martinez:'Martínez',Garcia:'García',Diez:'Díez',Hernandez:'Hernández',Jimenez:'Jiménez',Alvarez:'Álvarez',Ramirez:'Ramírez',Dominguez:'Domínguez',Vazquez:'Vázquez',Marquez:'Márquez',Suarez:'Suárez',Mendez:'Méndez',Benitez:'Benítez',Velazquez:'Velázquez',Lazaro:'Lázaro',Ines:'Inés',Maria:'María',Ruben:'Rubén',Ivan:'Iván',Oscar:'Óscar',Adrian:'Adrián',Jose:'José',Angel:'Ángel',Raul:'Raúl',Martin:'Martín',Andres:'Andrés'})[w]);
-  const motivo = r => (r || '').replace(/^(Anunciad[oa] por la organización|En la lista oficial de élite de la organización)(: )?/i, '')
+  const motivo = r => (r || '').replace(/^(Anunciad[oa] por la organización|En la lista oficial de élite de la organización|Atleta confirmad[oa])(: )?/i, '')
     .replace(/^./, c => c.toUpperCase());
   const prueba = n => (n || '').replace(/\/Máster [MF]\d+/i, '').replace(/\s*\((\d+)\.(\d+)0?0m\)/, (m, a, b) => ` · ${a},${b.replace(/0+$/, '')} km`).replace(/,\s*km/, ' km');
 
   const [pv, cal] = await Promise.all(['previas.json', 'calendar.json'].map(f => fetch(DATA + f + '?x=' + Date.now()).then(r => r.json()).catch(() => ({ items: [] }))));
+  if (q.get('k')) document.querySelector('.kicker').textContent = q.get('k');
   const it = (pv.items || []).find(x => x.id === id) || {};
   const c = (cal.items || []).find(x => x.id === id) || {};
   document.getElementById('titulo').textContent = (it.name || c.name || '').replace(/\s+20\d\d$/, '');
@@ -114,6 +117,7 @@
   lista.innerHTML = grupos.map(g => `<section class="grupo ${g.s === 'F' ? 'f' : ''}"><h2><b>${g.s === 'M' ? 'Hombres' : 'Mujeres'}</b>${porPrueba && (evs.length > 1 || grupos.length > 2) ? `<small>${esc(prueba(g.e.name))}</small>` : ''}</h2>` +
     g.at.map(a => `<div class="at"><span class="dorsal">${String(++n).padStart(2, '0')}</span><div><p class="nom">${esc(tilde(a.name))}${a.nat && a.nat !== 'ESP' ? `<span class="nat">${esc(a.nat)}</span>` : ''}</p>` +
       (a._prueba ? `<p class="por"><b class="pr">${esc(a._prueba)}</b>${conMotivo && (a.reasons || [])[0] ? ' · ' + esc(motivo(a.reasons[0])) : ''}</p>` : conMotivo && (a.reasons || [])[0] ? `<p class="por">${esc(motivo(a.reasons[0]))}</p>` : '') + '</div></div>').join('') + '</section>').join('');
+  if (q.get('siguiente')) lista.insertAdjacentHTML('afterend', '<p class="siguiente">¿Quién será el siguiente?</p>');
   await document.fonts.ready;
   let s = 1;
   while (lista.scrollHeight > lista.clientHeight + 2 && s > 0.5) { s -= 0.03; document.documentElement.style.setProperty('--s', s); }
