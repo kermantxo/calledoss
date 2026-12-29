@@ -5020,7 +5020,9 @@ function renderAutoInfo(ev, opts){
   if(pv && !opts.noPrevia) parts.push(pv.status === 'publicados'
     ? (esFuera(ev) ? espInscritosBody(pv, ev) : previaBody(pv))
     : `<div class="data-note">📋 ${t('Inscritos no publicados aún.')}</div>`);
-  if(ev.sources && ev.sources.length) parts.push(`<div class="data-note" style="font-size:13px;color:var(--gray)">${t('Datos:')} ${[...new Set(ev.sources.map(x => sourceLabel(x, ev)))].map(esc).join(', ')}</div>`);
+  const rfea = ev.source === 'RFEA' && Object.values(ev.links || {}).find(u => typeof u === 'string' && /atletismorfea\.es/.test(u));
+  if(rfea) parts.push(`<div class="data-note" style="font-size:13px;color:var(--gray)">${t('Fuente:')} <a href="${esc(rfea)}" target="_blank" rel="noopener">${t('Calendario RFEA')}</a></div>`);
+  else if(ev.sources && ev.sources.length) parts.push(`<div class="data-note" style="font-size:13px;color:var(--gray)">${t('Datos:')} ${[...new Set(ev.sources.map(x => sourceLabel(x, ev)))].map(esc).join(', ')}</div>`);
   return parts.join('');
 }
 

@@ -54,6 +54,7 @@
 
 ## Recent Changes
 - 29/12/2026: Quitada la inocentada de la milla de Donostia (página borrada; su dirección lleva a la portada).
+- 29/12/2026: **Clics a la RFEA**: salidas.js (en todas las páginas) cuenta cada clic en un enlace a atletismorfea.es, por competición y día, en el contador del worker (`sh worker/clics.sh`, marca «rfea»). Las pruebas del calendario RFEA muestran «Fuente: Calendario RFEA» con enlace a su ficha en la federación.
 - 28/12/2026: **Internacionales de World Athletics (las azules): solo españoles.** En la previa, en el directo y en los resultados solo salen los españoles (ni el podio extranjero). La previa dice «Españoles que participan» (y «N españoles participan» en la tarjeta); si los atletas son anunciados (no de la lista oficial), no pone «según la lista oficial». Añadido el CMCM Luxembourg Indoor Meeting (17/01/2027) con Quique Llopis, Jaël Bestué y Blanca Hervás.
 - 26/12/2026: Tresmiles de Anoeta con resultados de RFEA Live (rfealive.me): en Directo cada serie completa, y en su página las 22 series (las que faltan, con su lista de salida; las corridas, con ganador y todos los tiempos).
 - 26/12/2026: Botón rojo «Streaming» en la página de una competición cuando tiene enlace de retransmisión de YouTube (en extra_links, campo streaming). Lleva a YouTube; el vídeo no se incrusta. Primera vez: 3000s de Anoeta.

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Clics de los banners de patrocinadores (almacén CLICS del worker).
-# Uso: sh clics.sh            -> total por marca y día
+# Uso: sh clics.sh            -> total por marca y día (marca «rfea» = clics en enlaces a la RFEA)
 #      sh clics.sh aviso N    -> guarda que ya se avisó hasta N clics
 #      sh clics.sh visto N    -> guarda que ya se le dijo a Kerman que iban N clics
 # Si Cloudflare falla, escribe «ERROR» y no da un total (nunca un número falso).

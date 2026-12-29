@@ -254,6 +254,7 @@ def _render_res_page(item, res, lang, T, title, desc, url, url_es, url_en, ld, s
     <p class="data-note"><a href="{results}">{all}</a></p>
   </section>
 </main>
+<script src="/salidas.js" defer></script>
 </body>
 </html>
 """.format(lang=lang, title=e(title), desc=e(desc), url=e(url), url_es=e(url_es), url_en=e(url_en),
@@ -733,6 +734,10 @@ def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None,
         info = [x for x in info if not x.startswith("🕒")]  # la hora ya va en la franja de datos
         body = _facts(item, pv, lang) + "".join('<p class="data-note">%s</p>' % x for x in info)
         body += "<h2>%s</h2>%s" % (T["previa"], _previa(pv, lang))
+    rf = next((v for v in links.values() if isinstance(v, str) and "atletismorfea.es" in v), None)
+    if rf and item.get("source") == "RFEA" and body_wa is None:  # pruebas del calendario de la RFEA: fuente con enlace
+        body += '<p class="data-note">%s: <a href="%s" target="_blank" rel="noopener">%s</a></p>' % (
+            "Source" if lang == "en" else "Fuente", e(rf), "RFEA calendar" if lang == "en" else "Calendario RFEA")
     vid = _video(links, lang)
     if vid and body_wa is None:  # botón «Streaming» a la retransmisión, justo debajo de la franja de datos
         lk_s = re.compile(r'<a class="ext-link" href="[^"]*" target="_blank" rel="noopener">%s<span class="ext-arrow" aria-hidden="true">↗</span></a>' % re.escape(T["L"]["streaming"]))
@@ -790,6 +795,7 @@ def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None,
     <p class="data-note"><a href="{sec_href}">{all}</a></p>
   </section>
 </main>
+<script src="/salidas.js" defer></script>
 </body>
 </html>
 """.format(sec_href=NAV[lang][2][0] if con_res or pasada else T["comps_href"],

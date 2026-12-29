@@ -35,6 +35,9 @@ export default {
       if (url.pathname.startsWith("/ir/") && request.method === "GET") {
         return await irPatrocinador(url, env, ctx, request);
       }
+      if (url.pathname === "/salida/rfea" && request.method === "POST") {
+        return contarSalida("rfea", url, env, ctx, request);
+      }
       if (!url.pathname.startsWith("/api/")) {
         return json({ ok: true, service: "calledoss-panel" }, 200, cors);
       }
@@ -287,4 +290,21 @@ async function clicsTodos(env) {
     cursor = l.list_complete ? null : l.cursor;
   } while (cursor);
   return out.sort((a, b) => (a.marca + a.dia).localeCompare(b.marca + b.dia));
+}
+
+
+// ---------------------------------------------------------------- clics en enlaces a la RFEA
+// salidas.js avisa con un sendBeacon al pulsar un enlace a atletismorfea.es; aquí se suma 1 en CLICS (rfea|día|competición).
+function contarSalida(marca, url, env, ctx, request) {
+  const comp = (url.searchParams.get("c") || "web").slice(0, 80).replace(/[^a-z0-9-]/gi, "") || "web";
+  const bot = /bot|crawl|spider|preview|facebookexternalhit|slurp/i.test(request.headers.get("User-Agent") || "");
+  if (env.CLICS && !bot) {
+    const dia = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+    const k = `${marca}|${dia}|${comp}`;
+    ctx.waitUntil((async () => {
+      const n = parseInt((await env.CLICS.get(k)) || "0", 10);
+      await env.CLICS.put(k, String(n + 1));
+    })());
+  }
+  return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
 }

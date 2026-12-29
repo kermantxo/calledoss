@@ -182,6 +182,7 @@ window.CALLEDOSS_EN = {
   "Horario por series": "Schedule by heat",
   "pulsa una serie para ver quién corre": "tap a heat to see who runs",
   "Datos:": "Data:",
+  "Calendario RFEA": "RFEA calendar",
   "Clasificación general": "Overall standings",
   "Ver clasificación completa ({n})": "See full standings ({n})",
   "Femenino": "Women",
