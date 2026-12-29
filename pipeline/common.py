@@ -130,6 +130,9 @@ class Http:
         # World Athletics: tampoco se le pide nada desde el 29/12/2026 (decisión de Kerman). Lo internacional se mete a mano.
         if re.match(r"https?://([^/]+\.)?worldathletics\.org(/|$)", url):
             raise requests.HTTPError("World Athletics desactivada: %s" % url)
+        # ChampionChip Norte: su robots.txt prohíbe los programas (solo deja a Google) y bloquea al nuestro (29/12/2026, decisión de Kerman).
+        if re.match(r"https?://([^/]+\.)?ccnorte\.(com|es)(/|$)", url):
+            raise requests.HTTPError("CCNorte desactivada (prohíbe los robots): %s" % url)
         err = None
         for attempt in range(retries + 1):
             self._wait(url)
