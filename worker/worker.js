@@ -337,7 +337,10 @@ async function porraEnviar(request, env, cors) {
   if (b.web) return json({ ok: true }, 200, cors);  // trampa para robots
   const nombre = String(b.nombre || "").trim().replace(/\s+/g, " ").slice(0, 40);
   const correo = String(b.correo || "").trim().toLowerCase().slice(0, 120);
-  const ok3 = (v, lista) => Array.isArray(v) && v.length === 3 && new Set(v).size === 3 && v.every((x) => lista.includes(x));
+  // cada atleta: uno de la lista, o «Otro: <nombre>» si eligió «Otro español / Otra española» y escribió quién
+  const vale = (x, lista) => typeof x === "string" && ((lista.includes(x) && !/^Otr[oa] /.test(x)) || /^Otro: \S.{1,39}$/.test(x));
+  const ok3 = (v, lista) => Array.isArray(v) && v.length === 3 && v.every((x) => vale(x, lista)) &&
+    new Set(v.map((x) => x.replace(/^Otro: /, "").toLowerCase())).size === 3;
   if (nombre.length < 2) return json({ ok: false, error: "Escribe tu nombre." }, 400, cors);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return json({ ok: false, error: "Escribe un correo válido." }, 400, cors);
   if (!ok3(b.masculino, PORRA_M) || !ok3(b.femenino, PORRA_F)) return json({ ok: false, error: "Elige 3 atletas distintos en cada categoría." }, 400, cors);

@@ -692,7 +692,7 @@ def _video(links, lang):
 
 
 # Porras que van dentro de la página de su carrera (id del calendario -> programa de la porra)
-PORRA_COMP = {"rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": "porra-vallecana.js?v=1"}
+PORRA_COMP = {"rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": "porra-vallecana.js?v=2"}
 
 
 def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None, noindex=False):

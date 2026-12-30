@@ -19,8 +19,13 @@
 
   const picks = (cat, lista) => [1, 2, 3].map(i =>
     `<div class="porra-pick"><label class="porra-pos porra-pos-${i}" for="pv-${cat}-${i}">${i}º</label>` +
-    `<select id="pv-${cat}-${i}" data-cat="${cat}" required><option value="">Elige atleta</option>` +
-    lista.map(n => `<option>${esc(n)}</option>`).join('') + '</select></div>').join('');
+    `<div class="porra-pick-col"><select id="pv-${cat}-${i}" data-cat="${cat}" required><option value="">Elige atleta</option>` +
+    lista.map(n => `<option>${esc(n)}</option>`).join('') + '</select>' +
+    `<input type="text" class="porra-otro" id="pv-${cat}-${i}-otro" maxlength="40" placeholder="${cat === 'm' ? '¿Quién? Escribe su nombre' : '¿Quién? Escribe su nombre'}" hidden></div></div>`).join('');
+  const esOtro = v => /^Otr[oa] español/.test(v);
+  // «Otro español: X» se guarda como «Otro: X»; para enseñar y puntuar vale solo el nombre
+  const limpio = v => String(v || '').replace(/^Otro: /, '');
+  const norm = v => limpio(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
   box.innerHTML = `
   <h2>Porra Vallecana</h2>
@@ -52,8 +57,12 @@
   const sels = cat => Array.from(form.querySelectorAll(`select[data-cat="${cat}"]`));
   ['m', 'f'].forEach(cat => sels(cat).forEach(s => s.addEventListener('change', () => {
     const v = sels(cat).map(x => x.value);
-    sels(cat).forEach(x => Array.from(x.options).forEach(o => { o.disabled = !!o.value && o.value !== x.value && v.includes(o.value); }));
+    sels(cat).forEach(x => Array.from(x.options).forEach(o => { o.disabled = !!o.value && !esOtro(o.value) && o.value !== x.value && v.includes(o.value); }));
+    const inp = $(s.id + '-otro');
+    inp.hidden = !esOtro(s.value);
+    if(!inp.hidden) inp.focus();
   })));
+  const valor = s => esOtro(s.value) ? ($(s.id + '-otro').value.trim() ? 'Otro: ' + $(s.id + '-otro').value.trim().replace(/\s+/g, ' ') : '?') : s.value;
 
   function aviso(t, tipo){ const a = $('pvAviso'); a.textContent = t; a.className = 'porra-aviso' + (tipo ? ' is-' + tipo : ''); a.hidden = !t; }
   function err(t){ $('pvError').textContent = t || ''; $('pvError').hidden = !t; }
@@ -63,11 +72,12 @@
     ev.preventDefault(); err('');
     if(!abierta()){ cerrar(); return; }
     const nombre = $('pvNombre').value.trim(), correo = $('pvCorreo').value.trim();
-    const m = sels('m').map(s => s.value), f = sels('f').map(s => s.value);
+    const m = sels('m').map(valor), f = sels('f').map(valor);
     if(nombre.length < 2) return err('Escribe tu nombre o un apodo.');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return err('Escribe un correo válido, por ejemplo nombre@correo.com.');
     if(m.some(x => !x) || f.some(x => !x)) return err('Elige un atleta para el 1º, el 2º y el 3º en masculino y en femenino.');
-    if(new Set(m).size < 3 || new Set(f).size < 3) return err('No puedes repetir atleta.');
+    if(m.includes('?') || f.includes('?')) return err('Escribe el nombre del atleta que eliges como «Otro español» u «Otra española».');
+    if(new Set(m.map(norm)).size < 3 || new Set(f.map(norm)).size < 3) return err('No puedes repetir atleta.');
     if(!$('pvConsent').checked) return err('Tienes que aceptar el uso del correo para participar.');
     const btn = $('pvEnviar'); btn.disabled = true; btn.textContent = 'Enviando…';
     try{
@@ -82,7 +92,8 @@
 
   function puntos(elegidos, podio){
     if(!podio) return 0;
-    return elegidos.reduce((n, a, i) => n + (podio[i] === a ? 3 : podio.includes(a) ? 1 : 0), 0);
+    const P = podio.map(norm);
+    return elegidos.reduce((n, a, i) => n + (P[i] === norm(a) ? 3 : P.includes(norm(a)) ? 1 : 0), 0);
   }
   async function cargar(){
     let d;
@@ -99,7 +110,7 @@
         `<div class="porra-res-col"><h3>${t}</h3><ol>${(l || []).map(n => `<li>${esc(n)}</li>`).join('')}</ol></div>`).join('') +
       `</div>${res.fuente ? `<p class="porra-nota">Fuente: ${esc(res.fuente)}</p>` : ''}`;
     html += '<ol class="porra-lista-part">' + filas.map(p =>
-      `<li><b>${esc(p.nombre)}</b>${p.pts != null ? ` · <b>${p.pts} pts</b>` : ''}<span>♂ ${p.masculino.map(esc).join(', ')} · ♀ ${p.femenino.map(esc).join(', ')}</span></li>`).join('') + '</ol>';
+      `<li><b>${esc(p.nombre)}</b>${p.pts != null ? ` · <b>${p.pts} pts</b>` : ''}<span>♂ ${p.masculino.map(x => esc(limpio(x))).join(', ')} · ♀ ${p.femenino.map(x => esc(limpio(x))).join(', ')}</span></li>`).join('') + '</ol>';
     $('pvResBody').innerHTML = html;
     $('pvRes').hidden = false;
   }

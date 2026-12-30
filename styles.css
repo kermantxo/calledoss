@@ -1444,3 +1444,6 @@ a.cal-card{text-decoration:none;color:inherit;}
 .porra-comp > h2{font-size:clamp(40px,8vw,60px);line-height:0.95;color:var(--ink);margin-bottom:12px;}
 .porra-lista-part{list-style:decimal;padding-left:26px;display:grid;gap:8px;margin-top:12px;font-size:17px;}
 .porra-lista-part span{display:block;color:var(--gray);font-size:15px;line-height:1.35;}
+.porra-pick-col{flex:1;display:grid;gap:8px;min-width:0;}
+.porra-otro{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:17px;background:var(--card);}
+.porra-otro[hidden]{display:none;}
