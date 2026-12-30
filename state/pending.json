@@ -51,17 +51,17 @@
  },
  "rfea-2026-12-20-47-edicion-media-maraton-sevilla-los-palacios": {
   "since": "2026-12-20",
-  "tries": 15,
+  "tries": 16,
   "last": "2026-12-30"
  },
  "rfea-2026-12-20-lxii-urbana-internacional-iurreta-10k": {
   "since": "2026-12-20",
-  "tries": 15,
+  "tries": 16,
   "last": "2026-12-30"
  },
  "manual-2026-12-20-xxxi-carrera-de-navidad-de-pielagos": {
   "since": "2026-12-20",
-  "tries": 14,
+  "tries": 15,
   "last": "2026-12-30"
  },
  "avaibook-xi-carrera-popular-navibuena-campaspero": {
@@ -76,7 +76,7 @@
  },
  "rfea-2026-12-27-xxix-san-silvestre-popular-ciudad-de-leon-2026": {
   "since": "2026-12-27",
-  "tries": 8,
+  "tries": 9,
   "last": "2026-12-30"
  }
 }
