@@ -9335,5 +9335,249 @@
     "note": "Atleta confirmada: plusmarquista mundial de 3000 m obstáculos; debuta en la carrera"
    }
   ]
+ },
+ "rfea-2026-12-31-b100-cursa-dels-nassos": {
+  "_fuente": "Lista internacional publicada por InfoAtletismo (@Atletismo24h) en X, 30/12/2026 (https://x.com/Atletismo24h/status/2138318801225540024), puesta por indicación de Kerman (31/12/2026). «(Debut)» en la lista = sin marca en 5K.",
+  "solo_anunciados": true,
+  "atletas": [
+   {
+    "name": "Jose Carlos Pinto",
+    "sex": "M",
+    "nat": "POR",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:10 en 5K"
+   },
+   {
+    "name": "Sewmehon Anteneh",
+    "sex": "M",
+    "nat": "ETH",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:24 en 5K"
+   },
+   {
+    "name": "Ybeltal Gashahun",
+    "sex": "M",
+    "nat": "ETH",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:25 en 5K"
+   },
+   {
+    "name": "Abdessamad Oukhelfen",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:27 en 5K"
+   },
+   {
+    "name": "Scott Beattie",
+    "sex": "M",
+    "nat": "GBR",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:32 en 5K"
+   },
+   {
+    "name": "Anas Lagity Chaoudar",
+    "sex": "M",
+    "nat": "FRA",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:33 en 5K"
+   },
+   {
+    "name": "Alois Abraham",
+    "sex": "M",
+    "nat": "FRA",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:38 en 5K"
+   },
+   {
+    "name": "Joel Ibler Lilleso",
+    "sex": "M",
+    "nat": "DEN",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:38 en 5K"
+   },
+   {
+    "name": "Simon Sundstrom",
+    "sex": "M",
+    "nat": "SWE",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:40 en 5K"
+   },
+   {
+    "name": "Alex Salas",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:43 en 5K"
+   },
+   {
+    "name": "Baptiste Guyon",
+    "sex": "M",
+    "nat": "FRA",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:45 en 5K"
+   },
+   {
+    "name": "Pol Espinosa",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 13:58 en 5K"
+   },
+   {
+    "name": "Ismail Atriki",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 14:01 en 5K"
+   },
+   {
+    "name": "Yahya Aouina",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 14:08 en 5K"
+   },
+   {
+    "name": "Guillem Cuartero",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: 14:11 en 5K"
+   },
+   {
+    "name": "Pietro Arese",
+    "sex": "M",
+    "nat": "ITA",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: debuta en 5K"
+   },
+   {
+    "name": "Samuel Chapple",
+    "sex": "M",
+    "nat": "NED",
+    "event": "5 km masculino",
+    "note": "En la lista internacional: debuta en 5K"
+   },
+   {
+    "name": "Marta Alemayo",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 14:15 en 5K"
+   },
+   {
+    "name": "Caroline Nyaga",
+    "sex": "F",
+    "nat": "KEN",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 14:19 en 5K"
+   },
+   {
+    "name": "Likina Amebaw",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 14:23 en 5K"
+   },
+   {
+    "name": "Yenenesh Shimket",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 14:24 en 5K"
+   },
+   {
+    "name": "Purity Gitonga",
+    "sex": "F",
+    "nat": "KEN",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 14:41 en 5K"
+   },
+   {
+    "name": "Melak Muleta",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 14:57 en 5K"
+   },
+   {
+    "name": "Agathe Guillemot",
+    "sex": "F",
+    "nat": "FRA",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 15:04 en 5K"
+   },
+   {
+    "name": "Patricia Silva",
+    "sex": "F",
+    "nat": "POR",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 15:20 en 5K"
+   },
+   {
+    "name": "Deborah Chemutai",
+    "sex": "F",
+    "nat": "KEN",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 15:28 en 5K"
+   },
+   {
+    "name": "Anna Torras",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 16:28 en 5K"
+   },
+   {
+    "name": "Elia Saura",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 16:47 en 5K"
+   },
+   {
+    "name": "Marina Guerrero",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: 17:49 en 5K"
+   },
+   {
+    "name": "Sarah Madeleine",
+    "sex": "F",
+    "nat": "FRA",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: debuta en 5K"
+   },
+   {
+    "name": "Joselyn Brea",
+    "sex": "F",
+    "nat": "VEN",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: debuta en 5K"
+   },
+   {
+    "name": "Mastawal Mehabaw",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: debuta en 5K"
+   },
+   {
+    "name": "Nelly Jepkosgei",
+    "sex": "F",
+    "nat": "BRN",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: debuta en 5K"
+   },
+   {
+    "name": "Clara Las Heras",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "5 km femenino",
+    "note": "En la lista internacional: debuta en 5K"
+   }
+  ]
  }
 }

@@ -5191,5 +5191,30 @@
     ]
    }
   ]
+ },
+ "rfea-2026-12-31-b100-cursa-dels-nassos": {
+  "_fuente_horario": "InfoAtletismo (@Atletismo24h), 30/12/2026",
+  "time": "16:10",
+  "time_end": "17:15",
+  "schedule": [
+   {
+    "d": "2026-12-31",
+    "t": "16:10",
+    "e": "5K Internacional masculino",
+    "r": "5 km"
+   },
+   {
+    "d": "2026-12-31",
+    "t": "16:20",
+    "e": "5K Internacional femenino",
+    "r": "5 km"
+   },
+   {
+    "d": "2026-12-31",
+    "t": "17:15",
+    "e": "10K Popular",
+    "r": "10 km"
+   }
+  ]
  }
 }
