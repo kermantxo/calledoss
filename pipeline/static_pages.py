@@ -691,6 +691,10 @@ def _video(links, lang):
             '<span class="ext-arrow" aria-hidden="true">↗</span></a></div>' % (e(u), lab))
 
 
+# Porras que van dentro de la página de su carrera (id del calendario -> programa de la porra)
+PORRA_COMP = {"rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": "porra-vallecana.js?v=1"}
+
+
 def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None, noindex=False):
     T, R = CTXT[lang], TXT[lang]
     name, date = item["name"], item["date"]
@@ -744,6 +748,8 @@ def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None,
         body = lk_s.sub("", body)
         k = body.find('<p class="data-note">')
         body = body[:k] + vid + body[k:] if k >= 0 else vid + body
+    if item["id"] in PORRA_COMP and lang == "es" and body_wa is None:  # porra dentro de la página, debajo de los inscritos
+        body += '<div id="porraVallecana" class="porra porra-comp"></div><script src="/%s" defer></script>' % PORRA_COMP[item["id"]]
     spon = _sponsor(item["id"], lang)
     if spon:  # banner del patrocinador, justo debajo de la franja de datos
         k = body.find('<p class="data-note">')

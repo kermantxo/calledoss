@@ -29,7 +29,7 @@ out = wr("key", "list")
 m = re.search(r"\[.*\]", out or "", re.S)
 if not m:
     print("ERROR: Cloudflare no responde"); sys.exit(1)
-keys = [k["name"] for k in json.loads(m.group(0))]
+keys = [k["name"] for k in json.loads(m.group(0)) if not k["name"].startswith("porra:")]  # las porras van aparte
 tot, marca = {}, {}
 for k in keys:
     v = wr("key", "get", k)

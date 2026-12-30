@@ -14,6 +14,7 @@
 //
 // 4. Contador de clics de los banners de patrocinadores: GET /ir/<marca>?c=<competición> suma un clic
 //    (KV «CLICS», clave marca|día|competición) y lleva a la web de la marca con ?utm_source=calledoss.
+//    (Las claves «porra:…» del mismo almacén son de la Porra Vallecana: ver más abajo.)
 //    Las marcas y sus webs salen de https://calledoss.com/patrocinios.json. GET /api/clics (con clave) da los totales.
 //
 // Secretos (wrangler secret put ...): PANEL_PASSWORD, GITHUB_TOKEN
@@ -37,6 +38,10 @@ export default {
       }
       if (url.pathname === "/salida/rfea" && request.method === "POST") {
         return contarSalida("rfea", url, env, ctx, request);
+      }
+      if (url.pathname === "/porra/vallecana") {
+        if (request.method === "POST") return await porraEnviar(request, env, cors);
+        if (request.method === "GET") return await porraLista(env, cors);
       }
       if (!url.pathname.startsWith("/api/")) {
         return json({ ok: true, service: "calledoss-panel" }, 200, cors);
@@ -284,6 +289,7 @@ async function clicsTodos(env) {
   do {
     const l = await env.CLICS.list({ cursor });
     for (const k of l.keys) {
+      if (k.name.startsWith("porra:")) continue;  // las porras van en el mismo almacén
       const [marca, dia, comp] = k.name.split("|");
       out.push({ marca, dia, comp, n: parseInt((await env.CLICS.get(k.name)) || "0", 10) });
     }
@@ -307,4 +313,56 @@ function contarSalida(marca, url, env, ctx, request) {
     })());
   }
   return new Response(null, { status: 204, headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
+}
+
+
+// ---------------------------------------------------------------- Porra Vallecana 2026 (página de la carrera)
+// POST /porra/vallecana {nombre, correo, masculino:[3], femenino:[3], consentimiento, web}: una porra por correo,
+// en KV CLICS clave porra:vallecana:<sha256 del correo>. Se cierra el 31/12/2026 a las 19:50 (Madrid).
+// GET /porra/vallecana: participantes (nombre, elección y hora; nunca el correo) y resultados oficiales
+// (clave porra:vallecana:resultados = {"masculino":[3],"femenino":[3],"fuente":"..."}, se pone a mano).
+const PORRA_CIERRE = Date.parse("2026-12-31T19:50:00+01:00");
+const PORRA_M = ["Jesús Ramos", "Aarón Las Heras", "Yago Rojo", "Fernando Carro", "Jorge González", "Jorge Blanco",
+  "Daniel Mateo", "Sergio Paniagua", "Alejandro Quijada", "Ramón Rodríguez", "Otro español"];
+const PORRA_F = ["Marta García", "Laura Luengo", "Clara Viñaras", "Laura Priego", "Lucía Rodríguez", "Azucena Díaz", "Otra española"];
+
+async function sha(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+async function porraEnviar(request, env, cors) {
+  const b = await request.json().catch(() => ({}));
+  if (Date.now() >= PORRA_CIERRE) return json({ ok: false, error: "La porra ya está cerrada." }, 400, cors);
+  if (b.web) return json({ ok: true }, 200, cors);  // trampa para robots
+  const nombre = String(b.nombre || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  const correo = String(b.correo || "").trim().toLowerCase().slice(0, 120);
+  const ok3 = (v, lista) => Array.isArray(v) && v.length === 3 && new Set(v).size === 3 && v.every((x) => lista.includes(x));
+  if (nombre.length < 2) return json({ ok: false, error: "Escribe tu nombre." }, 400, cors);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return json({ ok: false, error: "Escribe un correo válido." }, 400, cors);
+  if (!ok3(b.masculino, PORRA_M) || !ok3(b.femenino, PORRA_F)) return json({ ok: false, error: "Elige 3 atletas distintos en cada categoría." }, 400, cors);
+  if (b.consentimiento !== true) return json({ ok: false, error: "Tienes que aceptar el uso del correo." }, 400, cors);
+  const k = "porra:vallecana:" + (await sha(correo));
+  if (await env.CLICS.get(k)) return json({ ok: false, error: "Ya hay una porra con ese correo. Solo se puede participar una vez." }, 409, cors);
+  const reg = { nombre, correo, masculino: b.masculino, femenino: b.femenino, hora: new Date().toISOString() };
+  await env.CLICS.put(k, JSON.stringify(reg));
+  return json({ ok: true, hora: reg.hora }, 200, cors);
+}
+
+async function porraLista(env, cors) {
+  const out = [];
+  let cursor;
+  do {
+    const l = await env.CLICS.list({ prefix: "porra:vallecana:", cursor });
+    for (const k of l.keys) {
+      if (k.name.endsWith(":resultados")) continue;
+      const r = JSON.parse((await env.CLICS.get(k.name)) || "null");
+      if (r) out.push({ nombre: r.nombre, masculino: r.masculino, femenino: r.femenino, hora: r.hora });
+    }
+    cursor = l.list_complete ? null : l.cursor;
+  } while (cursor);
+  out.sort((a, b) => a.hora.localeCompare(b.hora));
+  const res = JSON.parse((await env.CLICS.get("porra:vallecana:resultados")) || "null");
+  return json({ ok: true, cierre: new Date(PORRA_CIERRE).toISOString(), participantes: out, resultados: res },
+    200, { ...cors, "Cache-Control": "no-store" });
 }
