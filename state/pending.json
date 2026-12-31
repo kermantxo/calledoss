@@ -49,21 +49,6 @@
   "tries": 1,
   "last": "2026-12-06"
  },
- "rfea-2026-12-20-47-edicion-media-maraton-sevilla-los-palacios": {
-  "since": "2026-12-20",
-  "tries": 16,
-  "last": "2026-12-30"
- },
- "rfea-2026-12-20-lxii-urbana-internacional-iurreta-10k": {
-  "since": "2026-12-20",
-  "tries": 16,
-  "last": "2026-12-30"
- },
- "manual-2026-12-20-xxxi-carrera-de-navidad-de-pielagos": {
-  "since": "2026-12-20",
-  "tries": 15,
-  "last": "2026-12-30"
- },
  "avaibook-xi-carrera-popular-navibuena-campaspero": {
   "since": "2026-12-24",
   "tries": 10,
@@ -76,7 +61,107 @@
  },
  "rfea-2026-12-27-xxix-san-silvestre-popular-ciudad-de-leon-2026": {
   "since": "2026-12-27",
-  "tries": 9,
-  "last": "2026-12-30"
+  "tries": 10,
+  "last": "2026-12-31"
+ },
+ "avaibook-17o-quedada-runera-portillo": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "manual-2026-12-31-san-silvestre-donostiarra": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "avaibook-42o-cross-rondilla-las-12-uvas": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "avaibook-45-san-silvestre-promueve-palencia": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "rfea-2026-12-31-5k-san-silvestre-ciudad-de-albacete-2026": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "rfea-2026-12-31-b100-cursa-dels-nassos": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "rfea-2026-12-31-lvi-circuito-noche-vieja-memorial-ramon-gil": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "cronomancha-pavo-cuenca-2025-1600-infantil": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "cronomancha-pavo-cuenca-2026-1630-7km": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "cronomancha-s-silvestre-camp-criptana-26-absoluta": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "cronomancha-san-silvestre-membrilla-manga-1-2026": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "rfea-2026-12-31-san-silbestre-beasain-2026": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "rfea-2026-12-31-san-silvestre-eldense": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "rfea-2026-12-31-san-silvestre-de-las-palmas-de-gran-canaria-2026": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "avaibook-v-san-silvestre-villareja": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "avaibook-xi-san-silvestre-toresana": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "rfea-2026-12-31-xl-san-silvestre-internacional-crevillentina-2026": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "avaibook-xvi-san-silvestre-santibanez-de-vidriales": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "avaibook-xx-san-silvestre-arevalense-memorial-noemi-saez-diaz": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
  }
 }
