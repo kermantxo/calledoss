@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "generated": "2026-12-31T13:31:01+01:00",
+ "generated": "2026-12-31T19:07:10+01:00",
  "active_day": true,
  "windows": [
   {
@@ -131,6 +131,23 @@
    "links": {
     "info": "https://atletismorfea.es/calendario/campeonato/b100-cursa-dels-nassos",
     "web": "https://www.cursadenassos.barcelona"
+   }
+  },
+  {
+   "id": "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana",
+   "name": "San Silvestre Vallecana Popular",
+   "place": "Madrid",
+   "source": "Manual",
+   "start": "2026-12-31T18:55:00+01:00",
+   "end": "2027-01-01T01:55:00+01:00",
+   "first": "19:55",
+   "last": null,
+   "schedule_known": true,
+   "poll": true,
+   "intl": false,
+   "links": {
+    "info": "https://atletismorfea.es/calendario/campeonato/lxii-nationale-nederlanden-san-silvestre-vallecana",
+    "web": "https://www.sansilvestrevallecana.com"
    }
   },
   {
@@ -316,23 +333,6 @@
    "links": {
     "inscritos": "https://inscripciones.runvasport.es/inscripcion/xx-san-silvestre-arevalense-memorial-noemi-saez-diaz/",
     "resultados": "https://www.avaibooksports.com/inscripcion/xx-san-silvestre-arevalense-memorial-noemi-saez-diaz/clasificaciones/"
-   }
-  },
-  {
-   "id": "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana",
-   "name": "LXII Nationale - Nederlanden San Silvestre Vallecana",
-   "place": "Madrid",
-   "source": "RFEA",
-   "start": "2026-12-31T18:55:00+01:00",
-   "end": "2027-01-01T01:55:00+01:00",
-   "first": "19:55",
-   "last": null,
-   "schedule_known": true,
-   "poll": false,
-   "intl": false,
-   "links": {
-    "info": "https://atletismorfea.es/calendario/campeonato/lxii-nationale-nederlanden-san-silvestre-vallecana",
-    "web": "https://www.sansilvestrevallecana.com"
    }
   }
  ]
