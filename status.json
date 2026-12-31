@@ -692,5 +692,5 @@
    "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 222, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/wa_mundo.py\", line 97, in resultados\n    docs = [x for x in W.competitions(http, \"results\", t.replace(month=1, day=1).isoformat(), t.isoformat())\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/worldathletics.py\", line 53, in competitions\n    d = http.get(API, params=params, headers={\"Accept\": \"application/json\"}).json()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: World Athletics desactivada: https://www.worldathletics.org/en/api/competitions\n"
   }
  ],
- "updated": "2026-12-31T01:16:01+01:00"
+ "updated": "2026-12-31T01:17:21+01:00"
 }
