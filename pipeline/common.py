@@ -192,6 +192,7 @@ def save_json(name, data, compact=False):
             old = f.read()
     if old == text:
         return False
+    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(text)

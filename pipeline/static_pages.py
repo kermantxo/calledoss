@@ -730,9 +730,11 @@ def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None,
         if tl:  # por series (como la previa) y debajo la clasificación general
             general = '<h2 class="res-general">%s</h2>%s' % (T["general"], general)
         body = _facts(item, None, lang) + '<p class="data-note">🏁 <b>%s</b> · %s</p>%s%s%s%s' % (TXT[lang]["results"], source, note, esp_block, tl, general)
-        if links.get("completa"):  # solo se enseña el podio: botón a la clasificación entera del cronometrador
-            body += '<p class="data-note"><a class="ext-link" href="%s" target="_blank" rel="noopener">%s<span class="ext-arrow" aria-hidden="true">↗</span></a></p>' % (
-                e(links["completa"]), "See the full results" if lang == "en" else "Ver la clasificación completa")
+        if links.get("completa"):  # solo se enseña el podio: la clasificación entera, dentro de la página (clasificacion.js)
+            body += ('<details class="clasif-completa" data-id="%s"><summary>%s</summary><div class="clasif-body">%s</div></details>'
+                     '<script src="/clasificacion.js?v=1" defer></script>') % (
+                e(item["id"]), "See the full results" if lang == "en" else "Ver la clasificación completa",
+                "Loading…" if lang == "en" else "Cargando…")
         if lk:
             body += '<p class="data-note">%s</p>' % lk
     else:

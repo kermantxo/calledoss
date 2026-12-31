@@ -15,7 +15,7 @@ import html
 import re
 from urllib.parse import urljoin
 
-from ..common import clean, norm
+from ..common import clean, norm, save_json, iso_now
 
 TOP = 10  # filas por prueba y sexo que se guardan en las carreras multitudinarias (Behobia, maratones...)
 COMPLETA = 500  # hasta tantos llegados por prueba y sexo se guarda la clasificación entera (Berango, Higuero)
@@ -39,12 +39,12 @@ def _nice(name):
     return " ".join(w.capitalize() if w.isupper() or w.islower() else w for w in name.split())
 
 
-def _split_sex(rows, name):
+def _split_sex(rows, name, cut=True):
     out = []
     for sx in ("M", "F"):
         lst = [r for r in rows if r.get("sex") == sx]
         if lst:
-            out.append({"name": name, "sex": sx, "rows": [dict(r, pos=str(i + 1)) for i, r in enumerate(_cut(lst))],
+            out.append({"name": name, "sex": sx, "rows": [dict(r, pos=str(i + 1)) for i, r in enumerate(_cut(lst) if cut else lst)],
                         "finished": len(lst)})
     return out
 
@@ -59,7 +59,7 @@ def irteerak(http, slug, name="Carrera"):
     return irteerak_state(http, slug, name)[0]
 
 
-def irteerak_state(http, slug, name="Carrera"):
+def irteerak_state(http, slug, name="Carrera", cut=True):
     """(pruebas, en_carrera): en_carrera = corredores con estado «en carrera» (1)."""
     d = http.get("%s/api/results/%s" % (IRT, slug), timeout=30).json()
     types, names = d.get("colTypes") or [], d.get("colNames") or []
@@ -75,7 +75,7 @@ def irteerak_state(http, slug, name="Carrera"):
         rows.append({"name": _nice(r[idx.get("name", 1)]), "sex": (r[idx["sex"]] or "").upper()[:1] if "sex" in idx else "",
                      "club": r[idx["location"]] if "location" in idx else "", "mark": t, "bib": r[idx.get("bib", 0)]})
     rows.sort(key=lambda x: _secs(x["mark"]))
-    return _split_sex(rows, name), running
+    return _split_sex(rows, name, cut), running
 
 
 def _secs(t):
@@ -520,8 +520,13 @@ def poll(http, lv, it):
     kind = lv.get("kind")
     name = lv.get("name") or "Carrera"
     if kind == "irteerak":
-        evs, running = irteerak_state(http, lv["slug"], name)
-        if lv.get("top"):  # solo los primeros (p. ej. el podio, con «Ver la clasificación completa» en la página)
+        evs, running = irteerak_state(http, lv["slug"], name, cut=not lv.get("top"))
+        if lv.get("top") and evs:
+            # en la página solo el podio; la clasificación entera va a completa/<id>.json y la página la
+            # enseña dentro de Calledoss en el desplegable «Ver la clasificación completa» (clasificacion.js)
+            save_json("completa/%s.json" % it["id"], {"name": it.get("name"), "updated": iso_now(), "final": running == 0,
+                      "events": [{"sex": e["sex"], "rows": [{k: r.get(k) for k in ("pos", "name", "club", "mark")} for r in e["rows"]]} for e in evs]},
+                      compact=True)
             evs = [dict(e, rows=e["rows"][:lv["top"]]) for e in evs]
         return (evs, bool(evs) and running == 0, "irteerak (cronometraje oficial)",
                 "%s/results.html?id=%s" % (IRT, lv["slug"])) if evs else None

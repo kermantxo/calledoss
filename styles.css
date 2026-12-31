@@ -1447,3 +1447,15 @@ a.cal-card{text-decoration:none;color:inherit;}
 .porra-pick-col{flex:1;display:grid;gap:8px;min-width:0;}
 .porra-otro{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:17px;background:var(--card);}
 .porra-otro[hidden]{display:none;}
+
+/* Clasificación completa desplegable (página de resultados que solo enseña el podio) */
+.clasif-completa{margin:18px 0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);}
+.clasif-completa summary{cursor:pointer;padding:14px 16px;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.04em;color:var(--ink);}
+.clasif-body{padding:0 16px 16px;}
+.clasif-buscar{width:100%;min-height:48px;padding:10px 14px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:10px;margin-bottom:10px;}
+.clasif-body h3{font-size:26px;margin:14px 0 6px;}
+.clasif-tabla{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px;}
+.clasif-tabla table{width:100%;border-collapse:collapse;font-size:15px;}
+.clasif-tabla th,.clasif-tabla td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);}
+.clasif-tabla th{position:sticky;top:0;background:var(--bg-elevated);}
+.clasif-tabla tr[hidden]{display:none;}
