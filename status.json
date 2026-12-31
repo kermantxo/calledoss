@@ -180,16 +180,23 @@
   },
   "espanoles_hoy": {
    "label": "World Athletics · españoles que compiten hoy",
-   "last_run": "2026-12-31T16:58:13+01:00",
+   "last_run": "2026-12-31T17:01:26+01:00",
    "ok": false,
    "last_ok": "2026-12-29T03:55:43+01:00",
-   "fails_in_a_row": 209,
+   "fails_in_a_row": 210,
    "last_count": 0,
    "last_error": "HTTPError: World Athletics desactivada: https://www.worldathletics.org/en/api/competitions",
-   "last_error_at": "2026-12-31T16:58:13+01:00"
+   "last_error_at": "2026-12-31T17:01:26+01:00"
   }
  },
  "log": [
+  {
+   "at": "2026-12-31T17:01:26+01:00",
+   "level": "error",
+   "source": "espanoles_hoy",
+   "msg": "HTTPError: World Athletics desactivada: https://www.worldathletics.org/en/api/competitions",
+   "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 223, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/wa_mundo.py\", line 165, in espanoles_hoy\n    docs = W.competitions(http, \"custom\", hoy, hoy)  # las que se disputan hoy (y las empezadas estos días)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/worldathletics.py\", line 53, in competitions\n    d = http.get(API, params=params, headers={\"Accept\": \"application/json\"}).json()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: World Athletics desactivada: https://www.worldathletics.org/en/api/competitions\n"
+  },
   {
    "at": "2026-12-31T16:58:13+01:00",
    "level": "error",
@@ -738,13 +745,7 @@
    "source": "rfea_results",
    "msg": "HTTPError: RFEA desactivada (bloquea al programa): https://atletismorfea.es/atletismo-plus/categoria/resultados",
    "detail": "Traceback (most recent call last):\n  File \"/home/runner/work/calledoss/calledoss/pipeline/common.py\", line 223, in run\n    result = fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/results.py\", line 262, in rfea_pdf_index\n    for link in rfea.results_index(http):\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/calledoss/calledoss/pipeline/sources/rfea.py\", line 239, in results_index\n    soup = BeautifulSoup(http.get(url).text, \"lxml\")\n                         ^^^^^^^^^^^^^\nrequests.exceptions.HTTPError: RFEA desactivada (bloquea al programa): https://atletismorfea.es/atletismo-plus/categoria/resultados\n"
-  },
-  {
-   "at": "2026-12-31T13:24:14+01:00",
-   "level": "warning",
-   "source": "rfea_detail",
-   "msg": "No pude leer la ficha https://atletismorfea.es/calendario/campeonato/maraton-bp-castellon-4: RFEA desactivada (bloquea al programa): https://atletismorfea.es/calendario/campeonato/maraton-bp-castellon-4"
   }
  ],
- "updated": "2026-12-31T16:58:13+01:00"
+ "updated": "2026-12-31T17:01:26+01:00"
 }
