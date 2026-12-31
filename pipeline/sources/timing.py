@@ -72,7 +72,9 @@ def irteerak_state(http, slug, name="Carrera", cut=True):
         t = r[finish] if finish is not None and finish < len(r) else ""
         if status != "0" or not t:
             continue  # aún en carrera, retirado o sin tiempo de llegada
-        rows.append({"name": _nice(r[idx.get("name", 1)]), "sex": (r[idx["sex"]] or "").upper()[:1] if "sex" in idx else "",
+        t = re.sub(r"^\(\d+\)\s*", "", str(t)).strip()  # «(1) 0:22:41»: el puesto general va delante
+        t = re.sub(r"^0:(?=\d\d:)", "", t)  # 0:22:41 -> 22:41
+        rows.append({"name": re.sub(r"\s*\*\s*", " ", _nice(r[idx.get("name", 1)])).strip(), "sex": (r[idx["sex"]] or "").upper()[:1] if "sex" in idx else "",
                      "club": r[idx["location"]] if "location" in idx else "", "mark": t, "bib": r[idx.get("bib", 0)]})
     rows.sort(key=lambda x: _secs(x["mark"]))
     return _split_sex(rows, name, cut), running
