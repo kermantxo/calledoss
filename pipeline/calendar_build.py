@@ -151,8 +151,13 @@ def merge(lists):
             if not it.get("date"):
                 continue
             match = None
+            if it.get("separada"):  # añadida a mano para que vaya aparte (p. ej. la Popular de la Vallecana)
+                it = dict(it)
+                it["sources"] = [it["source"]]
+                items.append(it)
+                continue
             for cur in items:
-                if _overlaps(cur, it) and similar(cur["name"], it["name"]):
+                if not cur.get("separada") and _overlaps(cur, it) and similar(cur["name"], it["name"]):
                     match = cur
                     break
             if not match and {it.get("source"), "x"} and it.get("source") in ("RFEA", "World Athletics"):
@@ -227,6 +232,8 @@ def manual_items():
             "time": m.get("time") or None, "time_end": m.get("time_end") or None,
             "links": links, "live": live, "manual": True,
         })
+        if m.get("separada"):
+            out[-1]["separada"] = True
     return out
 
 
