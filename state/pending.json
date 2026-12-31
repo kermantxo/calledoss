@@ -61,7 +61,7 @@
  },
  "rfea-2026-12-27-xxix-san-silvestre-popular-ciudad-de-leon-2026": {
   "since": "2026-12-27",
-  "tries": 10,
+  "tries": 11,
   "last": "2026-12-31"
  },
  "avaibook-17o-quedada-runera-portillo": {
@@ -71,52 +71,42 @@
  },
  "manual-2026-12-31-san-silvestre-donostiarra": {
   "since": "2026-12-31",
-  "tries": 1,
-  "last": "2026-12-31"
- },
- "avaibook-42o-cross-rondilla-las-12-uvas": {
-  "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "avaibook-45-san-silvestre-promueve-palencia": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-5k-san-silvestre-ciudad-de-albacete-2026": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-b100-cursa-dels-nassos": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-lvi-circuito-noche-vieja-memorial-ramon-gil": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "cronomancha-pavo-cuenca-2025-1600-infantil": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "cronomancha-pavo-cuenca-2026-1630-7km": {
   "since": "2026-12-31",
-  "tries": 1,
-  "last": "2026-12-31"
- },
- "cronomancha-s-silvestre-camp-criptana-26-absoluta": {
-  "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "cronomancha-san-silvestre-membrilla-manga-1-2026": {
@@ -126,32 +116,27 @@
  },
  "rfea-2026-12-31-san-silbestre-beasain-2026": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-san-silvestre-eldense": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-san-silvestre-de-las-palmas-de-gran-canaria-2026": {
   "since": "2026-12-31",
-  "tries": 1,
-  "last": "2026-12-31"
- },
- "avaibook-v-san-silvestre-villareja": {
-  "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "avaibook-xi-san-silvestre-toresana": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-xl-san-silvestre-internacional-crevillentina-2026": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  },
  "avaibook-xvi-san-silvestre-santibanez-de-vidriales": {
@@ -160,6 +145,21 @@
   "last": "2026-12-31"
  },
  "avaibook-xx-san-silvestre-arevalense-memorial-noemi-saez-diaz": {
+  "since": "2026-12-31",
+  "tries": 2,
+  "last": "2026-12-31"
+ },
+ "cronomancha-pavo-cuenca-2025-1600-pre-b-y-benjamin": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "cronomancha-san-silvestre-membrilla-abs-mas-2026": {
+  "since": "2026-12-31",
+  "tries": 1,
+  "last": "2026-12-31"
+ },
+ "cronomancha-san-silvestre-mesena-26-53-km": {
   "since": "2026-12-31",
   "tries": 1,
   "last": "2026-12-31"

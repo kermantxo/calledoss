@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "generated": "2026-12-31T01:39:16+01:00",
+ "generated": "2026-12-31T13:31:01+01:00",
  "active_day": true,
  "windows": [
   {
@@ -17,6 +17,22 @@
    "intl": false,
    "links": {
     "resultados": "https://resultados-app.cronomancha.com/results/pavo-cuenca-2025-1600-infantil"
+   }
+  },
+  {
+   "id": "cronomancha-pavo-cuenca-2025-1600-pre-b-y-benjamin",
+   "name": "PAVO CUENCA 2025 - 16:00 - PRE B Y BENJAMIN",
+   "place": "",
+   "source": "Cronomancha",
+   "start": "2026-12-31T07:00:00+01:00",
+   "end": "2026-12-31T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": true,
+   "intl": false,
+   "links": {
+    "resultados": "https://resultados-app.cronomancha.com/results/pavo-cuenca-2025-1600-pre-b-y-benjamin"
    }
   },
   {
@@ -52,8 +68,8 @@
    }
   },
   {
-   "id": "cronomancha-san-silvestre-membrilla-manga-1-2026",
-   "name": "SAN SILVESTRE MEMBRILLA MANGA 1 - 2026",
+   "id": "cronomancha-san-silvestre-membrilla-abs-mas-2026",
+   "name": "SAN SILVESTRE MEMBRILLA ABS MAS - 2026",
    "place": "",
    "source": "Cronomancha",
    "start": "2026-12-31T07:00:00+01:00",
@@ -64,7 +80,23 @@
    "poll": true,
    "intl": false,
    "links": {
-    "resultados": "https://resultados-app.cronomancha.com/results/san-silvestre-membrilla-manga-1-2026"
+    "resultados": "https://resultados-app.cronomancha.com/results/san-silvestre-membrilla-abs-mas-2026"
+   }
+  },
+  {
+   "id": "cronomancha-san-silvestre-mesena-26-53-km",
+   "name": "SAN SILVESTRE MESEÑA 26 - 5,3 KM",
+   "place": "",
+   "source": "Cronomancha",
+   "start": "2026-12-31T07:00:00+01:00",
+   "end": "2026-12-31T23:00:00+01:00",
+   "first": null,
+   "last": null,
+   "schedule_known": false,
+   "poll": true,
+   "intl": false,
+   "links": {
+    "resultados": "https://resultados-app.cronomancha.com/results/san-silvestre-mesena-26-53-km"
    }
   },
   {
@@ -202,23 +234,6 @@
    }
   },
   {
-   "id": "avaibook-17o-quedada-runera-portillo",
-   "name": "17º Quedada Runera Portillo",
-   "place": "",
-   "source": "AvaiBook (Runvasport)",
-   "start": "2026-12-31T09:00:00+01:00",
-   "end": "2026-12-31T16:00:00+01:00",
-   "first": "10:00",
-   "last": null,
-   "schedule_known": true,
-   "poll": false,
-   "intl": false,
-   "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/17o-quedada-runera-portillo/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/17o-quedada-runera-portillo/clasificaciones/"
-   }
-  },
-  {
    "id": "avaibook-42o-cross-rondilla-las-12-uvas",
    "name": "42º Cross Rondilla “las 12 Uvas”",
    "place": "",
@@ -231,25 +246,8 @@
    "poll": false,
    "intl": false,
    "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/42o-cross-rondilla-las-12-uvas/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/42o-cross-rondilla-las-12-uvas/clasificaciones/"
-   }
-  },
-  {
-   "id": "avaibook-xvi-san-silvestre-santibanez-de-vidriales",
-   "name": "XVI San Silvestre Santibañez de Vidriales",
-   "place": "",
-   "source": "AvaiBook (Runvasport)",
-   "start": "2026-12-31T10:00:00+01:00",
-   "end": "2026-12-31T17:00:00+01:00",
-   "first": "11:00",
-   "last": null,
-   "schedule_known": true,
-   "poll": false,
-   "intl": false,
-   "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/xvi-san-silvestre-santibanez-de-vidriales/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/xvi-san-silvestre-santibanez-de-vidriales/clasificaciones/"
+    "resultados": "https://www.avaibooksports.com/inscripcion/42o-cross-rondilla-las-12-uvas/clasificaciones/",
+    "inscritos": "https://www.avaibooksports.com/inscripcion/42o-cross-rondilla-las-12-uvas/participantes/"
    }
   },
   {
@@ -265,8 +263,8 @@
    "poll": false,
    "intl": false,
    "links": {
-    "inscritos": "https://inscripciones.runvasport.es/inscripcion/v-san-silvestre-villareja/",
-    "resultados": "https://www.avaibooksports.com/inscripcion/v-san-silvestre-villareja/clasificaciones/"
+    "resultados": "https://www.avaibooksports.com/inscripcion/v-san-silvestre-villareja/clasificaciones/",
+    "inscritos": "https://www.avaibooksports.com/inscripcion/v-san-silvestre-villareja/participantes/"
    }
   },
   {
