@@ -5225,8 +5225,10 @@
    {
     "kind": "irteerak",
     "slug": "41-san-silvestre-donostiarra-2026-8k",
-    "name": "8 km"
+    "name": "8 km",
+    "top": 3
    }
-  ]
+  ],
+  "completa": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k"
  }
 }

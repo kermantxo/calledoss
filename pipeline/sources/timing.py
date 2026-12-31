@@ -521,6 +521,8 @@ def poll(http, lv, it):
     name = lv.get("name") or "Carrera"
     if kind == "irteerak":
         evs, running = irteerak_state(http, lv["slug"], name)
+        if lv.get("top"):  # solo los primeros (p. ej. el podio, con «Ver la clasificación completa» en la página)
+            evs = [dict(e, rows=e["rows"][:lv["top"]]) for e in evs]
         return (evs, bool(evs) and running == 0, "irteerak (cronometraje oficial)",
                 "%s/results.html?id=%s" % (IRT, lv["slug"])) if evs else None
     if kind == "uno":
