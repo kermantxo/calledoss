@@ -53,6 +53,7 @@
 - `worker/` - el pequeño servidor de Cloudflare que protege el panel con clave y lanza el modo directo a tiempo
 
 ## Recent Changes
+- 31/12/2026: San Silvestre Vallecana Popular con ficha propia y podios provisionales (app oficial) en el Directo y en Resultados.
 - 29/12/2026: Quitada la inocentada de la milla de Donostia (página borrada; su dirección lleva a la portada).
 - 29/12/2026: **Clics a la RFEA**: salidas.js (en todas las páginas) cuenta cada clic en un enlace a atletismorfea.es, por competición y día, en el contador del worker (`sh worker/clics.sh`, marca «rfea»). Las pruebas del calendario RFEA muestran «Fuente: Calendario RFEA» con enlace a su ficha en la federación.
 - 29/12/2026: **RFEA desactivada en el programa**: no se pide nada a atletismorfea.es (bloquea desde el 16/12). Calendario, fichas, inscritos y ranking de la RFEA se meten a mano. Para reactivarlo, quitar el bloque al principio de `request` en pipeline/common.py.
