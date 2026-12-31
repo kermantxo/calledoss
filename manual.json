@@ -76,6 +76,17 @@
    "url": "https://jaenciudaddelatletismo.es",
    "type": "Ruta",
    "added": "2026-12-29T21:30:00Z"
+  },
+  {
+   "id": "manual-2026-12-31-san-silvestre-donostiarra",
+   "name": "41 San Silvestre Donostiarra",
+   "date": "2026-12-31",
+   "place": "Donostia",
+   "time": "14:00",
+   "time_end": null,
+   "url": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k",
+   "type": "Ruta",
+   "added": "2026-12-31T00:20:00Z"
   }
  ]
 }
