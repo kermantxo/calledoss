@@ -5216,5 +5216,17 @@
     "r": "10 km"
    }
   ]
+ },
+ "manual-2026-12-31-san-silvestre-donostiarra": {
+  "_fuente_horario": "Agenda oficial de Donostia San Sebastián Turismoa (14:00)",
+  "time": "14:00",
+  "directo": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k",
+  "live": [
+   {
+    "kind": "irteerak",
+    "slug": "41-san-silvestre-donostiarra-2026-8k",
+    "name": "8 km"
+   }
+  ]
  }
 }
