@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "generated": "2026-12-31T01:10:28+01:00",
+ "generated": "2026-12-31T01:16:01+01:00",
  "active_day": true,
  "windows": [
   {
@@ -81,7 +81,8 @@
    "intl": false,
    "links": {
     "web": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k",
-    "directo": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k"
+    "directo": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k",
+    "completa": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k"
    }
   },
   {
