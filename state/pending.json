@@ -71,32 +71,32 @@
  },
  "manual-2026-12-31-san-silvestre-donostiarra": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-5k-san-silvestre-ciudad-de-albacete-2026": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-b100-cursa-dels-nassos": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-lvi-circuito-noche-vieja-memorial-ramon-gil": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "cronomancha-pavo-cuenca-2025-1600-infantil": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "cronomancha-san-silvestre-membrilla-manga-1-2026": {
@@ -106,27 +106,27 @@
  },
  "rfea-2026-12-31-san-silbestre-beasain-2026": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-san-silvestre-eldense": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-san-silvestre-de-las-palmas-de-gran-canaria-2026": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "avaibook-xi-san-silvestre-toresana": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "rfea-2026-12-31-xl-san-silvestre-internacional-crevillentina-2026": {
   "since": "2026-12-31",
-  "tries": 4,
+  "tries": 5,
   "last": "2026-12-31"
  },
  "avaibook-xvi-san-silvestre-santibanez-de-vidriales": {
@@ -134,19 +134,14 @@
   "tries": 1,
   "last": "2026-12-31"
  },
- "avaibook-xx-san-silvestre-arevalense-memorial-noemi-saez-diaz": {
+ "cronomancha-pavo-cuenca-2025-1600-pre-b-y-benjamin": {
   "since": "2026-12-31",
   "tries": 4,
   "last": "2026-12-31"
  },
- "cronomancha-pavo-cuenca-2025-1600-pre-b-y-benjamin": {
-  "since": "2026-12-31",
-  "tries": 3,
-  "last": "2026-12-31"
- },
  "manual-2026-12-31-san-silvestre-vallecana-popular": {
   "since": "2026-12-31",
-  "tries": 1,
+  "tries": 2,
   "last": "2026-12-31"
  }
 }
