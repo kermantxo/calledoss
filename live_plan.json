@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "generated": "2026-12-31T00:56:13+01:00",
+ "generated": "2026-12-31T01:10:28+01:00",
  "active_day": true,
  "windows": [
   {
@@ -65,6 +65,23 @@
    "intl": false,
    "links": {
     "resultados": "https://resultados-app.cronomancha.com/results/san-silvestre-membrilla-manga-1-2026"
+   }
+  },
+  {
+   "id": "manual-2026-12-31-san-silvestre-donostiarra",
+   "name": "41 San Silvestre Donostiarra",
+   "place": "Donostia",
+   "source": "Manual",
+   "start": "2026-12-31T13:00:00+01:00",
+   "end": "2026-12-31T20:00:00+01:00",
+   "first": "14:00",
+   "last": null,
+   "schedule_known": true,
+   "poll": true,
+   "intl": false,
+   "links": {
+    "web": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k",
+    "directo": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k"
    }
   },
   {
