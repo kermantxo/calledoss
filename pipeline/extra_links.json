@@ -5125,7 +5125,134 @@
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
   "time": "19:55",
-  "resultados": "https://sportmaniacs.com/es/races/nationale-nederlanden-san-silvestre-vallecana-internacional-2026"
+  "resultados": "https://sportmaniacs.com/es/races/nationale-nederlanden-san-silvestre-vallecana-internacional-2026",
+  "_a_mano_fuente": "Clasificación provisional de la app oficial, enviada por Kerman (31/12/2026)",
+  "a_mano": [
+   {
+    "name": "10 km Hombres",
+    "sex": "M",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Jimmy Gressier",
+      "club": "",
+      "sex": "M",
+      "nat": "FRA",
+      "mark": "27:05"
+     },
+     {
+      "pos": "2",
+      "name": "Aarón Las Heras",
+      "club": "",
+      "sex": "M",
+      "nat": "ESP",
+      "mark": "27:34"
+     },
+     {
+      "pos": "3",
+      "name": "Alejandro Quijada Sánchez",
+      "club": "",
+      "sex": "M",
+      "nat": "ESP",
+      "mark": "28:24"
+     }
+    ]
+   },
+   {
+    "name": "10 km Hombres · Primeros españoles",
+    "sex": "M",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Aarón Las Heras",
+      "club": "",
+      "sex": "M",
+      "nat": "ESP",
+      "mark": "27:34"
+     },
+     {
+      "pos": "2",
+      "name": "Alejandro Quijada Sánchez",
+      "club": "",
+      "sex": "M",
+      "nat": "ESP",
+      "mark": "28:24"
+     },
+     {
+      "pos": "3",
+      "name": "Fernando Carro Morillo",
+      "club": "",
+      "sex": "M",
+      "nat": "ESP",
+      "mark": "28:26"
+     }
+    ]
+   },
+   {
+    "name": "10 km Mujeres",
+    "sex": "F",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Marta García Alonso",
+      "club": "",
+      "sex": "F",
+      "nat": "ESP",
+      "mark": "31:24"
+     },
+     {
+      "pos": "2",
+      "name": "Klara Lukan",
+      "club": "",
+      "sex": "F",
+      "nat": "SLO",
+      "mark": "31:25"
+     },
+     {
+      "pos": "3",
+      "name": "Mélody Julien",
+      "club": "",
+      "sex": "F",
+      "nat": "FRA",
+      "mark": "32:09"
+     }
+    ]
+   },
+   {
+    "name": "10 km Mujeres · Primeras españolas",
+    "sex": "F",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Marta García Alonso",
+      "club": "",
+      "sex": "F",
+      "nat": "ESP",
+      "mark": "31:24"
+     },
+     {
+      "pos": "2",
+      "name": "Laura Luengo Caselles",
+      "club": "",
+      "sex": "F",
+      "nat": "ESP",
+      "mark": "32:44"
+     },
+     {
+      "pos": "3",
+      "name": "Marta Pérez Miguel",
+      "club": "",
+      "sex": "F",
+      "nat": "ESP",
+      "mark": "32:51"
+     }
+    ]
+   }
+  ]
  },
  "rfea-2027-01-28-meeting-maraton-valencia": {
   "time": "17:00"
