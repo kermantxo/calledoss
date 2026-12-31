@@ -5230,5 +5230,68 @@
    }
   ],
   "completa": "https://live.irteerak.com/results.html?id=41-san-silvestre-donostiarra-2026-8k"
+ },
+ "manual-2026-12-31-san-silvestre-vallecana-popular": {
+  "time": "17:00",
+  "time_end": "17:50",
+  "_a_mano_fuente": "Clasificación provisional de la app oficial, enviada por Kerman (31/12/2026)",
+  "a_mano": [
+   {
+    "name": "10 km Hombres",
+    "sex": "M",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "Daniel Hernando Novo",
+      "club": "",
+      "sex": "M",
+      "mark": "28:56"
+     },
+     {
+      "pos": "2",
+      "name": "Sergio Salinero Miguel",
+      "club": "",
+      "sex": "M",
+      "mark": "29:25"
+     },
+     {
+      "pos": "3",
+      "name": "Eleazar Canton Serrano",
+      "club": "",
+      "sex": "M",
+      "mark": "29:30"
+     }
+    ]
+   },
+   {
+    "name": "10 km Mujeres",
+    "sex": "F",
+    "round": "Provisional",
+    "rows": [
+     {
+      "pos": "1",
+      "name": "María Moreno Jorge",
+      "club": "",
+      "sex": "F",
+      "mark": "33:08"
+     },
+     {
+      "pos": "2",
+      "name": "Ainara Sainz de Rozas",
+      "club": "",
+      "sex": "F",
+      "mark": "33:14"
+     },
+     {
+      "pos": "3",
+      "name": "Candela Blazquez Lorenzo",
+      "club": "",
+      "sex": "F",
+      "mark": "33:22"
+     }
+    ]
+   }
+  ]
  }
 }
