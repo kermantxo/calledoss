@@ -693,6 +693,8 @@ def _video(links, lang):
 
 # Porras que van dentro de la página de su carrera (id del calendario -> programa de la porra)
 PORRA_COMP = {"rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": "porra-vallecana.js?v=2"}
+# Resultados de otra carrera del mismo evento que van en la página (debajo de los atletas a seguir, antes de la porra)
+RES_EXTRA = {"rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": ["manual-2026-12-31-san-silvestre-vallecana-popular"]}
 
 
 def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None, noindex=False):
@@ -753,6 +755,14 @@ def render_comp(item, pv, res_item, lang="es", res=None, today="", body_wa=None,
         body = lk_s.sub("", body)
         k = body.find('<p class="data-note">')
         body = body[:k] + vid + body[k:] if k >= 0 else vid + body
+    if body_wa is None:
+        for rid in RES_EXTRA.get(item["id"], []):
+            rx = load_json("results/%s.json" % rid, {}) or {}
+            if rx.get("events"):
+                prov = "provisional" in (rx.get("source") or "").lower()
+                body += '<h2>%s · %s</h2>%s%s' % ("Results" if lang == "en" else "Resultados", e(rx.get("name") or ""),
+                    '<p class="data-note">%s</p>' % (("Provisional results" if lang == "en" else "Clasificación provisional") + (" · " + e(rx["source"]) if rx.get("source") else "")),
+                    _events(rx["events"], lang))
     if item["id"] in PORRA_COMP and lang == "es" and body_wa is None:  # porra dentro de la página, debajo de los inscritos
         body += '<div id="porraVallecana" class="porra porra-comp"></div><script src="/%s" defer></script>' % PORRA_COMP[item["id"]]
     spon = _sponsor(item["id"], lang)
