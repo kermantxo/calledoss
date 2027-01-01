@@ -61,43 +61,38 @@
  },
  "rfea-2026-12-27-xxix-san-silvestre-popular-ciudad-de-leon-2026": {
   "since": "2026-12-27",
-  "tries": 13,
-  "last": "2027-01-01"
+  "tries": 14,
+  "last": "2027-01-02"
  },
  "avaibook-17o-quedada-runera-portillo": {
   "since": "2026-12-31",
   "tries": 1,
   "last": "2026-12-31"
  },
- "manual-2026-12-31-san-silvestre-donostiarra": {
-  "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
- },
  "rfea-2026-12-31-5k-san-silvestre-ciudad-de-albacete-2026": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "rfea-2026-12-31-b100-cursa-dels-nassos": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "rfea-2026-12-31-lvi-circuito-noche-vieja-memorial-ramon-gil": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "rfea-2026-12-31-lxii-nationale-nederlanden-san-silvestre-vallecana": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "cronomancha-pavo-cuenca-2025-1600-infantil": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "cronomancha-san-silvestre-membrilla-manga-1-2026": {
   "since": "2026-12-31",
@@ -106,18 +101,18 @@
  },
  "rfea-2026-12-31-san-silbestre-beasain-2026": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "rfea-2026-12-31-san-silvestre-eldense": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "rfea-2026-12-31-san-silvestre-de-las-palmas-de-gran-canaria-2026": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "avaibook-xi-san-silvestre-toresana": {
   "since": "2026-12-31",
@@ -126,8 +121,8 @@
  },
  "rfea-2026-12-31-xl-san-silvestre-internacional-crevillentina-2026": {
   "since": "2026-12-31",
-  "tries": 8,
-  "last": "2027-01-01"
+  "tries": 9,
+  "last": "2027-01-02"
  },
  "avaibook-xvi-san-silvestre-santibanez-de-vidriales": {
   "since": "2026-12-31",
@@ -136,12 +131,17 @@
  },
  "cronomancha-pavo-cuenca-2025-1600-pre-b-y-benjamin": {
   "since": "2026-12-31",
-  "tries": 7,
-  "last": "2027-01-01"
+  "tries": 8,
+  "last": "2027-01-02"
  },
  "manual-2026-12-31-san-silvestre-vallecana-popular": {
   "since": "2026-12-31",
-  "tries": 5,
-  "last": "2027-01-01"
+  "tries": 6,
+  "last": "2027-01-02"
+ },
+ "avaibook-xii-carrera-de-las-cuatro-catedrales-medina-de-rioseco": {
+  "since": "2027-01-02",
+  "tries": 1,
+  "last": "2027-01-02"
  }
 }
