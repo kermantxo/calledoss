@@ -9584,186 +9584,212 @@
   "_fuente": "Web oficial, 02/01/2027: https://10kvalencia.com/10k-valencia-2027-una-edicion-que-apunta-a-ser-historica/ (nombres destacados; unos 130 World Elite). Mujeres salen a las 9:25, 12 minutos antes que los hombres.",
   "atletas": [
    {
-    "name": "Jesús Ramos",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "10 km",
-    "note": "Élite nacional, confirmado por la organización"
-   },
-   {
-    "name": "Eduardo Menacho",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "10 km",
-    "note": "Élite nacional, confirmado por la organización"
-   },
-   {
-    "name": "Juan A. Pérez Moreno",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "10 km",
-    "note": "Élite nacional, confirmado por la organización"
-   },
-   {
-    "name": "Enrique Herreros",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "10 km",
-    "note": "Élite nacional, confirmado por la organización"
-   },
-   {
-    "name": "Alejandro Alda Blanco",
-    "sex": "M",
-    "nat": "ESP",
-    "event": "10 km",
-    "note": "Élite nacional, confirmado por la organización"
-   },
-   {
     "name": "Berihu Aregawi",
     "sex": "M",
     "nat": "ETH",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 26:33"
+    "note": "Confirmado por la organización · Mejor marca: 26:33",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Mohammed Ahmed",
     "sex": "M",
     "nat": "CAN",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 26:34.14"
+    "note": "Confirmado por la organización · Mejor marca: 26:34.14",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Yann Schrub",
     "sex": "M",
     "nat": "FRA",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 26:43"
+    "note": "Confirmado por la organización · Mejor marca: 26:43",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Khairi Bejiga",
     "sex": "M",
     "nat": "ETH",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 26:51"
+    "note": "Confirmado por la organización · Mejor marca: 26:51",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Nico Young",
     "sex": "M",
     "nat": "USA",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 26:52.72"
+    "note": "Confirmado por la organización · Mejor marca: 26:52.72",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Grahan Blanks",
     "sex": "M",
     "nat": "USA",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 26:57.30"
+    "note": "Confirmado por la organización · Mejor marca: 26:57.30",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Maxime Chaumeton",
     "sex": "M",
     "nat": "RSA",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 26:55"
+    "note": "Confirmado por la organización · Mejor marca: 26:55",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Isaac Kimeli",
     "sex": "M",
     "nat": "BEL",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 27:10"
+    "note": "Confirmado por la organización · Mejor marca: 27:10",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Andrew Butchart",
     "sex": "M",
     "nat": "GBR",
     "event": "10 km",
-    "note": "Confirmado por la organización · Mejor marca: 27:36.77"
+    "note": "Confirmado por la organización · Mejor marca: 27:36.77",
+    "grupo": "Atletas internacionales"
    },
    {
-    "name": "Paula Herrero",
-    "sex": "F",
+    "name": "Jesús Ramos",
+    "sex": "M",
     "nat": "ESP",
     "event": "10 km",
-    "note": "Élite nacional, confirmada por la organización"
+    "note": "Élite nacional, confirmado por la organización",
+    "grupo": "Atletas españoles"
    },
    {
-    "name": "Alicia Berzosa",
-    "sex": "F",
+    "name": "Eduardo Menacho",
+    "sex": "M",
     "nat": "ESP",
     "event": "10 km",
-    "note": "Élite nacional, confirmada por la organización"
+    "note": "Élite nacional, confirmado por la organización",
+    "grupo": "Atletas españoles"
    },
    {
-    "name": "Beatriz Álvarez",
-    "sex": "F",
+    "name": "Juan A. Pérez Moreno",
+    "sex": "M",
     "nat": "ESP",
     "event": "10 km",
-    "note": "Élite nacional, confirmada por la organización"
+    "note": "Élite nacional, confirmado por la organización",
+    "grupo": "Atletas españoles"
    },
    {
-    "name": "María Ureña",
-    "sex": "F",
+    "name": "Enrique Herreros",
+    "sex": "M",
     "nat": "ESP",
     "event": "10 km",
-    "note": "Élite nacional, confirmada por la organización"
+    "note": "Élite nacional, confirmado por la organización",
+    "grupo": "Atletas españoles"
+   },
+   {
+    "name": "Alejandro Alda Blanco",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmado por la organización",
+    "grupo": "Atletas españoles"
    },
    {
     "name": "Medina Eisa",
     "sex": "F",
     "nat": "ETH",
     "event": "10 km",
-    "note": "Confirmada por la organización · Mejor marca: 29:25"
+    "note": "Confirmada por la organización · Mejor marca: 29:25",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Asayech Ayichew",
     "sex": "F",
     "nat": "ETH",
     "event": "10 km",
-    "note": "Confirmada por la organización · Mejor marca: 29:43"
+    "note": "Confirmada por la organización · Mejor marca: 29:43",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Nevin Can",
     "sex": "F",
     "nat": "TUR",
     "event": "10 km",
-    "note": "Confirmada por la organización · Mejor marca: 29:45"
+    "note": "Confirmada por la organización · Mejor marca: 29:45",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Clare Ndiwa",
     "sex": "F",
     "nat": "KEN",
     "event": "10 km",
-    "note": "Confirmada por la organización · Mejor marca: 29:49"
+    "note": "Confirmada por la organización · Mejor marca: 29:49",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Chaltu Dida",
     "sex": "F",
     "nat": "ETH",
     "event": "10 km",
-    "note": "Confirmada por la organización · Mejor marca: 29:50"
+    "note": "Confirmada por la organización · Mejor marca: 29:50",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Mizan Alem",
     "sex": "F",
     "nat": "ETH",
     "event": "10 km",
-    "note": "Confirmada por la organización · Mejor marca: 29:59.03"
+    "note": "Confirmada por la organización · Mejor marca: 29:59.03",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Mariana Machado",
     "sex": "F",
     "nat": "POR",
     "event": "10 km",
-    "note": "Confirmada por la organización · Mejor marca: 30:58 (récord de Portugal, en Valencia 2026)"
+    "note": "Confirmada por la organización · Mejor marca: 30:58 (récord de Portugal, en Valencia 2026)",
+    "grupo": "Atletas internacionales"
    },
    {
     "name": "Emma Grace",
     "sex": "F",
     "nat": "USA",
     "event": "10 km",
-    "note": "Confirmada por la organización · Mejor marca: 31:00"
+    "note": "Confirmada por la organización · Mejor marca: 31:00",
+    "grupo": "Atletas internacionales"
+   },
+   {
+    "name": "Paula Herrero",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmada por la organización",
+    "grupo": "Atletas españolas"
+   },
+   {
+    "name": "Alicia Berzosa",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmada por la organización",
+    "grupo": "Atletas españolas"
+   },
+   {
+    "name": "Beatriz Álvarez",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmada por la organización",
+    "grupo": "Atletas españolas"
+   },
+   {
+    "name": "María Ureña",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmada por la organización",
+    "grupo": "Atletas españolas"
    }
   ]
  }
