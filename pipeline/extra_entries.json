@@ -9579,5 +9579,192 @@
     "note": "En la lista internacional: debuta en 5K"
    }
   ]
+ },
+ "rfea-2027-01-10-10k-valencia-ibercaja-kiprun-1": {
+  "_fuente": "Web oficial, 02/01/2027: https://10kvalencia.com/10k-valencia-2027-una-edicion-que-apunta-a-ser-historica/ (nombres destacados; unos 130 World Elite). Mujeres salen a las 9:25, 12 minutos antes que los hombres.",
+  "atletas": [
+   {
+    "name": "Jesús Ramos",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmado por la organización"
+   },
+   {
+    "name": "Eduardo Menacho",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmado por la organización"
+   },
+   {
+    "name": "Juan A. Pérez Moreno",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmado por la organización"
+   },
+   {
+    "name": "Enrique Herreros",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmado por la organización"
+   },
+   {
+    "name": "Alejandro Alda Blanco",
+    "sex": "M",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmado por la organización"
+   },
+   {
+    "name": "Berihu Aregawi",
+    "sex": "M",
+    "nat": "ETH",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 26:33"
+   },
+   {
+    "name": "Mohammed Ahmed",
+    "sex": "M",
+    "nat": "CAN",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 26:34.14"
+   },
+   {
+    "name": "Yann Schrub",
+    "sex": "M",
+    "nat": "FRA",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 26:43"
+   },
+   {
+    "name": "Khairi Bejiga",
+    "sex": "M",
+    "nat": "ETH",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 26:51"
+   },
+   {
+    "name": "Nico Young",
+    "sex": "M",
+    "nat": "USA",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 26:52.72"
+   },
+   {
+    "name": "Grahan Blanks",
+    "sex": "M",
+    "nat": "USA",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 26:57.30"
+   },
+   {
+    "name": "Maxime Chaumeton",
+    "sex": "M",
+    "nat": "RSA",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 26:55"
+   },
+   {
+    "name": "Isaac Kimeli",
+    "sex": "M",
+    "nat": "BEL",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 27:10"
+   },
+   {
+    "name": "Andrew Butchart",
+    "sex": "M",
+    "nat": "GBR",
+    "event": "10 km",
+    "note": "Confirmado por la organización · Mejor marca: 27:36.77"
+   },
+   {
+    "name": "Paula Herrero",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmada por la organización"
+   },
+   {
+    "name": "Alicia Berzosa",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmada por la organización"
+   },
+   {
+    "name": "Beatriz Álvarez",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmada por la organización"
+   },
+   {
+    "name": "María Ureña",
+    "sex": "F",
+    "nat": "ESP",
+    "event": "10 km",
+    "note": "Élite nacional, confirmada por la organización"
+   },
+   {
+    "name": "Medina Eisa",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "10 km",
+    "note": "Confirmada por la organización · Mejor marca: 29:25"
+   },
+   {
+    "name": "Asayech Ayichew",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "10 km",
+    "note": "Confirmada por la organización · Mejor marca: 29:43"
+   },
+   {
+    "name": "Nevin Can",
+    "sex": "F",
+    "nat": "TUR",
+    "event": "10 km",
+    "note": "Confirmada por la organización · Mejor marca: 29:45"
+   },
+   {
+    "name": "Clare Ndiwa",
+    "sex": "F",
+    "nat": "KEN",
+    "event": "10 km",
+    "note": "Confirmada por la organización · Mejor marca: 29:49"
+   },
+   {
+    "name": "Chaltu Dida",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "10 km",
+    "note": "Confirmada por la organización · Mejor marca: 29:50"
+   },
+   {
+    "name": "Mizan Alem",
+    "sex": "F",
+    "nat": "ETH",
+    "event": "10 km",
+    "note": "Confirmada por la organización · Mejor marca: 29:59.03"
+   },
+   {
+    "name": "Mariana Machado",
+    "sex": "F",
+    "nat": "POR",
+    "event": "10 km",
+    "note": "Confirmada por la organización · Mejor marca: 30:58 (récord de Portugal, en Valencia 2026)"
+   },
+   {
+    "name": "Emma Grace",
+    "sex": "F",
+    "nat": "USA",
+    "event": "10 km",
+    "note": "Confirmada por la organización · Mejor marca: 31:00"
+   }
+  ]
  }
 }
